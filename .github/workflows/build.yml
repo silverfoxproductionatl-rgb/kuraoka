@@ -1,0 +1,25 @@
+name: Import images and build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [images.txt, build.py, fetch_images.py, .github/workflows/build.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python fetch_images.py
+      - run: python build.py
+      - name: Commit images and pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add img *.html
+          git diff --cached --quiet || git commit -m "Import kuraokaclinic.com images (WebP) and rebuild pages [skip ci]"
+          git push
