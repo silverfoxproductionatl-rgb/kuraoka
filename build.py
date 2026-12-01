@@ -18,15 +18,19 @@ FALLBACK = {  # w,h of the originals (used only if ./img is missing)
  'abim-badge':(153,137),'il-naika':(420,329),'il-heart':(400,358),'il-vaccine':(400,388),'il-pain':(400,395),'il-kinen':(250,255),'il-stress':(400,357),
  'il-tele1':(420,300),'il-tele2':(555,198),'tele-how':(1024,355),'pkg-fujinka-atl':(595,156),'pkg-fujinka-ohio':(650,190),'pkg-shonika':(800,331),
  'il-kodomo':(450,402),'report':(850,425),'book-omonishi':(175,257),'report-omonishi':(160,198)}
-MODES = {}
+MODES = {}; SRC = {}
+REMOTE = os.environ.get('REMOTE') == '1'   # preview build: load images straight from kuraokaclinic.com
+OUT = Path(os.environ.get('OUT', ROOT))
 for line in (ROOT/'images.txt').read_text(encoding='utf-8').splitlines():
     if line and not line.startswith('#'):
-        n, p, mw, m = line.split('|'); MODES[n] = m
+        n, p, mw, m = line.split('|'); MODES[n] = m; SRC[n] = p
 
-def ifile(n): return f"img/{n}.png" if MODES.get(n) == 'keep' else f"img/{n}.webp"
+def ifile(n):
+    if REMOTE: return 'https://kuraokaclinic.com/wp-content/uploads/' + SRC[n]
+    return f"img/{n}.png" if MODES.get(n) == 'keep' else f"img/{n}.webp"
 def isize(n):
     f = ROOT/ifile(n)
-    if f.exists():
+    if not REMOTE and f.exists():
         try:
             from PIL import Image
             with Image.open(f) as im: return im.size
@@ -196,8 +200,8 @@ def page(slug, title, desc, body, cur='', extra_head=''):
 <title>{E(t)}</title>
 <meta name="description" content="{E(desc)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="img/hero-family.webp"><meta name="theme-color" content="#ffffff">
-<link rel="icon" href="img/favicon.png">
+<meta property="og:image" content="{ifile("hero-family")}"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{ifile("favicon")}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
@@ -213,7 +217,7 @@ def page(slug, title, desc, body, cur='', extra_head=''):
 </body>
 </html>
 '''
-    (ROOT/f'{slug}.html').write_text(doc, encoding='utf-8')
+    (OUT/f'{slug}.html').write_text(doc, encoding='utf-8')
 
 def ph(title, lead='', crumb=True, im=None, alt='', ar=None):
     c = f'<p class="crumb"><a href="index.html">ホーム</a> › {title}</p>' if crumb else ''
@@ -653,4 +657,4 @@ sub('careers','求人情報','倉岡クリニック オハイオ医院のスタ�
  '<h2>オハイオ医院</h2><p>アシスタント業務ができる方を募集しています。ご興味がある方は<a href="mailto:nami@kuraokaclinic.com">nami@kuraokaclinic.com</a>まで、履歴書をお送りください。</p>',
  lead='オハイオ医院ではスタッフを募集しています。')
 
-print('built', sorted(p.name for p in ROOT.glob('*.html')))
+print('built', sorted(p.name for p in OUT.glob('*.html')))
