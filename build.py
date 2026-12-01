@@ -42,6 +42,8 @@ def img(n, alt, cls='', lazy=True, pre=''):
             f'{" loading=\"lazy\"" if lazy else " fetchpriority=\"high\""} decoding="async"{f" class={cls}" if cls else ""}>')
 
 E = html.escape
+import hashlib
+VER = hashlib.md5(b''.join((ROOT/'assets'/f).read_bytes() for f in ('style.css','app.js'))).hexdigest()[:8]
 
 # ---------- clinics ----------
 CLINICS = [
@@ -204,7 +206,7 @@ def page(slug, title, desc, body, cur='', extra_head=''):
 <link rel="icon" href="{ifile("favicon")}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={VER}">
 {extra_head}</head>
 <body>
 <a class="sr" href="#main">本文へスキップ</a>
@@ -213,7 +215,7 @@ def page(slug, title, desc, body, cur='', extra_head=''):
 {body}
 </main>
 {footer()}
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v={VER}"></script>
 </body>
 </html>
 '''
