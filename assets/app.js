@@ -56,9 +56,10 @@ function slideHTML(c,i,n){
   const det=c.querySelector('.det'),ds=det.dataset,img=ds.img;
   const title=c.querySelector('h3').textContent,ey=(c.querySelector('.ey')||{}).textContent||'';
   const xBtn='<button class="x" type="button" aria-label="閉じる"><span>'+ICON.x+'</span></button>';
-  const fig=img?'<figure class="'+(ds.fig||'')+'"><img src="'+esc(img)+'" alt="'+esc(ds.alt||title)+'" width="'+(ds.w||1200)+'" height="'+(ds.h||800)+'" decoding="async">'+xBtn+'</figure>':xBtn;
+  const icon=!img&&c.querySelector('.ic');
+  const fig=icon?'<figure class="icfig" aria-hidden="false"><span class="bigic">'+icon.innerHTML+'</span>'+xBtn+'</figure>':img?'<figure class="'+(ds.fig||'')+'"><img src="'+esc(img)+'" alt="'+esc(ds.alt||title)+'" width="'+(ds.w||1200)+'" height="'+(ds.h||800)+'" decoding="async">'+xBtn+'</figure>':xBtn;
   const act=ds.href?'<div class="acts"><a class="btn btn-p" href="'+esc(ds.href)+'"'+(/^https?:/.test(ds.href)?' target="_blank" rel="noopener"':'')+'>'+esc(ds.label||'詳細を見る')+'</a></div>':'';
-  return '<div class="lb-slide"><div class="panel'+(img?'':' nophoto')+'"><i class="grab" aria-hidden="true"></i>'+fig+
+  return '<div class="lb-slide"><div class="panel'+(img||icon?'':' nophoto')+'"><i class="grab" aria-hidden="true"></i>'+fig+
     '<div class="pb"><p class="ey"><span>'+esc(ey)+'</span><span>'+(i+1)+' / '+n+'</span></p><h2>'+esc(title)+'</h2>'+det.innerHTML+act+'</div></div></div>';
 }
 const slides=()=>track.children;

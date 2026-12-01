@@ -311,3 +311,10 @@ p{margin:0 0 1em}
 @media (max-width:1080px){.g-p{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.g-p{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card .ey{margin:0}
+/* icon visual for service cards without a photo */
+.panel figure.icfig{display:grid;place-items:center;aspect-ratio:3/2;max-height:min(46vh,440px);width:100%;
+  background:radial-gradient(120% 90% at 30% 20%,#f3fafd 0%,#dff0f8 55%,#cfe8f4 100%)}
+.panel figure.icfig .bigic{width:clamp(110px,22vw,150px);height:clamp(110px,22vw,150px);border-radius:32%;background:#fff;color:var(--brand-d);
+  display:grid;place-items:center;box-shadow:0 10px 30px rgba(27,119,166,.15)}
+.panel figure.icfig .bigic svg{width:52%;height:52%;stroke-width:1.3}
+@media (max-width:600px){.panel figure.icfig{max-height:34vh}}
