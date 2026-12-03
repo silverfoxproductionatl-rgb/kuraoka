@@ -85,7 +85,7 @@ def footer_en():
             f'<div class="ft-grid" style="margin-top:24px"><div class="fl"></div><div><h4>About Us</h4><ul><li><a href="en-staff.html">Doctors and Staff</a></li><li><a href="en-hoken.html">Insurance</a></li><li><a href="en-location.html">Locations</a></li><li><a href="en-careers.html">Careers</a></li></ul></div>'
             f'<div><h4>Forms</h4><ul><li><a href="en-forms.html">Download forms</a></li></ul></div>'
             f'<div><h4>Medical Spa</h4><ul><li>{ext(SPA, "AdvancedMD Aesthetics of Atlanta")}</li></ul></div>'
-            f'<div><h4>Language</h4><ul><li><a href="{PAIR(CUR[0])}.html" lang="ja">日本語</a></li></ul></div></div>'
+            '</div>'
             f'<div class="cr"><span>Copyright © 2026 Kuraoka Clinic. All Rights Reserved</span>{CREDIT("https://silverfoxpro.com/")}</div></footer>')
 
 CUR_NAV = ['']

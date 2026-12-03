@@ -238,7 +238,7 @@ def footer():
             f'<div class="ft-grid" style="margin-top:24px"><div class="fl"></div><div><h4>当医院について</h4><ul><li><a href="staff.html">医師・スタッフ</a></li><li><a href="hoken.html">保険の取り扱いについて</a></li><li><a href="location.html">ロケーション</a></li><li><a href="careers.html">求人情報</a></li></ul></div>'
             f'<div><h4>各種書類</h4><ul><li><a href="forms.html">各種書類のダウンロード</a></li></ul></div>'
             f'<div><h4>メディカルスパ</h4><ul><li>{ext(SPA, "AdvancedMD Aesthetics of Atlanta")}</li></ul></div>'
-            f'<div><h4>Language</h4><ul><li><a href="{PAIR(CUR[0])}.html" lang="en">English</a></li></ul></div></div>'
+            '</div>'
             f'<div class="cr"><span>Copyright © 2026 Kuraoka Clinic – All Rights Reserved</span>{CREDIT("https://silverfoxpro.com/jap/")}</div></footer>')
 
 def page(slug, title, desc, body, cur='', extra_head=''):
