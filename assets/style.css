@@ -395,3 +395,7 @@ body{background:#fbfcfe}
 .ft .cr .credit{margin-left:auto}
 .ft .cr .credit a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
 .nobr{white-space:nowrap}
+/* every card in a block gets the same size (all rows match the tallest card) */
+.grid:has(> .card){grid-auto-rows:1fr}
+.grid > .card{height:100%}
+.card .cb{flex:1}
