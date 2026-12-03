@@ -41,7 +41,7 @@ if(ht){
   start();
 }
 
-d.querySelectorAll('.g-s').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+d.querySelectorAll('.g-s,.g-p').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
 /* scroll reveal (transform/opacity only: no layout shift) */
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
 d.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));

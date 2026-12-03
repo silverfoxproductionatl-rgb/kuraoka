@@ -412,3 +412,8 @@ body{background:#fbfcfe}
 @keyframes kr-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.08)}50%{transform:rotate(7deg) scale(1.08)}75%{transform:rotate(-4deg)}}
 @media (hover:hover){.g-s > .card.sm:hover .ic{animation:kr-wiggle .55s ease}}
 @media (prefers-reduced-motion:reduce){.js .g-s > .card.rv{opacity:1;transform:none}.js .g-s > .card.rv.in,.js .g-s > .card.rv.in .ic{animation:none}}
+/* 医師・スタッフ: cards glide in from the right and fan out into a row */
+.js .g-p > .card.rv{opacity:0;transform:translateX(90px);transition:box-shadow .35s var(--ease)}
+.js .g-p > .card.rv.in{opacity:1;transform:none;animation:kr-slide .8s cubic-bezier(.22,1.25,.36,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes kr-slide{0%{opacity:0;transform:translateX(min(60vw,520px)) rotate(4deg) scale(.94)}55%{opacity:1}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .g-p > .card.rv{opacity:1;transform:none}.js .g-p > .card.rv.in{animation:none}}
