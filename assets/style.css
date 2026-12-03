@@ -377,3 +377,11 @@ body{background:#fbfcfe}
   .ph-card .cb{padding-top:10px}
 }
 .card .ds:empty{display:none}
+/* hero: text panel sits inside the slide and can never run up under the fixed menu */
+.slide{height:auto;min-height:clamp(380px,58vh,620px);display:flex;align-items:flex-end}
+.slide img{position:absolute;inset:0}
+.slide-tx{position:relative;left:auto;right:auto;bottom:auto;z-index:1;margin:24px var(--pad) clamp(40px,8vh,80px)}
+@media (max-width:600px){
+  .slide{min-height:clamp(340px,60svh,520px)}
+  .slide-tx{left:auto;right:auto;bottom:auto;margin:16px 12px 46px}
+}

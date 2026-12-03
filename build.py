@@ -774,11 +774,11 @@ EN_DOCS = [
 ]
 LANG[0] = 'en'
 en_hero = (f'<section class="hero" aria-label="Kuraoka Clinic"><div class="hero-track"><div class="slide">{img("hero-family", "Kuraoka Clinic", lazy=False)}'
-           f'<div class="slide-tx"><p class="k">Japanese and English</p><h1 style="font-size:clamp(30px,4.6vw,52px);font-weight:700;line-height:1.15">Modern medical care, in the language you’re most comfortable with</h1>'
-           f'<p>Clinics in Georgia, Texas and Ohio, plus video visits.</p><button class="btn btn-p" type="button" data-call>Call to book a visit</button></div></div></div></section>')
+           f'<div class="slide-tx"><h1 style="font-size:clamp(30px,4.6vw,52px);font-weight:700;line-height:1.15">Kuraoka Clinic</h1>'
+           f'<p>Internal medicine and pediatrics in Georgia, Texas and Ohio, plus video visits.</p><button class="btn btn-p" type="button" data-call>Call to book a visit</button></div></div></div></section>')
 en_cta_tels = ''.join(f'<a href="{telhref(c["tel"])}"><small>{EN_LOC[c["id"]][0]}</small>{EN_LOC[c["id"]][1]}</a>' for c in CLINICS)
 en_body = f"""{en_hero}
-<section class="sec"><div class="wrap"><h2 class="rv" style="font-size:clamp(24px,3.2vw,36px);margin-bottom:14px">Welcome to Kuraoka Clinic</h2><p class="lead rv">{EN_INTRO}</p></div></section>
+<section class="sec"><div class="wrap"><h2 class="rv" style="font-size:clamp(24px,3.2vw,36px);margin-bottom:14px">Welcome</h2><p class="lead rv">{EN_INTRO}</p></div></section>
 <section class="sec alt" aria-labelledby="up-h"><div class="wrap"><div class="sec-hd"><div><h2 id="up-h">What’s new</h2></div></div><div class="grid g-2">
 {card_ph('en-up','spa','Our Medical Spa','Cosmetic treatments at our Atlanta clinic.','<p>Using a range of medical aesthetic devices, our Medical Spa treats skin concerns such as blemishes and offers skin tightening, lifting, hair removal, tattoo removal and more.</p>', ey='What’s new', href=SPA, label='Visit the Medical Spa website ↗')}
 {card_ph('en-up','hair','Hair transplants now available','Offered by our Medical Spa.','<p>Our Medical Spa now offers hair transplants. Visit their website to learn more.</p>', ey='What’s new', href='https://advancedmdaesthetics.com/hair-loss/', label='Learn about hair transplants ↗')}
