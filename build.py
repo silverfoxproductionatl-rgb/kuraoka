@@ -19,13 +19,15 @@ FALLBACK = {  # w,h of the originals (used only if ./img is missing)
  'il-tele1':(420,300),'il-tele2':(555,198),'tele-how':(1024,355),'pkg-fujinka-atl':(595,156),'pkg-fujinka-ohio':(650,190),'pkg-shonika':(800,331),
  'il-kodomo':(450,402),'report':(850,425),'book-omonishi':(175,257),'report-omonishi':(160,198)}
 MODES = {}; SRC = {}
-REMOTE = os.environ.get('REMOTE') == '1'   # preview build: load images straight from kuraokaclinic.com
+WPMODE = os.environ.get('WP') == '1'
+REMOTE = os.environ.get('REMOTE') == '1' or WPMODE   # preview build: load images straight from kuraokaclinic.com
 OUT = Path(os.environ.get('OUT', ROOT))
 for line in (ROOT/'images.txt').read_text(encoding='utf-8').splitlines():
     if line and not line.startswith('#'):
         n, p, mw, m = line.split('|'); MODES[n] = m; SRC[n] = p
 
 def ifile(n):
+    if WPMODE: return '/wp-content/uploads/' + SRC[n]
     if REMOTE: return 'https://kuraokaclinic.com/wp-content/uploads/' + SRC[n]
     return f"img/{n}.png" if MODES.get(n) == 'keep' else f"img/{n}.webp"
 def isize(n):
@@ -73,7 +75,7 @@ FORMS = {
 }
 DOCK_PDF = {k: v[2][2] for k, v in FORMS.items()}
 SPA = 'https://advancedmdaesthetics.com/'
-EN = ORIG + '/home-en/'
+EN = '/home-en/' if os.environ.get('WP') == '1' else ORIG + '/home-en/'
 
 # ---------- icons ----------
 def ic(p): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
@@ -154,8 +156,21 @@ def cta_band():
             f'<div><h2 id="cta-h">ご予約・お問い合わせ</h2><p>ご予約はお電話で承っております。日本語でお気軽にご相談ください。'
             f'オンライン診療も完全予約制です。</p></div><div class="tels">{tels}</div></div></div></section>')
 
+
+# ---------- WordPress export (existing URLs kept) ----------
+import re
+WP_PATH = {'index':'/','services':'/services/','naika':'/services/naika-shonika/','ningendoc':'/services/ningendoc/',
+ 'fujinka':'/services/ningendoc/ningendoc-fujinka/','shonika':'/services/ningendoc/ningendoc-shonika/','yobosesshu':'/services/yobosesshu/',
+ 'pain':'/services/pain-clinic/','kinen':'/services/kinen-gairai/','counselling':'/services/counselling/',
+ 'stress':'/services/counselling/counselling-stress/','psychologist':'/services/counselling/counselling-psychologist/',
+ 'report':'/ningendoc-recommended-hirosato/','telemedicine':'/services/tele-medicine/','forms':'/services/forms/',
+ 'hoken':'/hoken/','location':'/location/','staff':'/staff/','careers':'/careers/'}
+WP_PAGES = {}
+def wplinks(h):
+    return re.sub(r'(["\'])([a-z]+)\.html(#[\w-]+)?\1', lambda m: m.group(1) + WP_PATH[m.group(2)] + (m.group(3) or '') + m.group(1), h)
+
 # ---------- layout ----------
-NAV = [('index.html#services','診療科目','services'),('ningendoc.html','人間ドック','ningendoc'),('telemedicine.html','オンライン診療','telemedicine'),
+NAV = [('services.html','診療科目','services'),('ningendoc.html','人間ドック','ningendoc'),('telemedicine.html','オンライン診療','telemedicine'),
        ('hoken.html','保険','hoken'),('staff.html','当院について','staff'),('location.html','ロケーション','location'),('forms.html','各種書類','forms')]
 
 def callpop():
@@ -219,6 +234,10 @@ def page(slug, title, desc, body, cur='', extra_head=''):
 </body>
 </html>
 '''
+    if WPMODE:
+        b = f'<a class="sr" href="#main">本文へスキップ</a>\n{header(cur)}\n<main id="main">\n{body}\n</main>\n{footer()}'
+        WP_PAGES[WP_PATH[slug]] = wplinks(b)
+        return
     (OUT/f'{slug}.html').write_text(doc, encoding='utf-8')
 
 def ph(title, lead='', crumb=True, im=None, alt='', ar=None):
@@ -654,9 +673,23 @@ s_body += (f'<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div 
  f'<p class="kv" style="margin-top:20px">メディカルスパ：{ext(SPA,"AdvancedMD Aesthetics of Atlanta（別サイト）")}</p></div></section>' + cta_band())
 page('staff','当院について・医師紹介','倉岡クリニックについて。倉岡真紀医師、レオム マーク医師、ムーン・ステファニーPA-C、宮崎郁医師、表西恵Ph.D.、提携医の松木隆志医師の経歴と、アトランタ・ダラス・オハイオ各医院のご案内。', s_body, 'staff')
 
+# --- 診療科目（一覧）
+sv_body = ph('診療科目', '日本語と英語で、一般内科・小児科の診察と治療、人間ドックや各種検診、予防接種、ペイン・クリニック、禁煙外来、カウンセリング、オンライン診療を行っています。', crumb=True)
+sv_body += f'<section class="sec alt" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="grid g-s">{services_cards("svc-page")}</div></div></section>' + cta_band()
+page('services', '診療科目', '倉岡クリニックの診療科目一覧。一般内科・小児科、人間ドック、婦人科・小児科検診、予防接種、ペイン・クリニック、禁煙外来、カウンセリング、オンライン診療。', sv_body, 'services')
+
 # --- 求人
 sub('careers','求人情報','倉岡クリニック オハイオ医院のスタッフ募集。',
  '<h2>オハイオ医院</h2><p>アシスタント業務ができる方を募集しています。ご興味がある方は<a href="mailto:nami@kuraokaclinic.com">nami@kuraokaclinic.com</a>まで、履歴書をお送りください。</p>',
  lead='オハイオ医院ではスタッフを募集しています。')
 
 print('built', sorted(p.name for p in OUT.glob('*.html')))
+
+if WPMODE:
+    import hashlib as _h
+    css = '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");\n' + (ROOT/'assets'/'style.css').read_text(encoding='utf-8')
+    js = (ROOT/'assets'/'app.js').read_text(encoding='utf-8')
+    data = {'version': VER, 'css': css, 'js': js, 'pages': WP_PAGES}
+    (OUT/'wp').mkdir(parents=True, exist_ok=True)
+    (OUT/'wp'/'data.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+    print('wp export', len(WP_PAGES), 'pages', sorted(WP_PAGES))
