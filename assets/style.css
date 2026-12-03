@@ -632,3 +632,23 @@ a,button,.card{touch-action:manipulation}
   .grid.g-stack > .card.ph-card .cb .ds{font-size:12.5px;line-height:1.55;margin:0}
   .grid.g-stack > .card.ph-card .cb .go{margin-top:4px;font-size:13px}
 }
+/* compact footer on tablets and computers: logo line, 3 clinics in a row, link groups as single lines */
+@media (min-width:701px){
+  .ft{padding:30px var(--pad) 18px;font-size:13px}
+  .ft-grid{grid-template-columns:repeat(3,1fr);gap:16px 40px;align-items:start}
+  .ft-grid > div:not(:has(*)){display:none}
+  .ft .fl{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding-bottom:14px;border-bottom:1px solid #e2e4ec}
+  .ft .fl img{height:34px;margin:0;flex:none}
+  .ft .fl p{margin:0;font-size:12px;line-height:1.6;color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ft .fl p + p{display:none}
+  .ft h4{margin:0 0 4px}
+  .ft ul{display:flex;flex-wrap:wrap;gap:2px 16px}
+  .ft li{margin:0;line-height:1.7}
+  .ft-grid > div:nth-child(5){grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+  .ft-grid > div:nth-child(5) h4{margin:0}
+  .ft-grid + .ft-grid{margin-top:8px!important;display:flex;flex-wrap:wrap;gap:4px 36px}
+  .ft-grid + .ft-grid .fl{display:none}
+  .ft-grid + .ft-grid > div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+  .ft-grid + .ft-grid h4{margin:0}
+  .ft .cr{margin-top:18px;padding-top:12px;font-size:12px}
+}
