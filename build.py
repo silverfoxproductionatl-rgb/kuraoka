@@ -680,8 +680,7 @@ ATL_INS = ['Blue Cross Blue Shield (PPO, POSのみ　※HMOはネットワーク
 OH_INS = ['UHC','UMR','Surest']
 h_body = ph('保険の取り扱いについて','倉岡クリニックでは、下記の健康保険をご利用頂けます。')
 h_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap">'
- '<div class="note prose rv" style="background:var(--brand-l);color:#11506f;border-radius:var(--r-s);padding:16px 20px;max-width:none">[お知らせ] 当院は今までのネットワーク保険に加えて昨年12月５日より新しくCigna、Aetna、UHCと医療保険の契約を結び、In Networkとなりました。(アトランタ医院のみ)</div>'
- '<div class="grid g-2" style="margin-top:24px">'
+ '<div class="grid g-2">'
  + card_tx('ins','日本の保険','日本の海外旅行者保険','日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます。',
    '<p>下記の日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます。（代理請求サービス）</p><ul>' + ''.join(f'<li>{x}</li>' for x in TRAVEL) + '</ul><p><b>＊健診、予防接種、持病は対象外となります。</b></p>')
  + card_tx('ins','アメリカの保険','ネットワーク内・外について','当院と保険会社との間に契約があれば「ネットワーク内」になります。',

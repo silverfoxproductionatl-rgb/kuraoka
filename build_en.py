@@ -468,8 +468,7 @@ sub_en('en-forms','Forms','Download new patient registration forms, medical ques
 TRAVEL_EN = ['AIU','Tokio Marine &amp; Nichido','Mitsui Sumitomo Insurance','Sompo Japan','JI Accident &amp; Fire','Aioi','Prestige']
 en_h = ph('Insurance','You can use the following health insurance at Kuraoka Clinic.')
 en_h += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap">'
- '<div class="note prose rv" style="background:var(--brand-l);color:#11506f;border-radius:var(--r-s);padding:16px 20px;max-width:none">[Notice] In addition to our existing network insurance, since December 5 of last year we have contracts with Cigna, Aetna and UHC and are now In Network. (Atlanta location only)</div>'
- '<div class="grid g-2" style="margin-top:24px">'
+ '<div class="grid g-2">'
  + card_tx('ins','Japanese insurance','Japanese overseas travel insurance','Overseas travel insurance purchased in Japan can be used cashless.',
    '<p>The following overseas travel insurance purchased in Japan can be used cashless (we bill the insurer for you).</p><ul>' + ''.join(f'<li>{x}</li>' for x in TRAVEL_EN) + '</ul><p><b>* Checkups, vaccinations and preexisting conditions are not covered.</b></p>')
  + card_tx('ins','U.S. insurance','In network and out of network','If we have a contract with your insurer, it is “in network.”',
