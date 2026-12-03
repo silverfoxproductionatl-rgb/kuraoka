@@ -71,6 +71,16 @@ d.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((c,i)=>c.style.se
 const offObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));
 d.querySelectorAll('.ph-jitter').forEach(el=>offObs.observe(el));
 d.querySelectorAll('.card[data-group=pkg]').forEach(c=>{const g=c.parentElement;if(!g.dataset.off){g.dataset.off=1;offObs.observe(g)}});
+/* phones: doctor cards fly off to the upper right / upper left as they scroll under the header */
+(()=>{const cards=[...d.querySelectorAll('.grid.g-p > .card')];if(!cards.length||reduce)return;
+  const mq=matchMedia('(max-width:700px)');let tick=false;
+  const run=()=>{tick=false;const on=mq.matches,top=hd.offsetHeight;
+    cards.forEach((c,i)=>{if(!on){c.style.translate=c.style.rotate=c.style.opacity='';return}
+      const r=c.getBoundingClientRect();let p=(top+8-r.top)/(r.height*.85);p=Math.max(0,Math.min(1,p));
+      if(p<=0){if(c.style.opacity){c.style.translate=c.style.rotate=c.style.opacity=''}return}
+      const s=i%2?-1:1,e=p*p;c.style.translate=(s*e*75)+'vw '+(-e*90)+'px';c.style.rotate=(s*e*16)+'deg';c.style.opacity=String(1-e*.95)})};
+  const req=()=>{if(!tick){tick=true;requestAnimationFrame(run)}};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);req()})();
 /* scroll reveal (transform/opacity only: no layout shift) */
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
 /* cards in a grid animate as one sequence when the grid scrolls into view (start positions may be off screen) */

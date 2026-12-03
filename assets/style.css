@@ -591,3 +591,13 @@ a,button,.card{touch-action:manipulation}
 /* ご来院の前に / Before your visit: on phones, three wide cards stacked top to bottom */
 @media (max-width:700px){.grid.g-stack{grid-template-columns:1fr;grid-auto-rows:auto;gap:14px}
   .grid.g-stack > .card{height:auto}.grid.g-stack .cb{min-height:0}}
+/* 医師・スタッフ on phones: wide cards (photo left, name right) stacked top to bottom;
+   while scrolling up, each card flies off to the upper right / upper left (driven by app.js) */
+@media (max-width:700px){
+  .grid.g-p{grid-template-columns:1fr;grid-auto-rows:auto;gap:12px}
+  .grid.g-p > .card{flex-direction:row;height:auto;min-height:132px;transform-origin:50% 100%}
+  .grid.g-p > .card .ci.portrait{width:36%;flex:none;aspect-ratio:auto;min-height:132px}
+  .grid.g-p > .card .cb{padding:14px 16px;justify-content:center}
+  .grid.g-p > .card .cb .go{margin-top:6px}
+}
+@media (max-width:700px){.sec:has(> .wrap > .grid.g-p){overflow-x:clip}}
