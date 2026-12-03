@@ -420,7 +420,7 @@ index_body = f'''{hero()}
 </div></section>
 <section class="sec alt" aria-labelledby="loc-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="loc-h">3つの医院</h2><p>{HOLIDAY}</p></div><a class="more" href="location.html">ロケーション詳細 ›</a></div>
- <div class="grid g-l">{clinic_cards()}</div>
+ <div class="grid g-l g-stack">{clinic_cards()}</div>
 </div></section>
 <section class="sec" aria-labelledby="staff-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="staff-h">医師・スタッフ</h2><p>日本人医師とスタッフが、日本語で丁寧にご説明しますので、安心です。</p></div><a class="more" href="staff.html">当院について ›</a></div>
@@ -712,7 +712,7 @@ s_body = ph('当院について','日本人医師とスタッフが、日本語�
 s_body += (f'<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap"><p class="lead rv">倉岡クリニックは、ジョージア州とテキサス州、オハイオ州やその近隣州にお住まいの日本人の方々に、一般内科と小児科の診察と治療、人間ドックや各種検診、ペインクリニック、禁煙外来などを提供しております。日本人医師とスタッフが、日本語で丁寧にご説明しますので、安心です。日本の旅行者保険をお持ちの方は、キャッシュレスでご利用いただけます。オンラインで行う便利な遠隔診療もおこなっております。</p></div></section>'
  f'<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>医師・スタッフ</h2><p>カードを開くと経歴をご覧いただけます。</p></div></div><div class="grid g-p">{doctor_cards()}</div>'
  f'<div style="display:flex;align-items:center;gap:14px;margin-top:24px">{img("abim-badge","American Board of Internal Medicine 認定バッジ")}<p class="kv" style="margin:0">倉岡真紀医師：The American Board of Internal Medicine certified</p></div></div></section>'
- f'<section class="sec"><div class="wrap"><div class="sec-hd"><div><h2>各医院のご案内</h2></div><a class="more" href="location.html">ロケーション ›</a></div><div class="grid g-l">{clinic_cards("clinic-about")}</div>'
+ f'<section class="sec"><div class="wrap"><div class="sec-hd"><div><h2>各医院のご案内</h2></div><a class="more" href="location.html">ロケーション ›</a></div><div class="grid g-l g-stack">{clinic_cards("clinic-about")}</div>'
  f'<p class="kv" style="margin-top:20px">メディカルスパ：{ext(SPA,"AdvancedMD Aesthetics of Atlanta（別サイト）")}</p></div></section>' + cta_band())
 page('staff','当院について・医師紹介','倉岡クリニックについて。倉岡真紀医師、レオム マーク医師、ムーン・ステファニーPA-C、宮崎郁医師、表西恵Ph.D.、提携医の松木隆志医師の経歴と、アトランタ・ダラス・オハイオ各医院のご案内。', s_body, 'staff')
 

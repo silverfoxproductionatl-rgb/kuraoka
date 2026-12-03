@@ -215,7 +215,7 @@ en_index = f'''{en_hero()}
 </div></section>
 <section class="sec alt" aria-labelledby="loc-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="loc-h">Our three locations</h2><p>{HOLIDAY_EN}</p></div><a class="more" href="en-location.html">Location details ›</a></div>
- <div class="grid g-l">{en_clinic_cards()}</div>
+ <div class="grid g-l g-stack">{en_clinic_cards()}</div>
 </div></section>
 <section class="sec" aria-labelledby="staff-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="staff-h">Doctors and Staff</h2><p>Our Japanese doctors and staff explain everything carefully in Japanese, so you can feel at ease.</p></div><a class="more" href="en-staff.html">About Us ›</a></div>
@@ -501,7 +501,7 @@ en_s = ph('About Us','Our Japanese doctors and staff explain everything carefull
 en_s += (f'<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap"><p class="lead rv">{EN_ABOUT}</p></div></section>'
  f'<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>Doctors and Staff</h2><p>Open a card to see their background.</p></div></div><div class="grid g-p">{en_doctor_cards()}</div>'
  f'<div style="display:flex;align-items:center;gap:14px;margin-top:24px">{img("abim-badge","American Board of Internal Medicine certification badge")}<p class="kv" style="margin:0">Dr. Maki Kuraoka: The American Board of Internal Medicine certified</p></div></div></section>'
- f'<section class="sec"><div class="wrap"><div class="sec-hd"><div><h2>Our locations</h2></div><a class="more" href="en-location.html">Locations ›</a></div><div class="grid g-l">{en_clinic_cards("clinic-about")}</div>'
+ f'<section class="sec"><div class="wrap"><div class="sec-hd"><div><h2>Our locations</h2></div><a class="more" href="en-location.html">Locations ›</a></div><div class="grid g-l g-stack">{en_clinic_cards("clinic-about")}</div>'
  f'<p class="kv" style="margin-top:20px">Medical Spa: {ext(SPA,"AdvancedMD Aesthetics of Atlanta (separate website)")}</p></div></section>' + cta_band())
 page_en('en-staff','About Us | Kuraoka Clinic','About Kuraoka Clinic: backgrounds of Dr. Maki Kuraoka, Dr. Mark Rheaume, Stephanie Moon PA-C, Dr. Kaoru Miyazaki, Megumi Omonishi Ph.D. and partner physician Dr. Takashi Matsuki, and our Atlanta, Dallas and Ohio offices.', en_s, 'staff')
 
