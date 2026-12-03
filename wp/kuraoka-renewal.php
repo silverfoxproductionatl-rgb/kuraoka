@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Kuraoka Renewal (card design)
- * Description: Shows the new card-based design on the clinic's existing URLs. Keeps WordPress's own <title> and head output (wp_head), so URLs and page titles do not change. Add ?classic=1 to any URL to see the old design. Deactivate to switch back completely.
+ * Description: Preview mode: only logged-in administrators see the new design until it is switched public. Shows the new card-based design on the clinic's existing URLs. Keeps WordPress's own <title> and head output (wp_head), so URLs and page titles do not change. Add ?classic=1 to any URL to see the old design. Deactivate to switch back completely.
  * Author: Silver Fox Production ATL, Inc.
  * Version: 1.0.0
  */
@@ -21,6 +21,7 @@ add_action('template_redirect', function () {
 	if (isset($_GET['classic']) || isset($_GET['elementor-preview']) || is_preview()) return;
 	$data = get_option('kr_renewal_data');
 	if (!is_array($data) || empty($data['pages'])) return;
+	if (!get_option('kr_renewal_public') && !current_user_can('manage_options')) return; // preview: admins only
 	$path = kr_renewal_path();
 	if (empty($data['pages'][$path])) return;
 
@@ -60,8 +61,22 @@ add_action('admin_menu', function () {
 		echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="kr_import">';
 		wp_nonce_field('kr_import');
 		submit_button('Import / update design from GitHub');
+		echo '</form>';
+		$pub = (bool) get_option('kr_renewal_public');
+		echo '<h2>Visibility</h2><p>Now: <strong>' . ($pub ? 'PUBLIC – everyone sees the new design' : 'PREVIEW – only logged-in administrators see the new design') . '</strong></p>';
+		echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="kr_toggle">';
+		wp_nonce_field('kr_toggle');
+		submit_button($pub ? 'Switch back to preview (admins only)' : 'Make the new design public', $pub ? 'secondary' : 'primary');
 		echo '</form><p>Old design on any page: add <code>?classic=1</code> to the URL. To switch back completely, deactivate this plugin/snippet.</p></div>';
 	});
+});
+
+add_action('admin_post_kr_toggle', function () {
+	if (!current_user_can('manage_options')) wp_die('Not allowed');
+	check_admin_referer('kr_toggle');
+	update_option('kr_renewal_public', get_option('kr_renewal_public') ? 0 : 1, false);
+	wp_safe_redirect(admin_url('tools.php?page=kr-renewal'));
+	exit;
 });
 
 add_action('admin_post_kr_import', function () {
