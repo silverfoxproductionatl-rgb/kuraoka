@@ -392,3 +392,6 @@ body{background:#fbfcfe}
 @media (max-width:600px){.card .ci.fit img{padding:6px 6px 44px}}
 .panel figure.fit{background:#fff;display:grid;place-items:center}
 .panel figure.fit img{width:auto;max-width:100%;max-height:min(40vh,340px);padding:16px}
+.ft .cr .credit{margin-left:auto}
+.ft .cr .credit a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+.nobr{white-space:nowrap}
