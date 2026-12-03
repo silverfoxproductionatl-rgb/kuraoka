@@ -37,6 +37,8 @@ const hd=d.querySelector('.hd');
 const setH=()=>root.style.setProperty('--hh',hd.offsetHeight+'px');
 const hdObs=new ResizeObserver(setH);hdObs.observe(hd);setH();
 
+/* keep the current page visible in the scrollable menu row */
+const sn=d.querySelector('.subnav [aria-current=page]');if(sn){const n=sn.parentElement;n.scrollLeft=Math.max(0,sn.offsetLeft-n.clientWidth/2+sn.offsetWidth/2)}
 /* mobile menu + call panel */
 const menuBtn=d.querySelector('.menu-btn'),sheet=d.querySelector('.sheet'),pop=d.querySelector('.callpop');
 const closeMenus=()=>{sheet&&sheet.classList.remove('open');menuBtn&&menuBtn.setAttribute('aria-expanded','false');

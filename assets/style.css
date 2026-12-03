@@ -505,3 +505,43 @@ html.intro-on{overflow:hidden}
   75%{transform:translateY(-14px) rotate(1.6deg)}}
 .card[data-group=pkg]:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.ph-jitter .ph-img img,.js .card[data-group=pkg].rv.in{animation:none}}
+
+/* ===== header: language switch always visible + scrollable menu row on tablet/phone ===== */
+.hd{height:auto}
+.hd-in{height:var(--row,60px)}
+.lang-pill{display:none;flex:none;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 12px;border-radius:999px;
+  border:1.5px solid var(--brand-d);color:var(--brand-d);font-weight:700;font-size:13px;white-space:nowrap;background:#fff}
+.lang-pill:hover{text-decoration:none;background:var(--brand-l)}
+.cta .short{display:none}
+.subnav{display:none}
+@media (max-width:1080px){
+  .lang-pill{display:inline-flex;margin-inline-start:auto}
+  .hd-in .cta{margin-inline-start:0}
+  .subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    padding:0 var(--pad) 10px;scroll-padding-inline:var(--pad)}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav a{flex:none;font-size:14px;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid #e3e6ec;border-radius:999px;padding:7px 14px;white-space:nowrap}
+  .subnav a:hover{text-decoration:none;background:var(--brand-l)}
+  .subnav a[aria-current=page]{background:var(--brand-d);border-color:var(--brand-d);color:#fff;font-weight:600}
+}
+@media (max-width:600px){
+  .hd-in{--row:56px;gap:8px}
+  .cta .full{display:none}.cta .short{display:inline}
+  .cta{padding:10px 14px}
+}
+
+/* ===== no awkward line breaks in Japanese headings and short lines ===== */
+h1,h2,h3,.subtitle,.lead,.slide-tx p,.sec-hd p,.card .ds{word-break:auto-phrase;line-break:strict}
+.subtitle{margin:6px 0 18px;font-size:clamp(16px,2.2vw,24px);line-height:1.5;color:var(--ink2);font-weight:500}
+
+/* ===== phones: the frosted panel sits under the photo so faces and photos stay visible ===== */
+@media (max-width:600px){
+  .glass{position:static;margin:0;border-radius:0;border:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 12px 0}
+  .ph-card .ci{aspect-ratio:auto}
+  .ph-card .ci img{aspect-ratio:3/2}
+  .ph-card .ci.fit img{aspect-ratio:auto;height:auto;max-height:180px;padding:6px}
+  .ph-card .cb{padding-top:6px}
+  .glass .st{width:30px;height:30px}
+}
+@media (max-width:600px){.ph-card .ci img{height:auto}}
+@media (max-width:600px){.ph-card .ci{background:#fff}}

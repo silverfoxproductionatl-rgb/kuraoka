@@ -216,13 +216,15 @@ def header(cur):
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if k==cur else ""}>{t}</a>' for h, t, k in NAV)
     nav += f'<a class="lang" href="{PAIR(CUR[0])}.html" lang="en">English</a>'
     sheet = ''.join(f'<a class="m" href="{h}">{t}</a>' for h, t, k in NAV)
+    subnav = ''.join(f'<a href="{h}"{" aria-current=page" if k==cur else ""}>{t}</a>' for h, t, k in NAV)
     sheet += ('<h4>そのほか</h4>' + f'<a class="m" href="careers.html">求人情報</a>' + ext(SPA, 'メディカルスパ（美容診療）↗', 'm') + f'<a class="m" href="{PAIR(CUR[0])}.html" lang="en">English</a>')
     return (f'<header class="hd"><div class="hd-in"><a class="logo" href="index.html" aria-label="{SITE} トップページ">{img("logo", "Kuraoka Clinic 倉岡クリニック", lazy=False)}</a>'
             f'<nav class="nav" aria-label="メインメニュー">{nav}</nav>'
-            f'<button class="cta" type="button" data-call aria-expanded="false" aria-controls="callpop">{PHONE}<span>予約・お問い合わせ</span></button>'
+            f'<a class="lang-pill" href="{PAIR(CUR[0])}.html" lang="en" aria-label="English">EN</a>'
+            f'<button class="cta" type="button" data-call aria-expanded="false" aria-controls="callpop">{PHONE}<span class="full">予約・お問い合わせ</span><span class="short">予約</span></button>'
             f'<button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="sheet">'
             f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
-            f'</div></header><nav class="sheet" id="sheet" aria-label="モバイルメニュー">{sheet}</nav>{callpop()}')
+            f'</div><nav class="subnav" aria-label="メニュー">{subnav}</nav></header><nav class="sheet" id="sheet" aria-label="モバイルメニュー">{sheet}</nav>{callpop()}')
 
 def footer():
     cl = ''.join(f'<div><h4>{c["name"]}</h4><ul><li><a href="{telhref(c["tel"])}">{c["tel"]}</a></li><li><a href="mailto:{c["mail"]}">{c["mail"]}</a></li>'
@@ -405,7 +407,7 @@ ld = {"@context":"https://schema.org","@graph":[{"@type":"MedicalClinic","name":
 
 index_body = f'''{hero()}
 <section class="sec" aria-labelledby="welcome-h"><div class="wrap">
- <h1 id="welcome-h" class="rv" style="font-size:clamp(26px,3.6vw,40px);margin-bottom:16px">倉岡クリニック<br><span style="font-size:.6em;color:var(--ink2);font-weight:500">日本語と英語で行う、バイリンガルの最先端医療サービス</span></h1>
+ <h1 id="welcome-h" class="rv" style="font-size:clamp(26px,3.6vw,40px);margin-bottom:16px">倉岡クリニック</h1><p class="subtitle rv">日本語と英語で行う、<wbr>バイリンガルの<wbr>最先端医療サービス</p>
  <p class="lead rv">{WELCOME}</p>
 </div></section>
 <section class="sec alt" id="services" aria-labelledby="svc-h"><div class="wrap">

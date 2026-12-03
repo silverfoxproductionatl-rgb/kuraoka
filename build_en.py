@@ -64,13 +64,15 @@ def header_en(cur=None):
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if k==cur else ""}>{t}</a>' for h, t, k in NAV_EN)
     nav += f'<a class="lang" href="{PAIR(CUR[0])}.html" lang="ja">日本語</a>'
     sheet = ''.join(f'<a class="m" href="{h}">{t}</a>' for h, t, k in NAV_EN)
+    subnav = ''.join(f'<a href="{h}"{" aria-current=page" if k==cur else ""}>{t}</a>' for h, t, k in NAV_EN)
     sheet += ('<h4>More</h4><a class="m" href="en-careers.html">Careers</a>' + ext(SPA, 'Medical Spa (cosmetic treatments) ↗', 'm') + f'<a class="m" href="{PAIR(CUR[0])}.html" lang="ja">日本語</a>')
     return (f'<header class="hd" data-lang="en"><div class="hd-in"><a class="logo" href="en.html" aria-label="Kuraoka Clinic home">{img("logo", "Kuraoka Clinic", lazy=False)}</a>'
             f'<nav class="nav" aria-label="Main menu">{nav}</nav>'
-            f'<button class="cta" type="button" data-call aria-expanded="false" aria-controls="callpop">{PHONE}<span>Appointments</span></button>'
+            f'<a class="lang-pill" href="{PAIR(CUR[0])}.html" lang="ja" aria-label="日本語">日本語</a>'
+            f'<button class="cta" type="button" data-call aria-expanded="false" aria-controls="callpop">{PHONE}<span class="full">Appointments</span><span class="short">Call</span></button>'
             f'<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet">'
             f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
-            f'</div></header><nav class="sheet" id="sheet" aria-label="Mobile menu">{sheet}</nav>{callpop_en()}')
+            f'</div><nav class="subnav" aria-label="Menu">{subnav}</nav></header><nav class="sheet" id="sheet" aria-label="Mobile menu">{sheet}</nav>{callpop_en()}')
 
 def footer_en():
     cl = ''.join(f'<div><h4>{EN_CL[c["id"]]["name"]}</h4><ul><li><a href="{telhref(c["tel"])}">{EN_CL[c["id"]]["tel"]}</a></li><li><a href="mailto:{c["mail"]}">{c["mail"]}</a></li><li>{ext(c["fb"], "Facebook")}</li></ul></div>' for c in CLINICS)
@@ -200,7 +202,7 @@ def en_hero():
 EN_WELCOME = 'Kuraoka Clinic provides general internal medicine and pediatric services, including regular adult medical examinations, pediatric examinations, gynecological examinations, smoking cessation clinic, pain clinics, and counseling. Our clinic offers cutting edge medical care in Georgia, Ohio, Texas and Online Telemedicine.'
 en_index = f'''{en_hero()}
 <section class="sec" aria-labelledby="welcome-h"><div class="wrap">
- <h1 id="welcome-h" class="rv" style="font-size:clamp(26px,3.6vw,40px);margin-bottom:16px">Kuraoka Clinic<br><span style="font-size:.6em;color:var(--ink2);font-weight:500">Cutting edge medical care in Japanese and English</span></h1>
+ <h1 id="welcome-h" class="rv" style="font-size:clamp(26px,3.6vw,40px);margin-bottom:16px">Kuraoka Clinic</h1><p class="subtitle rv">Cutting edge medical care in Japanese and English</p>
  <p class="lead rv">{EN_WELCOME}</p>
 </div></section>
 <section class="sec alt" id="services" aria-labelledby="svc-h"><div class="wrap">
