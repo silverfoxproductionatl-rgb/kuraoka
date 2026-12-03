@@ -417,3 +417,21 @@ body{background:#fbfcfe}
 .js .g-p > .card.rv.in{opacity:1;transform:none;animation:kr-slide .8s cubic-bezier(.22,1.25,.36,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
 @keyframes kr-slide{0%{opacity:0;transform:translateX(min(60vw,520px)) rotate(4deg) scale(.94)}55%{opacity:1}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.js .g-p > .card.rv{opacity:1;transform:none}.js .g-p > .card.rv.in{animation:none}}
+/* 診療科目: after popping in, float gently in place for ~3 seconds (a soft wave across the grid) */
+.js .g-s > .card.rv.in{animation:kr-pop .72s cubic-bezier(.34,1.56,.64,1) backwards,kr-bob 1s ease-in-out 3;
+  animation-delay:calc(var(--i,0) * 70ms),calc(var(--i,0) * 70ms + 760ms)}
+@keyframes kr-bob{0%,100%{transform:none}30%{transform:translateY(-6px) rotate(-.8deg)}70%{transform:translateY(-2px) rotate(.6deg)}}
+
+/* 特集・お知らせ: cards drop in from above, one after another */
+.js .card[data-group=topics].rv,.js .card[data-group=en-up].rv{opacity:0;transform:translateY(-110px);transition:box-shadow .35s var(--ease)}
+.js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in{opacity:1;transform:none;animation:kr-drop .9s cubic-bezier(.34,1.38,.64,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes kr-drop{0%{opacity:0;transform:translateY(-140px) rotate(-3deg)}45%{opacity:1}100%{opacity:1;transform:none}}
+
+/* 3つの医院: soft "fuwan" lift on hover */
+@media (hover:hover){
+  .card[data-group^=clinic],.card[data-group=en-loc]{transition:transform .65s cubic-bezier(.34,1.56,.64,1),box-shadow .65s var(--ease)}
+  .card[data-group^=clinic]:hover,.card[data-group=en-loc]:hover{transform:translateY(-14px) scale(1.025);box-shadow:0 26px 50px rgba(40,60,90,.18)}
+  .card[data-group^=clinic]:hover .ci img,.card[data-group=en-loc]:hover .ci img{transform:scale(1.05)}
+}
+@media (prefers-reduced-motion:reduce){.js .card[data-group=topics].rv,.js .card[data-group=en-up].rv{opacity:1;transform:none}
+  .js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in,.js .g-s > .card.rv.in{animation:none}}
