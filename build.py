@@ -126,10 +126,15 @@ def card_sm(group, icon, title, ds, detail, href=None, im=None, label=None):
 
 def card_ph(group, im, title, ds, detail, ey='', href=None, label=None, portrait=False, alt=None, fig='', badge=''):
     eyh = f'<p class="ey">{ey}</p>' if ey else ''
-    return (f'<article class="card ph-card rv" data-group="{group}" tabindex="0" role="button" aria-haspopup="dialog">'
-            f'<div class="ci{" portrait" if portrait else ""}">{img(im, alt or title)}'
-            f'<div class="glass">{badge}<div class="gt">{eyh}<h3>{title}</h3></div></div></div>'
-            f'<div class="cb"><p class="ds">{ds}</p><span class="go">{GO()}</span></div>'
+    if portrait:  # name below the photo so it never covers the face
+        media = f'<div class="ci portrait">{img(im, alt or title)}</div>'
+        body = f'<div class="cb">{eyh}<h3>{title}</h3><p class="ds">{ds}</p><span class="go">{GO()}</span></div>'
+    else:
+        media = (f'<div class="ci">{img(im, alt or title)}'
+                 f'<div class="glass">{badge}<div class="gt">{eyh}<h3>{title}</h3></div></div></div>')
+        body = f'<div class="cb"><p class="ds">{ds}</p><span class="go">{GO()}</span></div>'
+    cls = 'card rv' if portrait else 'card ph-card rv'
+    return (f'<article class="{cls}" data-group="{group}" tabindex="0" role="button" aria-haspopup="dialog">{media}{body}'
             f'<div class="det"{det_attrs(im, fig or ("portrait" if portrait else ""), href, label, alt)}>{detail}</div></article>')
 
 def card_tx(group, num, title, ds, detail, href=None, label=None):
@@ -786,7 +791,7 @@ en_body = f"""{en_hero}
 </div></div></section>
 <section class="sec" id="about" aria-labelledby="ab-h"><div class="wrap"><div class="sec-hd"><div><h2 id="ab-h">About Us</h2></div></div><p class="lead rv">{EN_ABOUT}</p></div></section>
 <section class="sec alt" id="doctors" aria-labelledby="dr-h"><div class="wrap"><div class="sec-hd"><div><h2 id="dr-h">Doctors</h2></div></div><div class="grid g-p">
-{''.join(card_ph('en-doc', im, n, role, ''.join(f'<p><b>{k}:</b><br>{v}</p>' for k, v in rows), ey=role, portrait=True, alt=n) for im, n, role, rows in EN_DOCS)}
+{''.join(card_ph('en-doc', im, n, '', ''.join(f'<p><b>{k}:</b><br>{v}</p>' for k, v in rows), ey=role, portrait=True, alt=n) for im, n, role, rows in EN_DOCS)}
 </div></div></section>
 <section class="sec" id="locations" aria-labelledby="lc-h"><div class="wrap"><div class="sec-hd"><div><h2 id="lc-h">Locations</h2></div></div><div class="grid g-l">
 {''.join(card_ph('en-loc', c['img'], EN_LOC[c['id']][0], f'{c["city"]}, {c["region"]}<br>{EN_HOURS[c["id"]][0][0]}: {EN_HOURS[c["id"]][0][1]}', en_clinic_detail(c), ey=c['state_en'], alt=f'{EN_LOC[c["id"]][0]} staff', badge=state_svg(c['st'], c['state_en'])) for c in CLINICS)}

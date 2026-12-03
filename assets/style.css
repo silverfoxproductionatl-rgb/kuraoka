@@ -376,3 +376,4 @@ body{background:#fbfcfe}
   .slide-tx{left:12px;right:12px;bottom:46px;padding:16px 18px}
   .ph-card .cb{padding-top:10px}
 }
+.card .ds:empty{display:none}
