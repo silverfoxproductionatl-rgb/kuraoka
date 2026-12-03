@@ -577,3 +577,14 @@ a,button,.card{touch-action:manipulation}
 /* continuous animations pause while off screen */
 .ph-jitter.off .ph-img img,.js .grid.off > .card[data-group=pkg].rv.in{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.js .g-p > .card.rv.in,.js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in{animation:none}}
+
+/* ===== 特集・お知らせ: no falling; cards appear softly, then float gently for about 5 seconds ===== */
+.js .card[data-group=topics].rv,.js .card[data-group=en-up].rv{opacity:0;transform:translateY(14px)}
+.js .card[data-group=topics].rv:not(.in),.js .card[data-group=en-up].rv:not(.in){visibility:visible}
+.js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in{opacity:1;transform:none;
+  animation:kr-soft .6s ease-out backwards,kr-float 1.25s ease-in-out 4;
+  animation-delay:calc(var(--i,0) * 90ms),calc(var(--i,0) * 90ms + 600ms)}
+@keyframes kr-soft{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes kr-float{0%,100%{transform:none}35%{transform:translateY(-7px) rotate(-.6deg)}70%{transform:translateY(-2px) rotate(.5deg)}}
+@media (prefers-reduced-motion:reduce){.js .card[data-group=topics].rv,.js .card[data-group=en-up].rv{opacity:1;transform:none}
+  .js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in{animation:none}}
