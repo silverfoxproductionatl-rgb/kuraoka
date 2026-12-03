@@ -6,14 +6,14 @@ HOLIDAY_EN = 'Closed on major U.S. holidays.'
 EN_CL = {
  'atlanta': dict(name='Atlanta location', short='Mon, Tue, Thu, Fri 8:30 AM to 4:30 PM / <span class="nobr">Sat 8:30 AM to Noon</span>', tel='770.980.0000', fax='770.217.4164',
    addr='1640 Powers Ferry Road SE • Bldg. 30, Suite 100<br>Marietta, GA 30067', note=''),
- 'dallas': dict(name='Dallas location', short='Mon to Fri 8:30 AM to 4:30 PM', tel='972.306.0808', fax='678.890.8291',
+ 'dallas': dict(name='Dallas location', short='Mon to Fri 9 AM to 4 PM', tel='972.306.0808', fax='678.890.8291',
    addr='3012 E. Hebron Pkwy. • Suite 104<br>Carrollton, TX 75010', note=''),
  'ohio': dict(name='Ohio location', short='Mon, Tue, Wed, Fri 8:30 AM to 4:30 PM / <span class="nobr">Sat 8:30 AM to Noon</span>', tel='614.766.5500', fax='614.489.6391',
    addr='1151 Bethel Road, Suite 101<br>Columbus, OH 43220', note='Ohio office has moved.* Please enter through the right door of the main entrance on the road side, take the elevator down to the first floor, and proceed to the right.'),
 }
 EN_HOURS = {
  'atlanta': [('Monday','8:30 AM to 4:30 PM'),('Tuesday','8:30 AM to 4:30 PM'),('Wednesday','Closed'),('Thursday','8:30 AM to 4:30 PM'),('Friday','8:30 AM to 4:30 PM'),('Saturday','8:30 AM to Noon'),('Sunday','Closed')],
- 'dallas': [('Monday','8:30 AM to 4:30 PM'),('Tuesday','8:30 AM to 4:30 PM'),('Wednesday','8:30 AM to 4:30 PM'),('Thursday','8:30 AM to 4:30 PM'),('Friday','8:30 AM to 4:30 PM'),('Saturday','Closed'),('Sunday','Closed')],
+ 'dallas': [('Monday','9 AM to 4 PM'),('Tuesday','9 AM to 4 PM'),('Wednesday','9 AM to 4 PM'),('Thursday','9 AM to 4 PM'),('Friday','9 AM to 4 PM'),('Saturday','Closed'),('Sunday','Closed')],
  'ohio': [('Monday','8:30 AM to 4:30 PM'),('Tuesday','8:30 AM to 4:30 PM'),('Wednesday','8:30 AM to 4:30 PM'),('Thursday','Closed'),('Friday','8:30 AM to 4:30 PM'),('Saturday','8:30 AM to Noon'),('Sunday','Closed')],
 }
 def en_hours(cid):
@@ -474,8 +474,8 @@ en_h += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div cla
    '<p>The following overseas travel insurance purchased in Japan can be used cashless (we bill the insurer for you).</p><ul>' + ''.join(f'<li>{x}</li>' for x in TRAVEL_EN) + '</ul><p><b>* Checkups, vaccinations and preexisting conditions are not covered.</b></p>')
  + card_tx('ins','U.S. insurance','In network and out of network','If we have a contract with your insurer, it is “in network.”',
    '<p>If our clinic has a contract with your insurance company, it is “in network.” Other insurance companies without a contract are “out of network.”</p><p>* Even with out of network insurance, your insurer may pay depending on your plan.</p><p>* For other insurance, please contact us by phone or email.</p>')
- + card_tx('ins','Atlanta location','In Network insurance','Blue Cross Blue Shield (PPO &amp; POS), Cigna, Aetna, Humana, Ambetter, First Health',
-   '<ul class="chips">' + ''.join(f'<li>{x}</li>' for x in ['Blue Cross Blue Shield (PPO and POS only; HMO is out of network)','Cigna','Aetna','Humana','Ambetter','First Health']) + '</ul><p>Please contact us about other insurances.</p><p>* Even with out of network insurance, your insurer may pay depending on your plan.</p><p class="kv">770.980.0000 / info@kuraokaclinic.com</p>')
+ + card_tx('ins','Atlanta location','In Network insurance','Blue Cross Blue Shield (PPO &amp; POS), Cigna, Aetna, Ambetter, First Health',
+   '<ul class="chips">' + ''.join(f'<li>{x}</li>' for x in ['Blue Cross Blue Shield (PPO and POS only; HMO is out of network)','Cigna','Aetna','Ambetter','First Health']) + '</ul><p>Please contact us about other insurances.</p><p>* Even with out of network insurance, your insurer may pay depending on your plan.</p><p class="kv">770.980.0000 / info@kuraokaclinic.com</p>')
  + card_tx('ins','Ohio location','In Network insurance','UHC, UMR, Surest',
    '<ul class="chips">' + ''.join(f'<li>{x}</li>' for x in ['UHC','UMR','Surest']) + '</ul><p>Please contact us about other insurances.</p><p class="kv">614.766.5500 / ohio@kuraokaclinic.com</p>')
  + card_tx('ins','Dallas location','Insurance','Please contact us by phone or email.','<p>Please contact us by phone or email.</p><p class="kv">972.306.0808 / dallas@kuraokaclinic.com</p>')

@@ -72,8 +72,8 @@ CLINICS = [
       map='kuraoka%20clinic%20atlanta', note='', state='ジョージア州'),
  dict(id='dallas', name='ダラス医院', en='Dallas', tel='972-306-0808', fax='678.890.8291', mail='dallas@kuraokaclinic.com',
       addr='3012 E. Hebron Pkwy. • Suite 104<br>Carrollton, TX 75010', street='3012 E. Hebron Pkwy., Suite 104', city='Carrollton', region='TX', zip='75010',
-      hours=[('月曜日','09:00 - 17:00'),('火曜日','09:00 - 17:00'),('水曜日','09:00 - 17:00'),('木曜日','09:00 - 17:00'),('金曜日','09:00 - 17:00'),('土曜日','休診'),('日曜日','休診')],
-      short='月〜金 9:00–17:00', fb='https://www.facebook.com/profile.php?id=100063895420030', img='staff-dallas', st='tx', state_en='Texas',
+      hours=[('月曜日','09:00 - 16:00'),('火曜日','09:00 - 16:00'),('水曜日','09:00 - 16:00'),('木曜日','09:00 - 16:00'),('金曜日','09:00 - 16:00'),('土曜日','休診'),('日曜日','休診')],
+      short='月〜金 9:00–16:00', fb='https://www.facebook.com/profile.php?id=100063895420030', img='staff-dallas', st='tx', state_en='Texas',
       map='kuraoka%20clinic%20dallas', note='', state='テキサス州'),
  dict(id='ohio', name='オハイオ医院', en='Ohio', tel='614-766-5500', fax='614-489-6391', mail='ohio@kuraokaclinic.com',
       addr='1151 Bethel Road • Suite 101<br>Columbus, OH 43220', street='1151 Bethel Road, Suite 101', city='Columbus', region='OH', zip='43220',
@@ -676,7 +676,7 @@ sub('forms','各種書類','倉岡クリニック各医院（アトランタ・�
 
 # --- 保険
 TRAVEL = ['AIU','東京海上日動火災保険','三井住友保険','損保日本興亜','JI','アイオイ','プレステージ']
-ATL_INS = ['Blue Cross Blue Shield (PPO, POSのみ　※HMOはネットワーク外扱い)','Cigna','Aetna','Humana','Ambetter','First Health']
+ATL_INS = ['Blue Cross Blue Shield (PPO, POSのみ　※HMOはネットワーク外扱い)','Cigna','Aetna','Ambetter','First Health']
 OH_INS = ['UHC','UMR','Surest']
 h_body = ph('保険の取り扱いについて','倉岡クリニックでは、下記の健康保険をご利用頂けます。')
 h_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap">'
@@ -686,7 +686,7 @@ h_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div c
    '<p>下記の日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます。（代理請求サービス）</p><ul>' + ''.join(f'<li>{x}</li>' for x in TRAVEL) + '</ul><p><b>＊健診、予防接種、持病は対象外となります。</b></p>')
  + card_tx('ins','アメリカの保険','ネットワーク内・外について','当院と保険会社との間に契約があれば「ネットワーク内」になります。',
    '<p>当院と保険会社との間に契約があれば「ネットワーク内」になり、契約のないその他の保険会社は「ネットワーク外」になります。</p><p>＊ネットワーク外の保険をお持ちの方でも加入されているプランにより保険会社より支払いがある場合もあります。</p><p>＊その他の保険に付いては、お電話やEメールでお問い合せください。</p>')
- + card_tx('ins','アトランタ医院','ネットワーク内の保険','Blue Cross Blue Shield (PPO, POS)、Cigna、Aetna、Humana、Ambetter、First Health',
+ + card_tx('ins','アトランタ医院','ネットワーク内の保険','Blue Cross Blue Shield (PPO, POS)、Cigna、Aetna、Ambetter、First Health',
    '<ul>' + ''.join(f'<li>{x}</li>' for x in ATL_INS) + '</ul><p>＊その他の保険に付いては、お電話やEメールでお問い合せください。</p><p>＊ネットワーク外の保険をお持ちの方でも加入されているプランにより保険会社より支払いがある場合もあります。</p><p class="kv">770-980-0000／info@kuraokaclinic.com</p>')
  + card_tx('ins','オハイオ医院','ネットワーク内の保険','UHC、UMR、Surest',
    '<ul>' + ''.join(f'<li>{x}</li>' for x in OH_INS) + '</ul><p>＊その他の保険に付いては、お電話やEメールでお問い合せください。</p><p class="kv">614-766-5500／ohio@kuraokaclinic.com</p>')
