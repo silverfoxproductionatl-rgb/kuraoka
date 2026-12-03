@@ -750,7 +750,7 @@ def footer_en():
             f'<div><h4>Links</h4><ul><li><a href="index.html" lang="ja">日本語サイト</a></li><li>{ext(SPA, "Medical Spa")}</li><li>{ext("https://doxy.me/kuraoka", "Telemedicine (doxy.me)")}</li></ul></div></div>'
             f'<div class="cr"><span>© 2026 Kuraoka Clinic. All rights reserved.</span><span>Closed on major US holidays.</span></div></footer>')
 
-EN_INTRO = 'Kuraoka Clinic offers internal medicine and pediatric care, adult physicals, pediatric checkups, women’s health exams, pain treatment, help to quit smoking and counseling. You can see us at our clinics in Georgia, Ohio and Texas, or online by video.'
+EN_INTRO = 'Kuraoka Clinic offers internal medicine and pediatric care, adult physicals, pediatric checkups, women’s health exams, pain treatment, help to quit smoking and counseling. You can see us at our clinics in Georgia, Ohio and Texas, or online through telemedicine.'
 EN_ABOUT = 'Kuraoka Clinic provides internal medicine and pediatric care, full medical checkups, pediatric checkups, women’s health exams, a quit smoking program, pain treatment and counseling, all in Japanese and English. With clinics in Georgia, Ohio and Texas, we help Japanese families living in the United States take care of their health.'
 EN_SVC = [
  ('hero-family','Internal Medicine and Pediatrics','Care for adults and children, from colds to chronic conditions.',
@@ -778,7 +778,7 @@ EN_DOCS = [
 LANG[0] = 'en'
 en_hero = (f'<section class="hero" aria-label="Kuraoka Clinic"><div class="hero-track"><div class="slide">{img("hero-family", "Kuraoka Clinic", lazy=False)}'
            f'<div class="slide-tx"><h1 style="font-size:clamp(30px,4.6vw,52px);font-weight:700;line-height:1.15">Kuraoka Clinic</h1>'
-           f'<p>Internal medicine and pediatrics in Georgia, Texas and Ohio, plus video visits.</p><button class="btn btn-p" type="button" data-call>Call to book a visit</button></div></div></div></section>')
+           f'<p>Internal medicine and pediatrics in Georgia, Texas and Ohio, plus telemedicine.</p><button class="btn btn-p" type="button" data-call>Call to book a visit</button></div></div></div></section>')
 en_cta_tels = ''.join(f'<a href="{telhref(c["tel"])}"><small>{EN_LOC[c["id"]][0]}</small>{EN_LOC[c["id"]][1]}</a>' for c in CLINICS)
 en_body = f"""{en_hero}
 <section class="sec"><div class="wrap"><h2 class="rv" style="font-size:clamp(24px,3.2vw,36px);margin-bottom:14px">Welcome</h2><p class="lead rv">{EN_INTRO}</p></div></section>
