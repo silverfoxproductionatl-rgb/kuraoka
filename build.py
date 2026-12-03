@@ -51,6 +51,10 @@ import hashlib
 VER = hashlib.md5(b''.join((ROOT/'assets'/f).read_bytes() for f in ('style.css','app.js'))).hexdigest()[:8]
 
 LANG = ['ja']
+CUR = ['index']
+def PAIR(slug):
+    if slug.startswith('en'): return 'index' if slug == 'en' else slug[3:]
+    return 'en' if slug == 'index' else 'en-' + slug
 def GO(): return 'More information' if LANG[0] == 'en' else '詳しく見る'
 def CREDIT(url):
     return (f'<span class="credit">Website designed by <a href="{url}" target="_blank" rel="noopener">'
@@ -170,6 +174,7 @@ def clinic_cards(group='clinic'):
     return ''.join(out)
 
 def cta_band():
+    if LANG[0] == 'en': return cta_band_en()
     tels = ''.join(f'<a href="{telhref(c["tel"])}"><small>{c["name"]}</small>{c["tel"]}</a>' for c in CLINICS)
     return (f'<section class="sec" aria-labelledby="cta-h"><div class="wrap"><div class="band-cta rv">'
             f'<div><h2 id="cta-h">ご予約・お問い合わせ</h2><p>ご予約はお電話で承っております。日本語でお気軽にご相談ください。'
@@ -186,8 +191,12 @@ WP_PATH = {'index':'/','services':'/services/','naika':'/services/naika-shonika/
  'hoken':'/hoken/','location':'/location/','staff':'/staff/','careers':'/careers/','en':'/home-en/'}
 WP_PAGES = {}
 WP_LANG = {}
+WP_TITLE = {}
+for _k in list(WP_PATH):
+    if _k not in ('en',): WP_PATH['en-' + _k] = '/en' + WP_PATH[_k]
+WP_PATH['en-index'] = '/home-en/'
 def wplinks(h):
-    return re.sub(r'(["\'])([a-z]+)\.html(#[\w-]+)?\1', lambda m: m.group(1) + WP_PATH[m.group(2)] + (m.group(3) or '') + m.group(1), h)
+    return re.sub(r'(["\'])([a-z][a-z-]*)\.html(#[\w-]+)?\1', lambda m: m.group(1) + WP_PATH[m.group(2)] + (m.group(3) or '') + m.group(1), h)
 
 INTRO = lambda: (f'<div class="intro" id="intro" aria-hidden="true"><img src="{ifile("logo")}" alt="" width="230" height="100"></div>'
     "<script>try{if(sessionStorage.getItem('krIntro'))document.getElementById('intro').remove();else sessionStorage.setItem('krIntro','1')}catch(e){}</script>")
@@ -205,9 +214,9 @@ def callpop():
 
 def header(cur):
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if k==cur else ""}>{t}</a>' for h, t, k in NAV)
-    nav += '<a class="lang" href="en.html" lang="en">English</a>'
+    nav += f'<a class="lang" href="{PAIR(CUR[0])}.html" lang="en">English</a>'
     sheet = ''.join(f'<a class="m" href="{h}">{t}</a>' for h, t, k in NAV)
-    sheet += ('<h4>そのほか</h4>' + f'<a class="m" href="careers.html">求人情報</a>' + ext(SPA, 'メディカルスパ（美容診療）↗', 'm') + '<a class="m" href="en.html" lang="en">English</a>')
+    sheet += ('<h4>そのほか</h4>' + f'<a class="m" href="careers.html">求人情報</a>' + ext(SPA, 'メディカルスパ（美容診療）↗', 'm') + f'<a class="m" href="{PAIR(CUR[0])}.html" lang="en">English</a>')
     return (f'<header class="hd"><div class="hd-in"><a class="logo" href="index.html" aria-label="{SITE} トップページ">{img("logo", "Kuraoka Clinic 倉岡クリニック", lazy=False)}</a>'
             f'<nav class="nav" aria-label="メインメニュー">{nav}</nav>'
             f'<button class="cta" type="button" data-call aria-expanded="false" aria-controls="callpop">{PHONE}<span>予約・お問い合わせ</span></button>'
@@ -227,10 +236,11 @@ def footer():
             f'<div class="ft-grid" style="margin-top:24px"><div class="fl"></div><div><h4>当医院について</h4><ul><li><a href="staff.html">医師・スタッフ</a></li><li><a href="hoken.html">保険の取り扱いについて</a></li><li><a href="location.html">ロケーション</a></li><li><a href="careers.html">求人情報</a></li></ul></div>'
             f'<div><h4>各種書類</h4><ul><li><a href="forms.html">各種書類のダウンロード</a></li></ul></div>'
             f'<div><h4>メディカルスパ</h4><ul><li>{ext(SPA, "AdvancedMD Aesthetics of Atlanta")}</li></ul></div>'
-            f'<div><h4>Language</h4><ul><li><a href="en.html" lang="en">English</a></li></ul></div></div>'
+            f'<div><h4>Language</h4><ul><li><a href="{PAIR(CUR[0])}.html" lang="en">English</a></li></ul></div></div>'
             f'<div class="cr"><span>Copyright © 2026 Kuraoka Clinic – All Rights Reserved</span>{CREDIT("https://silverfoxpro.com/jap/")}</div></footer>')
 
 def page(slug, title, desc, body, cur='', extra_head=''):
+    CUR[0] = slug
     t = title if LANG[0] == 'en' else f'{title}｜{SITE}' if slug != 'index' else f'{SITE}｜バイリンガルの最先端医療サービス（アトランタ・ダラス・オハイオ）'
     doc = f'''<!DOCTYPE html>
 <html lang="{LANG[0]}">
@@ -261,13 +271,16 @@ def page(slug, title, desc, body, cur='', extra_head=''):
     if WPMODE:
         en = LANG[0] == 'en'
         b = (INTRO() if slug in ('index', 'en') else '') + f'<a class="sr" href="#main">{"Skip to content" if en else "本文へスキップ"}</a>\n{header_en() if en else header(cur)}\n<main id="main">\n{body}\n</main>\n{footer_en() if en else footer()}'
-        if en: WP_LANG[WP_PATH[slug]] = 'en'
+        if en:
+            WP_LANG[WP_PATH[slug]] = 'en'
+            if slug != 'en': WP_TITLE[WP_PATH[slug]] = title
         WP_PAGES[WP_PATH[slug]] = wplinks(b)
         return
     (OUT/f'{slug}.html').write_text(doc, encoding='utf-8')
 
 def ph(title, lead='', crumb=True, im=None, alt='', ar=None, cls=''):
-    c = f'<p class="crumb"><a href="index.html">ホーム</a> › {title}</p>' if crumb else ''
+    en = LANG[0] == 'en'
+    c = f'<p class="crumb"><a href="{"en" if en else "index"}.html">{"Home" if en else "ホーム"}</a> › {title}</p>' if crumb else ''
     pic = ''
     if im:
         w, h = isize(im)
@@ -278,10 +291,12 @@ def ph(title, lead='', crumb=True, im=None, alt='', ar=None, cls=''):
     return f'<section class="ph {cls}">{c}<h1>{title}</h1>{f"<p>{lead}</p>" if lead else ""}{pic}</section>'
 
 def aside_call(extra=''):
+    if LANG[0] == 'en': return aside_call_en(extra)
     tels = ''.join(f'<p class="kv"><b>{c["name"]}</b><br><a href="{telhref(c["tel"])}">{c["tel"]}</a>　<a href="mailto:{c["mail"]}">{c["mail"]}</a></p>' for c in CLINICS)
     return f'<aside class="aside"><h3>ご予約・ご相談</h3>{tels}{extra}<button class="btn btn-p" type="button" data-call>{PHONE}電話で予約する</button></aside>'
 
 def pdf_links(kind='dock'):
+    if LANG[0] == 'en': return pdf_links_en()
     lab = {'atlanta':'アトランタ医院で受診の方','dallas':'ダラス医院で受診の方','ohio':'オハイオ医院で受診の方'}
     return '<div class="dl">' + ''.join(
         f'<a href="{UP}{DOCK_PDF[k]}" target="_blank" rel="noopener"><span>{lab[k]}<small>パッケージ詳細・価格・お申込書（PDF）</small></span>{DL}</a>' for k in ['atlanta','dallas','ohio']) + '</div>'
@@ -711,109 +726,13 @@ sub('careers','求人情報','倉岡クリニック オハイオ医院のスタ�
 
 print('built', sorted(p.name for p in OUT.glob('*.html')))
 
-# =====================================================================
-# ENGLISH (/home-en/): the clinic's own English from the existing page. Only changes: dashes between words removed, spelling typos fixed.
-EN_HOURS = {
- 'atlanta': [('Monday, Tuesday, Thursday, Friday','8:30 AM to 4:30 PM'),('Saturday','8:30 AM to Noon'),('Wednesday, Sunday and Holidays','Closed')],
- 'dallas': [('Monday to Friday','8:30 AM to 4:30 PM'),('Saturday, Sunday and Holidays','Closed')],
- 'ohio': [('Monday, Tuesday, Wednesday, Friday','8:30 AM to 4:30 PM'),('Saturday','8:30 AM to Noon'),('Thursday, Sunday and Holidays','Closed')],
-}
-EN_LOC = {'atlanta':('Atlanta location','770.980.0000','770.217.4164','1640 Powers Ferry Road SE • Bldg. 30, Suite 100<br>Marietta, GA 30067',''),
- 'dallas':('Dallas location','972.306.0808','678.890.8291','3012 E. Hebron Pkwy. • Suite 104<br>Carrollton, TX 75010',''),
- 'ohio':('Ohio location','614.766.5500','614.489.6391','1151 Bethel Road, Suite 101<br>Columbus, OH 43220','Ohio office has moved.* Please enter through the right door of the main entrance on the road side, take the elevator down to the first floor, and proceed to the right.')}
-
-def en_hours(cid):
-    return '<table class="hours"><tbody>' + ''.join(f'<tr{" class=off" if v=="Closed" else ""}><td>{d}</td><td>{v}</td></tr>' for d, v in EN_HOURS[cid]) + '</tbody></table>'
-
-def en_clinic_detail(c):
-    n, tel, fax, addr, note = EN_LOC[c['id']]
-    s = (f'<p class="stline">{state_svg(c["st"], c["state_en"])}<span>{c["state_en"]}</span></p><p class="kv">{addr}</p>'
-         f'<p class="kv">Phone: <a href="{telhref(c["tel"])}">{tel}</a>　FAX: {fax}<br>Email: <a href="mailto:{c["mail"]}">{c["mail"]}</a></p>'
-         f'<h3 style="font-size:15px;margin:14px 0 0">Hours</h3>{en_hours(c["id"])}')
-    if note: s += f'<p class="kv" style="margin-top:8px">{note}</p>'
-    s += f'<p class="kv" style="margin-top:12px">{ext("https://www.google.com/maps/search/?api=1&query=" + c["map"], "Google Maps")}　{ext(c["fb"], "Facebook")}</p>'
-    return s
-
-def callpop_en():
-    rows = ''.join(f'<div class="cp-row"><b>{EN_LOC[c["id"]][0]}</b><small>{EN_HOURS[c["id"]][0][0]}: {EN_HOURS[c["id"]][0][1]}</small><a class="tel" href="{telhref(c["tel"])}">{PHONE}{EN_LOC[c["id"]][1]}</a></div>' for c in CLINICS)
-    return (f'<div class="callpop" id="callpop" role="dialog" aria-label="Appointment"><h3>Please call to make an appointment.</h3>{rows}'
-            f'<p class="cp-note">Email: <a href="mailto:info@kuraokaclinic.com">info@kuraokaclinic.com</a>, <a href="mailto:dallas@kuraokaclinic.com">dallas@kuraokaclinic.com</a>, <a href="mailto:ohio@kuraokaclinic.com">ohio@kuraokaclinic.com</a></p></div>')
-
-def header_en():
-    items = [('#services','Services'),('#insurance','Insurance'),('#about','About Us'),('#doctors','Doctors'),('#locations','Locations')]
-    nav = ''.join(f'<a href="{h}">{t}</a>' for h, t in items) + '<a class="lang" href="index.html" lang="ja">日本語</a>'
-    sheet = ''.join(f'<a class="m" href="{h}">{t}</a>' for h, t in items) + '<a class="m" href="index.html" lang="ja">日本語</a>' + ext(SPA, 'Medical Spa ↗', 'm')
-    return (f'<header class="hd" data-lang="en"><div class="hd-in"><a class="logo" href="en.html" aria-label="Kuraoka Clinic">{img("logo", "Kuraoka Clinic", lazy=False)}</a>'
-            f'<nav class="nav" aria-label="Menu">{nav}</nav>'
-            f'<button class="cta" type="button" data-call aria-expanded="false" aria-controls="callpop">{PHONE}<span>Appointment</span></button>'
-            f'<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet">'
-            f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
-            f'</div></header><nav class="sheet" id="sheet" aria-label="Menu">{sheet}</nav>{callpop_en()}')
-
-def footer_en():
-    cl = ''.join(f'<div><h4>{EN_LOC[c["id"]][0]}</h4><ul><li><a href="{telhref(c["tel"])}">{EN_LOC[c["id"]][1]}</a></li><li><a href="mailto:{c["mail"]}">{c["mail"]}</a></li><li>{ext(c["fb"], "Facebook")}</li></ul></div>' for c in CLINICS)
-    return (f'<footer class="ft"><div class="ft-grid"><div class="fl">{img("logo", "Kuraoka Clinic")}<p>{EN_ABOUT}</p></div>{cl}'
-            f'<div><h4>Medical Spa</h4><ul><li>{ext(SPA, "VISIT WEBSITE")}</li><li><a href="index.html" lang="ja">日本語</a></li></ul></div></div>'
-            f'<div class="cr"><span>Copyright © 2026 Kuraoka Clinic. All Rights Reserved</span>{CREDIT("https://silverfoxpro.com/")}</div></footer>')
-
-EN_INTRO = 'Kuraoka Clinic provides general internal medicine and pediatric services, including regular adult medical examinations, pediatric examinations, gynecological examinations, smoking cessation clinic, pain clinics, and counseling. Our clinic offers cutting edge medical care in Georgia, Ohio, Texas and Online Telemedicine.'
-EN_ABOUT = 'Kuraoka Clinic is a state of the art medical service that provides general internal medicine and pediatric examinations and treatments, complete medical checkups, pediatric checkups, gynecological examinations, smoking cessation outpatient clinics, pain clinics, and counseling in both Japanese and English. Currently, we have clinics in Georgia, Ohio, and Texas to help Japanese people living in the United States manage their health.'
-EN_SVC = [
- ('hero-family','Internal Medicine &amp; Pediatrics','Please contact us if you or your family member have any concern about your health.',
-  '<p>Please contact us if you or your family member have flu like symptoms, concern about lifestyle related diseases such as hypertension, diabetes, hyperlipidemia, etc., experience any allergy symptoms such as hives and asthma, have pain or discomfort in your stomach, or have any concern about your health.</p>'),
- ('hero-tele','Telemedicine','Please call us for more details about our Telemedicine services.',
-  '<p>Telemedicine allows our doctors to evaluate, diagnose and treat patients in remote locations using online video communication system. It allows patients to access medical expertise quickly, efficiently at home or work without travel. Please call us for more details about our Telemedicine services.</p>'
-  '<ul><li>Please call <a href="tel:+17709800000">770-980-0000</a> to make an appointment.</li><li>Please go to <a href="https://doxy.me/kuraoka" target="_blank" rel="noopener">https://doxy.me/kuraoka</a> on your phone, computer, or tablet. *This link is for patients in GA only.</li><li>Please make sure that your camera and your microphone are both enabled.</li><li>Please type in your name and click check in.</li></ul>'),
- ('dock','Annual Physical Preventive Care','It is very important to have wellness visits and standard immunizations for your health.',
-  '<p>It is very important to have wellness visits and standard immunizations for your health. We provide adult screenings for blood pressure, cancer, cholesterol, depression, obesity, diabetes, and gynecology screenings; pediatric screenings for developmental disorders, depression and obesity.</p>'),
- ('pain','Pain Clinic','We provide interventional pain management at our clinic.',
-  '<p>We provide interventional pain management at our clinic. This approach relies on treatments that intervene in the transmission of pain signals within the body. It reduces the need for surgery, and allows patients to return to their normal lives, in many of cases right after the treatment.</p>'),
- ('en-counselling','Counselling','We provide counseling for individuals, couples, and families.',
-  '<p>We provide counseling for individuals, couples, and families, including learning disabilities, and diagnosis of ADHD for children. Please consult our specialists for problems of work, family and relationships, depression, stress, anxiety, trauma, abuse, PTSD, panic attacks, addiction, domestic violence and etc.</p>'),
- ('kinen','Smoking Cessation Clinic','Stopping smoking and lower risk for lung cancer, heart disease, stroke, and peripheral vascular disease.',
-  '<p>Stopping smoking and lower risk for lung cancer, heart disease, stroke, and peripheral vascular disease. We provide an easy, effective and intensive treatments to smokers motivated to quit and to be treated dependence ensuring a higher success rate, but also treats “difficult” patients.</p>'),
-]
-EN_DOCS = [
- ('dr-kuraoka','MAKI KURAOKA RHEAUME, M.D.','',[('EDUCATIONS','Hyogo Ikadaigaku, Medical School, 1999<br>Atlanta Medical Center, Residency, 2005'),('CERTIFICATIONS','American Board of Internal Medicine'),('LANGUAGE','English, Spanish &amp; Japanese')]),
- ('dr-rheaume','MARK RHEAUME, M.D.','',[('EDUCATIONS','University of Tennessee College of Medicine 2002<br>Emory University, Residency, 2007'),('CERTIFICATIONS','Diagnostic Radiology by the American Board of Radiology'),('LANGUAGE','English &amp; Japanese')]),
- ('dr-miyazaki','KAORU MIYAZAKI, M.D.','OHIO',[('EDUCATIONS','Ohio State University College of Medicine &amp; Public Health, 2010<br>Riverside Methodist Hospital, Residency, 2013'),('CERTIFICATIONS','Am Bd Family Medicine, 2013'),('LANGUAGE','English &amp; Japanese')]),
- ('pa-moon','STEPHANIE MOON, PA-C','ATLANTA',[('EDUCATIONS','University of Georgia with a Bachelor’s degree in Microbiology, minoring in Korean, and graduating with Magna Cum Laude honors.<br>Master’s degree in Physician Assistant (PA) from Mercer University.'),('LANGUAGES','English &amp; Japanese')]),
- ('dr-omonishi','MEGUMI OMONISHI, PH.D.','OHIO',[('EDUCATIONS','Southern Arkansas University<br>Central Arkansas University, Master in Psychology<br>Georgia State University, Doctor of Psychology<br>Tennessee University Health Science Center, Internship'),('LANGUAGES','English &amp; Japanese')]),
- ('dr-matsuki','TAKASHI MATSUKI, M.D.','GA &amp; TX',[('CERTIFICATIONS','Board Certified in Psychiatry by the American Board of Psychiatry and Neurology<br>Assistant Professor of Psychiatry, Icahn School of Medicine at Mount Sinai<br>Medical Director, Attending Psychiatrist, Mount Sinai St. Luke’s and West Hospitals, Comprehensive Psychiatric Emergency Program'),('LANGUAGES','English &amp; Japanese')]),
-]
-LANG[0] = 'en'
-en_hero = (f'<section class="hero" aria-label="Kuraoka Clinic"><div class="hero-track"><div class="slide">{img("hero-family", "Kuraoka Clinic", lazy=False)}'
-           f'<div class="slide-tx"><h1 style="font-size:clamp(30px,4.6vw,52px);font-weight:700;line-height:1.15">Kuraoka Clinic</h1>'
-           f'<p>Georgia · Ohio · Texas · Online Telemedicine</p><button class="btn btn-p" type="button" data-call>Please call to make an appointment</button></div></div></div></section>')
-en_cta_tels = ''.join(f'<a href="{telhref(c["tel"])}"><small>{EN_LOC[c["id"]][0]}</small>{EN_LOC[c["id"]][1]}</a>' for c in CLINICS)
-en_body = f"""{en_hero}
-<section class="sec"><div class="wrap"><p class="lead rv">{EN_INTRO}</p></div></section>
-<section class="sec alt" aria-labelledby="up-h"><div class="wrap"><div class="sec-hd"><div><h2 id="up-h">Updates</h2></div></div><div class="grid g-2">
-{card_ph('en-up','spa','Medical Spa Division','Using a variety of medical esthetic equipment, we offer a wide range of cosmetic treatments.','<p>Using a variety of medical esthetic equipment, we offer a wide range of cosmetic treatments, from skin concerns such as blemishes to improving sagging, lifting, hair removal, removing tattoos and more.</p>', ey='Updates', href=SPA, label='VISIT WEBSITE ↗', glass=False)}
-{card_ph('en-up','hair','Now Medical Spa Division offers Hair Transplant','For more information please VISIT WEBSITE.','<p>Now Medical Spa Division offers Hair Transplant. For more information please visit website.</p>', ey='Updates', href='https://advancedmdaesthetics.com/hair-loss/', label='VISIT WEBSITE ↗', glass=False)}
-</div></div></section>
-<section class="sec" id="services" aria-labelledby="sv-h"><div class="wrap"><div class="sec-hd"><div><h2 id="sv-h">Services</h2></div></div>
-<div class="grid g-l">{''.join(card_ph('en-svc', im, t, ds, dt, fig=('fit' if im=='en-counselling' else '')) for im, t, ds, dt in EN_SVC)}</div></div></section>
-<section class="sec alt" id="insurance" aria-labelledby="in-h"><div class="wrap"><div class="sec-hd"><div><h2 id="in-h">Insurance</h2></div></div><div class="grid g-2">
-{card_tx('en-ins','In Network','ATLANTA OFFICE','In Network: Blue Cross Blue Shield (PPO &amp; POS), Cigna, Aetna, UHC, Humana, Ambetter, First Health','<p>In Network:</p><ul class="chips">' + ''.join(f'<li>{x}</li>' for x in ['Blue Cross Blue Shield (PPO &amp; POS)','Cigna','Aetna','UHC','Humana','Ambetter','First Health']) + '</ul><p>Please contact us about other insurances.</p>')}
-{card_tx('en-ins','Insurance','OHIO OFFICE &amp; TEXAS OFFICE','Please contact each clinic about insurance.','<p>Please contact each clinic about insurance.</p><p class="kv">Dallas 972.306.0808 · Ohio 614.766.5500</p>')}
-</div></div></section>
-<section class="sec" id="about" aria-labelledby="ab-h"><div class="wrap"><div class="sec-hd"><div><h2 id="ab-h">About Us</h2></div></div><p class="lead rv">{EN_ABOUT}</p></div></section>
-<section class="sec alt" id="doctors" aria-labelledby="dr-h"><div class="wrap"><div class="sec-hd"><div><h2 id="dr-h">Doctors</h2></div></div><div class="grid g-p">
-{''.join(card_ph('en-doc', im, n, '', ''.join(f'<p><b>{k}:</b><br>{v}</p>' for k, v in rows), ey=role, portrait=True, alt=n) for im, n, role, rows in EN_DOCS)}
-</div></div></section>
-<section class="sec" id="locations" aria-labelledby="lc-h"><div class="wrap"><div class="sec-hd"><div><h2 id="lc-h">Locations</h2></div></div><div class="grid g-l">
-{''.join(card_ph('en-loc', c['img'], EN_LOC[c['id']][0], f'{c["city"]}, {c["region"]}<br>{EN_HOURS[c["id"]][0][0]}: {EN_HOURS[c["id"]][0][1]}', en_clinic_detail(c), ey=c['state_en'], alt=EN_LOC[c['id']][0], badge=state_svg(c['st'], c['state_en'])) for c in CLINICS)}
-</div></div></section>
-<section class="sec" aria-labelledby="cta-h"><div class="wrap"><div class="band-cta rv"><div><h2 id="cta-h">Please call to make an appointment.</h2></div><div class="tels">{en_cta_tels}</div></div></div></section>"""
-page('en', 'Kuraoka Clinic', EN_INTRO, en_body)
-LANG[0] = 'ja'
+exec(open(ROOT/'build_en.py', encoding='utf-8').read())
 
 if WPMODE:
     import hashlib as _h
     css = '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");\n' + (ROOT/'assets'/'style.css').read_text(encoding='utf-8')
     js = (ROOT/'assets'/'app.js').read_text(encoding='utf-8')
-    data = {'version': VER, 'css': css, 'js': js, 'pages': WP_PAGES, 'lang': WP_LANG}
+    data = {'version': VER, 'css': css, 'js': js, 'pages': WP_PAGES, 'lang': WP_LANG, 'titles': WP_TITLE}
     (OUT/'wp').mkdir(parents=True, exist_ok=True)
     (OUT/'wp'/'data.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
     print('wp export', len(WP_PAGES), 'pages', sorted(WP_PAGES))

@@ -3,7 +3,7 @@
  * Plugin Name: Kuraoka Renewal (card design)
  * Description: Preview mode: only logged-in administrators see the new design until it is switched public. Shows the new card-based design on the clinic's existing URLs. Keeps WordPress's own <title> and head output (wp_head), so URLs and page titles do not change. Add ?classic=1 to any URL to see the old design. Deactivate to switch back completely.
  * Author: Silver Fox Production ATL, Inc.
- * Version: 1.1.0
+ * Version: 1.2.0
  */
 if (!defined('ABSPATH')) exit;
 
@@ -25,6 +25,12 @@ add_action('template_redirect', function () {
 	$path = kr_renewal_path();
 	if (empty($data['pages'][$path])) return;
 
+	if (!empty($data['titles'][$path])) { // English pages that have no WordPress page of their own
+		global $wp_query;
+		if ($wp_query) $wp_query->is_404 = false;
+		$kr_title = $data['titles'][$path];
+		add_filter('pre_get_document_title', function () use ($kr_title) { return $kr_title; }, 99);
+	}
 	show_admin_bar(false);
 	remove_action('wp_head', 'wp_custom_css_cb', 101);
 	$drop = function () { global $wp_styles; if ($wp_styles) foreach ((array) $wp_styles->queue as $h) wp_dequeue_style($h); };
