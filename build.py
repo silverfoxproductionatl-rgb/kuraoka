@@ -17,7 +17,7 @@ FALLBACK = {  # w,h of the originals (used only if ./img is missing)
  'dr-kuraoka':(808,1000),'dr-rheaume':(808,1000),'pa-moon':(808,1000),'dr-miyazaki':(808,1000),'dr-omonishi':(808,1000),'dr-matsuki':(808,1000),
  'abim-badge':(153,137),'il-naika':(420,329),'il-heart':(400,358),'il-vaccine':(400,388),'il-pain':(400,395),'il-kinen':(250,255),'il-stress':(400,357),
  'il-tele1':(420,300),'il-tele2':(555,198),'tele-how':(1024,355),'pkg-fujinka-atl':(595,156),'pkg-fujinka-ohio':(650,190),'pkg-shonika':(800,331),
- 'il-kodomo':(450,402),'report':(850,425),'book-omonishi':(175,257),'report-omonishi':(160,198),'en-counselling':(370,155)}
+ 'il-kodomo':(450,402),'report':(850,425),'book-omonishi':(175,257),'report-omonishi':(160,198),'en-counselling':(370,155),'il-fujinka':(450,400)}
 MODES = {}; SRC = {}
 WPMODE = os.environ.get('WP') == '1'
 REMOTE = os.environ.get('REMOTE') == '1' or WPMODE   # preview build: load images straight from kuraokaclinic.com
@@ -27,6 +27,9 @@ for line in (ROOT/'images.txt').read_text(encoding='utf-8').splitlines():
         n, p, mw, m = line.split('|'); MODES[n] = m; SRC[n] = p
 
 def ifile(n):
+    if n == 'il-fujinka':
+        import base64
+        return 'data:image/svg+xml;base64,' + base64.b64encode((ROOT/'assets'/'il-fujinka.svg').read_bytes()).decode()
     if WPMODE: return '/wp-content/uploads/' + SRC[n]
     if REMOTE: return 'https://kuraokaclinic.com/wp-content/uploads/' + SRC[n]
     return f"img/{n}.png" if MODES.get(n) == 'keep' else f"img/{n}.webp"
@@ -124,18 +127,18 @@ def card_sm(group, icon, title, ds, detail, href=None, im=None, label=None):
             f'<span class="ic">{I[icon]}</span><h3>{title}</h3><p class="ds">{ds}</p>'
             f'<div class="det"{det_attrs(im, "", href, label)}>{detail}</div></article>')
 
-def card_ph(group, im, title, ds, detail, ey='', href=None, label=None, portrait=False, alt=None, fig='', badge=''):
+def card_ph(group, im, title, ds, detail, ey='', href=None, label=None, portrait=False, alt=None, fig='', badge='', contain=False):
     eyh = f'<p class="ey">{ey}</p>' if ey else ''
     if portrait:  # name below the photo so it never covers the face
         media = f'<div class="ci portrait">{img(im, alt or title)}</div>'
         body = f'<div class="cb">{eyh}<h3>{title}</h3><p class="ds">{ds}</p><span class="go">{GO()}</span></div>'
     else:
-        media = (f'<div class="ci">{img(im, alt or title)}'
+        media = (f'<div class="ci{" fit" if contain else ""}">{img(im, alt or title)}'
                  f'<div class="glass">{badge}<div class="gt">{eyh}<h3>{title}</h3></div></div></div>')
         body = f'<div class="cb"><p class="ds">{ds}</p><span class="go">{GO()}</span></div>'
     cls = 'card rv' if portrait else 'card ph-card rv'
     return (f'<article class="{cls}" data-group="{group}" tabindex="0" role="button" aria-haspopup="dialog">{media}{body}'
-            f'<div class="det"{det_attrs(im, fig or ("portrait" if portrait else ""), href, label, alt)}>{detail}</div></article>')
+            f'<div class="det"{det_attrs(im, fig or ("portrait" if portrait else "fit" if contain else ""), href, label, alt)}>{detail}</div></article>')
 
 def card_tx(group, num, title, ds, detail, href=None, label=None):
     return (f'<article class="card tx rv" data-group="{group}" tabindex="0" role="button" aria-haspopup="dialog">'
@@ -446,10 +449,10 @@ dock_inner = ('<h2>成人パッケージ</h2><p><b>毎年人間ドックを受�
  '<h2>パッケージ詳細・価格・お申込書</h2><p>それぞれの医院のパッケージ詳細と価格、お申込書はこちらからダウンロードしてください。</p>' + pdf_links() +
  '<p style="margin-top:1em" class="kv">各医院の申込書が異なります。ご利用の医院を選び、PDFファイルをダウンロードして記入の後、ファックスかスキャンしたものをメールでお送りください。</p>'
  f'<figure>{img("il-heart","生活習慣病予防のイメージイラスト")}</figure>')
-dock_cards = (f'<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>人間ドックのパッケージ</h2></div></div><div class="grid g-l">'
+dock_cards = (f'<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>人間ドックのパッケージ</h2></div></div><div class="grid g-l g-4">'
  + card_ph('pkg','dock','成人パッケージ','レントゲン・超音波・胃のバリウムまで院内で実施。','<p>レントゲン、超音波、胃のバリウムも当医院内にて実施。土曜日の受診も可能です。検査結果とその詳細は日本語で送付します。パッケージ詳細と価格は各医院のPDFをご覧ください。</p>',ey='人間ドック',href='#pdf',label='お申込書を見る')
- + card_tx('pkg','婦人科','婦人科パッケージ','成人人間ドックに追加できます。乳腺外来も。','<p>年に一度は婦人科検診を受けましょう。上記の婦人科検診パッケージは成人人間ドックのいずれかのパッケージに追加することができます。婦人科検診のみをご希望の方は、別途診察料がかかります。</p>','fujinka.html','婦人科パッケージを見る')
- + card_tx('pkg','小児科','小児科検診パッケージ','お子さま専用のコーナーもご用意しています。','<p>現地校の新学期前に小児科健診を済ませておきましょう。倉岡クリニックでは、お子さま専用のコーナーをご用意しております。</p>','shonika.html','小児科パッケージを見る')
+ + card_ph('pkg','il-fujinka','婦人科パッケージ','成人人間ドックに追加できます。乳腺外来も。','<p>年に一度は婦人科検診を受けましょう。上記の婦人科検診パッケージは成人人間ドックのいずれかのパッケージに追加することができます。婦人科検診のみをご希望の方は、別途診察料がかかります。</p>',ey='婦人科',href='fujinka.html',label='婦人科パッケージを見る',alt='婦人科検診のイラスト',contain=True)
+ + card_ph('pkg','il-kodomo','小児科検診パッケージ','お子さま専用のコーナーもご用意しています。','<p>現地校の新学期前に小児科健診を済ませておきましょう。倉岡クリニックでは、お子さま専用のコーナーをご用意しております。</p>',ey='小児科',href='shonika.html',label='小児科パッケージを見る',alt='小児科検診（視力検査）のイラスト',contain=True)
  + card_ph('pkg','report','人間ドック体験レポート','倉岡クリニックで人間ドックを受けた方の体験談です。','<p>病院嫌いの筆者が、倉岡クリニックで胃カメラ（経鼻）や腹部超音波を含む人間ドックを受けた体験をレポートしています。</p>',ey='体験談',href='report.html',label='レポートを読む')
  + '</div></div></section>')
 body = ph('人間ドック','１年に１回人間ドックを受けましょう。自覚症状のない病気や将来の病気のリスクを、早期に発見するための総合的な健康診断です。', im='dock', alt='人間ドック')

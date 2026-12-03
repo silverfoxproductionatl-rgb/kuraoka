@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 400" role="img" aria-label="婦人科検診のイラスト">
+  <g stroke="#5b4a42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- soft backdrop -->
+    <circle cx="225" cy="205" r="170" fill="#fdeef0" stroke="none"/>
+    <!-- woman: back hair -->
+    <path d="M118 150c0-58 40-92 92-92s92 34 92 92v70c0 18-12 28-30 28H148c-18 0-30-10-30-28z" fill="#4a3a34"/>
+    <!-- body / cardigan -->
+    <path d="M96 372c0-62 44-104 114-104s114 42 114 104z" fill="#f6b8c4"/>
+    <path d="M210 268l-26 104M210 268l26 104" stroke="#e48fa1" fill="none"/>
+    <path d="M178 268c8 18 20 26 32 26s24-8 32-26" fill="#fff"/>
+    <!-- neck -->
+    <path d="M192 236h36v34c0 10-8 16-18 16s-18-6-18-16z" fill="#fde3d3"/>
+    <!-- face -->
+    <ellipse cx="210" cy="170" rx="70" ry="76" fill="#fde3d3"/>
+    <!-- bangs -->
+    <path d="M140 160c4-52 36-80 70-80s68 28 72 80c-22-8-40-24-50-44-10 22-46 40-92 44z" fill="#4a3a34"/>
+    <!-- ears -->
+    <ellipse cx="140" cy="182" rx="9" ry="13" fill="#fde3d3"/>
+    <ellipse cx="280" cy="182" rx="9" ry="13" fill="#fde3d3"/>
+    <!-- eyes (closed, smiling) -->
+    <path d="M176 180q10-10 20 0M224 180q10-10 20 0" fill="none"/>
+    <!-- mouth -->
+    <path d="M198 206q12 12 24 0" fill="#f28c96"/>
+  </g>
+  <!-- cheeks -->
+  <ellipse cx="166" cy="200" rx="13" ry="8" fill="#f7a7ae" opacity=".8"/>
+  <ellipse cx="254" cy="200" rx="13" ry="8" fill="#f7a7ae" opacity=".8"/>
+  <g stroke="#5b4a42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- clipboard with heart -->
+    <rect x="300" y="200" width="96" height="124" rx="12" fill="#fff"/>
+    <rect x="328" y="190" width="40" height="20" rx="6" fill="#bfe1f2"/>
+    <path d="M348 262c-14-14-30-6-30 8 0 14 18 24 30 34 12-10 30-20 30-34 0-14-16-22-30-8z" fill="#f48ea0"/>
+    <path d="M318 226h60" fill="none" stroke="#bfe1f2"/>
+    <!-- pink ribbon -->
+    <path d="M78 104c0-18 12-30 24-30s24 12 24 30c0 14-10 26-24 40-14-14-24-26-24-40z" fill="none" stroke="#f48ea0" stroke-width="12"/>
+    <path d="M90 136l-22 46M114 136l22 46" fill="none" stroke="#f48ea0" stroke-width="12"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#ffd36e">
+    <path d="M362 110l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/>
+    <path d="M60 250l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+  </g>
+</svg>

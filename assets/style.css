@@ -385,3 +385,8 @@ body{background:#fbfcfe}
   .slide{min-height:clamp(340px,60svh,520px)}
   .slide-tx{left:auto;right:auto;bottom:auto;margin:16px 12px 46px}
 }
+/* illustration cards: show the whole drawing on white */
+.card .ci.fit{background:#fff}
+.card .ci.fit img{object-fit:contain;padding:10px 10px 56px}
+.card:hover .ci.fit img{transform:none}
+@media (max-width:600px){.card .ci.fit img{padding:6px 6px 44px}}
