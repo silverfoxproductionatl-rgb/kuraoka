@@ -689,3 +689,4 @@ a,button,.card{touch-action:manipulation}
   .card[data-group=topics] .cb .go{margin-top:4px;font-size:13px}
   .sec:has(.card[data-group=topics]){overflow-x:clip}
 }
+@media (max-width:700px){.sec:has(.grid.g-stack){overflow-x:clip}.grid.g-stack > .card{transform-origin:50% 100%}}

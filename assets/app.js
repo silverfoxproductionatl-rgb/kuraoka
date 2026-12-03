@@ -72,7 +72,7 @@ const offObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggl
 d.querySelectorAll('.ph-jitter').forEach(el=>offObs.observe(el));
 d.querySelectorAll('.card[data-group=pkg]').forEach(c=>{const g=c.parentElement;if(!g.dataset.off){g.dataset.off=1;offObs.observe(g)}});
 /* phones: doctor cards fly off to the upper right / upper left as they scroll under the header */
-(()=>{const cards=[...d.querySelectorAll('.grid.g-p > .card, .grid > .card[data-group=topics]')];if(!cards.length||reduce)return;
+(()=>{const cards=[...d.querySelectorAll('.grid.g-p > .card, .grid > .card[data-group=topics], .grid.g-stack > .card')];if(!cards.length||reduce)return;
   const mq=matchMedia('(max-width:700px)');let tick=false;
   const run=()=>{tick=false;const on=mq.matches,top=hd.offsetHeight;
     cards.forEach((c,i)=>{if(!on){c.style.translate=c.style.rotate=c.style.opacity='';return}
