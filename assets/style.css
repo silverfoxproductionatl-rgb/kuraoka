@@ -318,3 +318,60 @@ p{margin:0 0 1em}
   display:grid;place-items:center;box-shadow:0 10px 30px rgba(27,119,166,.15)}
 .panel figure.icfig .bigic svg{width:52%;height:52%;stroke-width:1.3}
 @media (max-width:600px){.panel figure.icfig{max-height:34vh}}
+
+/* ===== Design refresh: S02 slightly rounded · C06 frosted glass · K03 soft shadow · CP3 pastels ===== */
+:root{--r:10px;--r-s:8px;
+  --p-sky:#eaf4fb;--p-mint:#e8f5ef;--p-lav:#efecf8;--p-peach:#fcefe8;--p-butter:#faf5e4;
+  --shadow:0 1px 2px rgba(40,60,90,.04),0 8px 24px rgba(40,60,90,.07);
+  --shadow-h:0 2px 6px rgba(40,60,90,.06),0 18px 40px rgba(40,60,90,.12)}
+body{background:#fbfcfe}
+.sec.alt{background:linear-gradient(180deg,var(--p-sky),var(--p-lav))}
+.sec:not(.alt) .card,.card{background:#fff;box-shadow:var(--shadow)}
+.ph{background:transparent}
+.ft{background:linear-gradient(180deg,#f3f6fb,#f1eff8);border-top:0}
+.panel{border-radius:14px}
+.ph-img,.prose figure,.dl a,.aside,.map,.band-cta{border-radius:var(--r)}
+/* pastel icon tiles, cycling */
+.g-s .card.sm:nth-child(5n+1) .ic{background:var(--p-sky)}
+.g-s .card.sm:nth-child(5n+2) .ic{background:var(--p-mint);color:#2f7d5b}
+.g-s .card.sm:nth-child(5n+3) .ic{background:var(--p-lav);color:#5b4f9a}
+.g-s .card.sm:nth-child(5n+4) .ic{background:var(--p-peach);color:#b4603a}
+.g-s .card.sm:nth-child(5n+5) .ic{background:var(--p-butter);color:#8a6d16}
+.panel figure.icfig{background:linear-gradient(135deg,var(--p-sky),var(--p-lav) 60%,var(--p-peach))}
+.card.tx .num,.card.tx .ey{color:var(--brand-d)}
+/* frosted glass panel over photos */
+.card .ci{position:relative}
+.glass{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;
+  background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(30,50,80,.12);color:var(--ink)}
+.glass .gt{min-width:0}
+.glass .ey{margin:0;font-size:11px;color:#14628a}
+.glass h3{font-size:16px;line-height:1.35;margin:0}
+.ph-card .cb{padding-top:14px}
+.glass .st{width:38px;height:38px;flex:none}
+.st path{fill:var(--p-sky);stroke:var(--brand-d);stroke-width:2.2;stroke-linejoin:round}
+.glass .st path{fill:rgba(234,244,251,.9)}
+.stline{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600;color:#14628a}
+.stline .st{width:54px;height:54px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.9)}}
+/* hero: frosted text panel instead of dark wash */
+.slide::after{background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 60%)}
+.slide-tx{color:var(--ink);background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(255,255,255,.7);border-radius:12px;padding:22px 26px;box-shadow:0 10px 30px rgba(30,50,80,.12)}
+.slide-tx .k{color:#14628a}
+.slide-tx .btn-w{background:var(--brand-d);color:#fff}
+.slide-tx .btn-w:hover{background:#155f86}
+.dots button::before{background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.band-cta{background:linear-gradient(135deg,#d9ecf8,#e6e0f6 55%,#fbe6dc);color:var(--ink)}
+.band-cta p{color:var(--ink2)}
+.band-cta .tels a{background:rgba(255,255,255,.7);color:#11506f;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.band-cta .tels a:hover{background:#fff}
+@media (max-width:600px){
+  .glass{left:6px;right:6px;bottom:6px;padding:7px 8px;gap:6px}
+  .glass h3{font-size:13px}
+  .glass .ey{font-size:10px}
+  .glass .st{width:26px;height:26px}
+  .slide::after{background:none}
+  .slide-tx{left:12px;right:12px;bottom:46px;padding:16px 18px}
+  .ph-card .cb{padding-top:10px}
+}

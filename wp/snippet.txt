@@ -28,7 +28,7 @@ add_action('template_redirect', function () {
 	status_header(200);
 	header('Content-Type: text/html; charset=UTF-8');
 	?><!DOCTYPE html>
-<html <?php language_attributes(); ?>>
+<html <?php if (!empty($data['lang'][$path])) echo 'lang="' . esc_attr($data['lang'][$path]) . '"'; else language_attributes(); ?>>
 <head>
 <meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

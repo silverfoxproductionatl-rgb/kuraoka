@@ -3,6 +3,8 @@ const d=document,root=d.documentElement,W=window;
 root.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE='cubic-bezier(.2,.8,.2,1)';
+const EN=(d.querySelector('.hd')||{}).dataset?.lang==='en';
+const T=EN?{close:'Close',prev:'Previous card',next:'Next card',more:'Read more',dlg:'Details'}:{close:'閉じる',prev:'前のカード',next:'次のカード',more:'詳細を見る',dlg:'詳細'};
 const ICON={x:'<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg>',
   l:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"/></svg>',
   r:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg>'};
@@ -45,8 +47,8 @@ d.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
 
 /* ---------- card lightbox ---------- */
 const lb=d.createElement('div');
-lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','詳細');
-lb.innerHTML='<div class="lb-bg"></div><div class="lb-track"></div><button class="lb-nav p" type="button" aria-label="前のカード">'+ICON.l+'</button><button class="lb-nav n" type="button" aria-label="次のカード">'+ICON.r+'</button>';
+lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label',T.dlg);
+lb.innerHTML='<div class="lb-bg"></div><div class="lb-track"></div><button class="lb-nav p" type="button" aria-label="'+T.prev+'">'+ICON.l+'</button><button class="lb-nav n" type="button" aria-label="'+T.next+'">'+ICON.r+'</button>';
 d.body.appendChild(lb);
 const track=lb.querySelector('.lb-track'),bg=lb.querySelector('.lb-bg'),prevB=lb.querySelector('.lb-nav.p'),nextB=lb.querySelector('.lb-nav.n');
 let cards=[],idx=0,isOpen=false,busy=false;
@@ -55,10 +57,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function slideHTML(c,i,n){
   const det=c.querySelector('.det'),ds=det.dataset,img=ds.img;
   const title=c.querySelector('h3').textContent,ey=(c.querySelector('.ey')||{}).textContent||'';
-  const xBtn='<button class="x" type="button" aria-label="閉じる"><span>'+ICON.x+'</span></button>';
+  const xBtn='<button class="x" type="button" aria-label="'+T.close+'"><span>'+ICON.x+'</span></button>';
   const icon=!img&&c.querySelector('.ic');
   const fig=icon?'<figure class="icfig" aria-hidden="false"><span class="bigic">'+icon.innerHTML+'</span>'+xBtn+'</figure>':img?'<figure class="'+(ds.fig||'')+'"><img src="'+esc(img)+'" alt="'+esc(ds.alt||title)+'" width="'+(ds.w||1200)+'" height="'+(ds.h||800)+'" decoding="async">'+xBtn+'</figure>':xBtn;
-  const act=ds.href?'<div class="acts"><a class="btn btn-p" href="'+esc(ds.href)+'"'+(/^https?:/.test(ds.href)?' target="_blank" rel="noopener"':'')+'>'+esc(ds.label||'詳細を見る')+'</a></div>':'';
+  const act=ds.href?'<div class="acts"><a class="btn btn-p" href="'+esc(ds.href)+'"'+(/^https?:/.test(ds.href)?' target="_blank" rel="noopener"':'')+'>'+esc(ds.label||T.more)+'</a></div>':'';
   return '<div class="lb-slide"><div class="panel'+(img||icon?'':' nophoto')+'"><i class="grab" aria-hidden="true"></i>'+fig+
     '<div class="pb"><p class="ey"><span>'+esc(ey)+'</span><span>'+(i+1)+' / '+n+'</span></p><h2>'+esc(title)+'</h2>'+det.innerHTML+act+'</div></div></div>';
 }
