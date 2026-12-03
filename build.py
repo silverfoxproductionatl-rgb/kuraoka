@@ -127,16 +127,16 @@ def card_sm(group, icon, title, ds, detail, href=None, im=None, label=None):
             f'<span class="ic">{I[icon]}</span><h3>{title}</h3><p class="ds">{ds}</p>'
             f'<div class="det"{det_attrs(im, "fit" if im and im.startswith("il-") else "", href, label)}>{detail}</div></article>')
 
-def card_ph(group, im, title, ds, detail, ey='', href=None, label=None, portrait=False, alt=None, fig='', badge='', contain=False):
+def card_ph(group, im, title, ds, detail, ey='', href=None, label=None, portrait=False, alt=None, fig='', badge='', contain=False, glass=True):
     eyh = f'<p class="ey">{ey}</p>' if ey else ''
-    if portrait:  # name below the photo so it never covers the face
-        media = f'<div class="ci portrait">{img(im, alt or title)}</div>'
+    if portrait or not glass:  # photo + text below (C02)
+        media = f'<div class="ci{" portrait" if portrait else ""}{" fit" if contain else ""}">{img(im, alt or title)}</div>'
         body = f'<div class="cb">{eyh}<h3>{title}</h3><p class="ds">{ds}</p><span class="go">{GO()}</span></div>'
     else:
         media = (f'<div class="ci{" fit" if contain else ""}">{img(im, alt or title)}'
                  f'<div class="glass">{badge}<div class="gt">{eyh}<h3>{title}</h3></div></div></div>')
         body = f'<div class="cb"><p class="ds">{ds}</p><span class="go">{GO()}</span></div>'
-    cls = 'card rv' if portrait else 'card ph-card rv'
+    cls = 'card rv' if (portrait or not glass) else 'card ph-card rv'
     return (f'<article class="{cls}" data-group="{group}" tabindex="0" role="button" aria-haspopup="dialog">{media}{body}'
             f'<div class="det"{det_attrs(im, fig or ("portrait" if portrait else "fit" if contain else ""), href, label, alt)}>{detail}</div></article>')
 
@@ -392,7 +392,7 @@ index_body = f'''{hero()}
 </div></section>
 <section class="sec" aria-labelledby="topics-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="topics-h">特集・お知らせ</h2></div></div>
- <div class="grid g-l g-4">{''.join(card_ph('topics', im, t, ds, dt, ey=ey, href=href, label=lab) for im, ey, t, ds, dt, href, lab in TOPICS)}</div>
+ <div class="grid g-l g-4">{''.join(card_ph('topics', im, t, ds, dt, ey=ey, href=href, label=lab, glass=False) for im, ey, t, ds, dt, href, lab in TOPICS)}</div>
 </div></section>
 <section class="sec alt" aria-labelledby="loc-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="loc-h">3つの医院</h2><p>{HOLIDAY}</p></div><a class="more" href="location.html">ロケーション詳細 ›</a></div>
@@ -783,8 +783,8 @@ en_cta_tels = ''.join(f'<a href="{telhref(c["tel"])}"><small>{EN_LOC[c["id"]][0]
 en_body = f"""{en_hero}
 <section class="sec"><div class="wrap"><h2 class="rv" style="font-size:clamp(24px,3.2vw,36px);margin-bottom:14px">Welcome</h2><p class="lead rv">{EN_INTRO}</p></div></section>
 <section class="sec alt" aria-labelledby="up-h"><div class="wrap"><div class="sec-hd"><div><h2 id="up-h">What’s new</h2></div></div><div class="grid g-2">
-{card_ph('en-up','spa','Our Medical Spa','Cosmetic treatments at our Atlanta clinic.','<p>Using a range of medical aesthetic devices, our Medical Spa treats skin concerns such as blemishes and offers skin tightening, lifting, hair removal, tattoo removal and more.</p>', ey='What’s new', href=SPA, label='Visit the Medical Spa website ↗')}
-{card_ph('en-up','hair','Hair transplants now available','Offered by our Medical Spa.','<p>Our Medical Spa now offers hair transplants. Visit their website to learn more.</p>', ey='What’s new', href='https://advancedmdaesthetics.com/hair-loss/', label='Learn about hair transplants ↗')}
+{card_ph('en-up','spa','Our Medical Spa','Cosmetic treatments at our Atlanta clinic.','<p>Using a range of medical aesthetic devices, our Medical Spa treats skin concerns such as blemishes and offers skin tightening, lifting, hair removal, tattoo removal and more.</p>', ey='What’s new', href=SPA, label='Visit the Medical Spa website ↗', glass=False)}
+{card_ph('en-up','hair','Hair transplants now available','Offered by our Medical Spa.','<p>Our Medical Spa now offers hair transplants. Visit their website to learn more.</p>', ey='What’s new', href='https://advancedmdaesthetics.com/hair-loss/', label='Learn about hair transplants ↗', glass=False)}
 </div></div></section>
 <section class="sec" id="services" aria-labelledby="sv-h"><div class="wrap"><div class="sec-hd"><div><h2 id="sv-h">Services</h2><p>Tap a card for details, then swipe left or right to see the next one.</p></div></div>
 <div class="grid g-l">{''.join(card_ph('en-svc', im, t, ds, dt, ey='Services', fig=('fit' if im=='en-counselling' else '')) for im, t, ds, dt in EN_SVC)}</div></div></section>
