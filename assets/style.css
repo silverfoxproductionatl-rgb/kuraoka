@@ -669,3 +669,12 @@ a,button,.card{touch-action:manipulation}
   .panel figure:not(.icfig) img{max-height:42vh}
   .panel figure.portrait img{max-height:46vh}
 }
+/* hero on phones: small caption panel at the bottom so the photo stays visible */
+@media (max-width:600px){
+  .slide-tx{margin:0 12px 34px;padding:10px 14px 12px;max-width:min(78%,320px);border-radius:14px;background:rgba(255,255,255,.84)}
+  .slide-tx .k{font-size:11px;margin:0 0 2px}
+  .slide-tx h2{font-size:clamp(18px,5.4vw,22px);line-height:1.25}
+  .slide-tx p{font-size:12.5px;margin:4px 0 8px;line-height:1.5}
+  .slide-tx .btn,.slide-tx .btn-w,.slide-tx a{font-size:12.5px;padding:7px 14px;min-height:0}
+  .h-dots,.dots{bottom:10px}
+}
