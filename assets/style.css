@@ -390,3 +390,5 @@ body{background:#fbfcfe}
 .card .ci.fit img{object-fit:contain;padding:10px 10px 56px}
 .card:hover .ci.fit img{transform:none}
 @media (max-width:600px){.card .ci.fit img{padding:6px 6px 44px}}
+.panel figure.fit{background:#fff;display:grid;place-items:center}
+.panel figure.fit img{width:auto;max-width:100%;max-height:min(40vh,340px);padding:16px}

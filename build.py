@@ -17,7 +17,7 @@ FALLBACK = {  # w,h of the originals (used only if ./img is missing)
  'dr-kuraoka':(808,1000),'dr-rheaume':(808,1000),'pa-moon':(808,1000),'dr-miyazaki':(808,1000),'dr-omonishi':(808,1000),'dr-matsuki':(808,1000),
  'abim-badge':(153,137),'il-naika':(420,329),'il-heart':(400,358),'il-vaccine':(400,388),'il-pain':(400,395),'il-kinen':(250,255),'il-stress':(400,357),
  'il-tele1':(420,300),'il-tele2':(555,198),'tele-how':(1024,355),'pkg-fujinka-atl':(595,156),'pkg-fujinka-ohio':(650,190),'pkg-shonika':(800,331),
- 'il-kodomo':(450,402),'report':(850,425),'book-omonishi':(175,257),'report-omonishi':(160,198),'en-counselling':(370,155),'il-fujinka':(450,400)}
+ 'il-kodomo':(450,402),'report':(850,425),'book-omonishi':(175,257),'report-omonishi':(160,198),'en-counselling':(370,155),'il-fujinka':(450,400),'il-hoken':(450,400)}
 MODES = {}; SRC = {}
 WPMODE = os.environ.get('WP') == '1'
 REMOTE = os.environ.get('REMOTE') == '1' or WPMODE   # preview build: load images straight from kuraokaclinic.com
@@ -27,9 +27,9 @@ for line in (ROOT/'images.txt').read_text(encoding='utf-8').splitlines():
         n, p, mw, m = line.split('|'); MODES[n] = m; SRC[n] = p
 
 def ifile(n):
-    if n == 'il-fujinka':
+    if n in ('il-fujinka', 'il-hoken'):
         import base64
-        return 'data:image/svg+xml;base64,' + base64.b64encode((ROOT/'assets'/'il-fujinka.svg').read_bytes()).decode()
+        return 'data:image/svg+xml;base64,' + base64.b64encode((ROOT/'assets'/f'{n}.svg').read_bytes()).decode()
     if WPMODE: return '/wp-content/uploads/' + SRC[n]
     if REMOTE: return 'https://kuraokaclinic.com/wp-content/uploads/' + SRC[n]
     return f"img/{n}.png" if MODES.get(n) == 'keep' else f"img/{n}.webp"
@@ -125,7 +125,7 @@ def det_attrs(im=None, fig='', href=None, label=None, alt=None):
 def card_sm(group, icon, title, ds, detail, href=None, im=None, label=None):
     return (f'<article class="card sm rv" data-group="{group}" tabindex="0" role="button" aria-haspopup="dialog">'
             f'<span class="ic">{I[icon]}</span><h3>{title}</h3><p class="ds">{ds}</p>'
-            f'<div class="det"{det_attrs(im, "", href, label)}>{detail}</div></article>')
+            f'<div class="det"{det_attrs(im, "fit" if im and im.startswith("il-") else "", href, label)}>{detail}</div></article>')
 
 def card_ph(group, im, title, ds, detail, ey='', href=None, label=None, portrait=False, alt=None, fig='', badge='', contain=False):
     eyh = f'<p class="ey">{ey}</p>' if ey else ''
@@ -304,9 +304,9 @@ def services_cards(group='svc'):
      ('dock','人間ドック','1年に1回、人間ドックを受けましょう',
       '<p>人間ドックは、自覚症状のない病気や将来の病気のリスクを早期に発見するための総合的な健康診断です。健康診断よりも検査項目が多く、より詳細な検査を受けることができます。</p>','ningendoc.html','dock'),
      ('fem','婦人科検診','年に一度は婦人科検診を',
-      '<p>病気の早期発見や不調解消のために、年に一度は婦人科健診を受けましょう。婦人科パッケージは成人人間ドックのいずれかのパッケージに追加することができます。乳腺外来も行っています。</p>','fujinka.html',None),
+      '<p>病気の早期発見や不調解消のために、年に一度は婦人科健診を受けましょう。婦人科パッケージは成人人間ドックのいずれかのパッケージに追加することができます。乳腺外来も行っています。</p>','fujinka.html','il-fujinka'),
      ('kid','小児科検診','新学期前の健診はお早めに',
-      '<p>現地校が新学期になる前に、小児科健診を済ませておきましょう。倉岡クリニックでは、お子さま専用のコーナーをご用意しております。</p>','shonika.html',None),
+      '<p>現地校が新学期になる前に、小児科健診を済ませておきましょう。倉岡クリニックでは、お子さま専用のコーナーをご用意しております。</p>','shonika.html','il-kodomo'),
      ('vac','予防接種','アメリカでの予防接種とインフルエンザ',
       '<p>アメリカの予防接種は日本のものと種類や回数で違いがあります。ジョージア州公立校に入学する際に必要な証明書（FORM 3231・3300）も発行しております。アトランタ院では、今シーズンのインフルエンザ予防接種を行なっています。</p>','yobosesshu.html','hero-flu'),
      ('pain','ペイン・クリニック','「痛み」の専門治療',
@@ -314,7 +314,7 @@ def services_cards(group='svc'):
      ('nosmoke','禁煙外来','止めたいのに止められない方へ',
       '<p>喫煙はただの嗜好ではなく、たばこに含まれるニコチンによるニコチン依存症という病気です。医師の指導のもと、禁煙補助薬を上手に使用して治療を受け、禁煙を成功させましょう。</p>','kinen.html','kinen'),
      ('chat','カウンセリング','心の悩みを日本語で',
-      '<p>個人やカップル、家族のカウンセリングや、お子さんの知能テスト、学習障害、ADHD等の診断を日本語で行っています。（＊お子様の知能テスト、学習障害、ADHDのアセスメントと診断は、現在オハイオ州のみで行っています）</p>','counselling.html',None),
+      '<p>個人やカップル、家族のカウンセリングや、お子さんの知能テスト、学習障害、ADHD等の診断を日本語で行っています。（＊お子様の知能テスト、学習障害、ADHDのアセスメントと診断は、現在オハイオ州のみで行っています）</p>','counselling.html','il-stress'),
      ('video','オンライン診療','ビデオ通話で受診できます',
       '<p>パソコン・スマートフォン・タブレット等のビデオ通話機能を用いてオンラインで行う診察です。完全予約制です。必ずお電話でご予約ください。</p>','telemedicine.html','hero-tele'),
      ('mind','精神科・心療内科','提携医による遠隔診療',
@@ -322,7 +322,7 @@ def services_cards(group='svc'):
      ('spark','美容診療','アトランタ院3階・メディカルスパ',
       '<p>アトランタ院の３階では、様々な医療レーザ機器を使って、シミなどのお肌のお悩みから、たるみ改善やリフトアップ、脱毛、刺青の除去など、さまざまな美容診療を行っております。ボトックスやヒアルロン酸の注射治療も行っています。</p><p class="kv">メディカルスパ：AdvancedMD Aesthetics of Atlanta（別サイト）</p>',SPA,'spa'),
      ('shield','保険の取り扱い','旅行者保険はキャッシュレス',
-      '<p>日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます（代理請求サービス）。＊健診、予防接種、持病は対象外となります。アメリカの保険の取り扱いは医院ごとに異なります。</p>','hoken.html',None),
+      '<p>日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます（代理請求サービス）。＊健診、予防接種、持病は対象外となります。アメリカの保険の取り扱いは医院ごとに異なります。</p>','hoken.html','il-hoken'),
     ]
     return ''.join(card_sm(group, icn, t, ds, dt, href, im, '外部サイトを見る ↗' if href == SPA else None) for icn, t, ds, dt, href, im in S)
 
