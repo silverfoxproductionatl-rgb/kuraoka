@@ -601,3 +601,22 @@ a,button,.card{touch-action:manipulation}
   .grid.g-p > .card .cb .go{margin-top:6px}
 }
 @media (max-width:700px){.sec:has(> .wrap > .grid.g-p){overflow-x:clip}}
+/* compact footer on phones (about a third of the old height) */
+@media (max-width:700px){
+  .ft{padding:20px var(--pad) 14px;font-size:12px}
+  .ft-grid{grid-template-columns:1fr;gap:10px}
+  .ft .fl p{display:none}
+  .ft .fl img{height:28px;margin:0}
+  .ft h4{font-size:12px;margin:0 0 3px}
+  .ft ul{display:flex;flex-wrap:wrap;gap:3px 14px}
+  .ft li{margin:0;line-height:1.6}
+  .ft .cr{margin-top:12px;padding-top:10px;font-size:11px;gap:4px 12px}
+}
+@media (max-width:700px){
+  .ft-grid{gap:7px}
+  .ft-grid > div:not(.fl){display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+  .ft-grid > div:not(.fl) > *{margin:0}
+  .ft h4{margin:0}
+  .ft-grid > div:empty{display:none}
+}
+@media (max-width:700px){.ft-grid > div:not(:has(*)){display:none}}
