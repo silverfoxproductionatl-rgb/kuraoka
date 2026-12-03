@@ -399,3 +399,7 @@ body{background:#fbfcfe}
 .grid:has(> .card){grid-auto-rows:1fr}
 .grid > .card{height:100%}
 .card .cb{flex:1}
+.pb{overscroll-behavior-x:auto;overscroll-behavior-y:contain}
+.lb-track.dragging{cursor:grabbing;user-select:none}
+.lb-track.dragging *{user-select:none}
+@media (pointer:fine){.lb-slide .panel figure{cursor:grab}}

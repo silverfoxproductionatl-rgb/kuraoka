@@ -75,6 +75,7 @@ function visible(r){return r.bottom>0&&r.top<innerHeight&&r.width>0}
 
 function open(card){
   if(busy||isOpen)return;
+  if(typeof md!=='undefined')md=null;
   const g=card.dataset.group;cards=g?[...d.querySelectorAll('.card[data-group="'+g+'"]')]:[card];
   const i=Math.max(0,cards.indexOf(card));
   track.innerHTML=cards.map((c,j)=>slideHTML(c,j,cards.length)).join('');
@@ -153,4 +154,41 @@ const endT=()=>{
   else{s.p.animate([{transform:s.p.style.transform},{transform:'none'}],{duration:260,easing:EASE});s.p.style.transform='';bg.style.opacity=''}
 };
 track.addEventListener('touchend',endT);track.addEventListener('touchcancel',endT);
+
+/* PC: trackpad sideways swipe anywhere on the card (one card per gesture) */
+let wAcc=0,wLock=false,wTimer=null;
+track.addEventListener('wheel',e=>{
+  if(!isOpen||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+  e.preventDefault();
+  clearTimeout(wTimer);wTimer=setTimeout(()=>{wAcc=0;wLock=false},220);
+  if(wLock)return;
+  wAcc+=e.deltaX;
+  if(Math.abs(wAcc)>40){wLock=true;goTo(idx+(wAcc>0?1:-1));wAcc=0}
+},{passive:false});
+
+/* PC: drag sideways with the mouse to move between cards */
+let md=null;
+track.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0||!isOpen)return;
+  if(e.target.closest('a,button,input,textarea,select'))return;
+  md={x:e.clientX,y:e.clientY,start:track.scrollLeft,drag:false};
+});
+addEventListener('pointermove',e=>{
+  if(!md)return;
+  const dx=e.clientX-md.x;
+  if(!md.drag){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-md.y))return;md.drag=true;track.style.scrollSnapType='none';track.classList.add('dragging')}
+  track.scrollLeft=md.start-dx;
+});
+track.addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('pointercancel',()=>{if(md){md=null;track.classList.remove('dragging');track.style.scrollSnapType='';goTo(Math.round(track.scrollLeft/track.clientWidth))}});
+addEventListener('pointerup',e=>{
+  if(!md)return;const m=md;md=null;
+  if(!m.drag)return;
+  const dx=e.clientX-m.x;track.classList.remove('dragging');
+  const i=Math.max(0,Math.min(cards.length-1,Math.round(m.start/track.clientWidth)+(Math.abs(dx)>60?(dx<0?1:-1):0)));
+  track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'});
+  setTimeout(()=>{track.style.scrollSnapType=''},450);
+  /* swallow the click that ends a drag so it doesn't close the card */
+  const stop=ev=>{ev.stopPropagation();ev.preventDefault()};track.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>track.removeEventListener('click',stop,{capture:true}),50);
+});
 }
