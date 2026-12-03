@@ -4,11 +4,11 @@
 
 HOLIDAY_EN = 'Closed on major U.S. holidays.'
 EN_CL = {
- 'atlanta': dict(name='Atlanta location', short='Mon, Tue, Thu, Fri 8:30 AM to 4:30 PM / Sat 8:30 AM to Noon', tel='770.980.0000', fax='770.217.4164',
+ 'atlanta': dict(name='Atlanta location', short='Mon, Tue, Thu, Fri 8:30 AM to 4:30 PM / <span class="nobr">Sat 8:30 AM to Noon</span>', tel='770.980.0000', fax='770.217.4164',
    addr='1640 Powers Ferry Road SE • Bldg. 30, Suite 100<br>Marietta, GA 30067', note=''),
  'dallas': dict(name='Dallas location', short='Mon to Fri 8:30 AM to 4:30 PM', tel='972.306.0808', fax='678.890.8291',
    addr='3012 E. Hebron Pkwy. • Suite 104<br>Carrollton, TX 75010', note=''),
- 'ohio': dict(name='Ohio location', short='Mon, Tue, Wed, Fri 8:30 AM to 4:30 PM / Sat 8:30 AM to Noon', tel='614.766.5500', fax='614.489.6391',
+ 'ohio': dict(name='Ohio location', short='Mon, Tue, Wed, Fri 8:30 AM to 4:30 PM / <span class="nobr">Sat 8:30 AM to Noon</span>', tel='614.766.5500', fax='614.489.6391',
    addr='1151 Bethel Road, Suite 101<br>Columbus, OH 43220', note='Ohio office has moved.* Please enter through the right door of the main entrance on the road side, take the elevator down to the first floor, and proceed to the right.'),
 }
 EN_HOURS = {

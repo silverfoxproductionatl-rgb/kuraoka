@@ -68,7 +68,7 @@ CLINICS = [
  dict(id='atlanta', name='アトランタ医院', en='Atlanta', tel='770-980-0000', fax='770.217.4164', mail='info@kuraokaclinic.com',
       addr='1640 Powers Ferry Road SE • Bldg. 30, Suite 100<br>Marietta, GA 30067', street='1640 Powers Ferry Road SE, Bldg. 30, Suite 100', city='Marietta', region='GA', zip='30067',
       hours=[('月曜日','08:30 - 16:30'),('火曜日','08:30 - 16:30'),('水曜日','休診'),('木曜日','08:30 - 16:30'),('金曜日','08:30 - 16:30'),('土曜日','08:30 - 12:00'),('日曜日','休診')],
-      short='月・火・木・金 8:30–16:30／土 8:30–12:00', fb='https://www.facebook.com/KuraokaClinic', img='staff-atlanta', st='ga', state_en='Georgia',
+      short='<span class="nobr">月・火・木・金 8:30–16:30</span>／<span class="nobr">土 8:30–12:00</span>', fb='https://www.facebook.com/KuraokaClinic', img='staff-atlanta', st='ga', state_en='Georgia',
       map='kuraoka%20clinic%20atlanta', note='', state='ジョージア州'),
  dict(id='dallas', name='ダラス医院', en='Dallas', tel='972-306-0808', fax='678.890.8291', mail='dallas@kuraokaclinic.com',
       addr='3012 E. Hebron Pkwy. • Suite 104<br>Carrollton, TX 75010', street='3012 E. Hebron Pkwy., Suite 104', city='Carrollton', region='TX', zip='75010',
@@ -78,7 +78,7 @@ CLINICS = [
  dict(id='ohio', name='オハイオ医院', en='Ohio', tel='614-766-5500', fax='614-489-6391', mail='ohio@kuraokaclinic.com',
       addr='1151 Bethel Road • Suite 101<br>Columbus, OH 43220', street='1151 Bethel Road, Suite 101', city='Columbus', region='OH', zip='43220',
       hours=[('月曜日','08:30 - 16:30'),('火曜日','08:30 - 16:30'),('水曜日','08:30 - 16:30'),('木曜日','休診'),('金曜日','08:30 - 16:30'),('土曜日','08:30 - 12:00'),('日曜日','休診')],
-      short='月・火・水・金 8:30–16:30／土 8:30–12:00', fb='https://www.facebook.com/profile.php?id=100065647113148', img='staff-ohio', st='oh', state_en='Ohio',
+      short='<span class="nobr">月・火・水・金 8:30–16:30</span>／<span class="nobr">土 8:30–12:00</span>', fb='https://www.facebook.com/profile.php?id=100065647113148', img='staff-ohio', st='oh', state_en='Ohio',
       map='kuraoka%20clinic%20ohio', note='上記新住所で診療を行なっております。＊道路側にある正面玄関右側のドアから入り、エレベーターで１階に降りて、右に進んでください。', state='オハイオ州'),
 ]
 HOLIDAY = 'アメリカの主な祝日は休診になります。'
