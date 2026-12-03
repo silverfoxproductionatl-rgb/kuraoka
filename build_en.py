@@ -223,7 +223,7 @@ en_index = f'''{en_hero()}
 </div></section>
 <section class="sec alt" aria-labelledby="first-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="first-h">Before your visit</h2></div></div>
- <div class="grid g-l">
+ <div class="grid g-l g-stack">
   {card_tx('before','Insurance','Insurance','Japanese overseas travel insurance can be used cashless.','<p>Overseas travel insurance purchased in Japan can be used cashless (we bill the insurer for you). *Checkups, vaccinations and preexisting conditions are not covered.</p><p>In network insurance plans differ by office. For other insurance, please contact us by phone or email.</p>','en-hoken.html','See insurance details')}
   {card_tx('before','Forms','Download forms','New patient registration, medical questionnaire and checkup application (PDF)','<p>Click each form to download the PDF. Fill it in on your device and print it, or print it and fill it in, and bring it with you. You can also send it to the email address of each office.</p>','en-forms.html','Go to Forms')}
   {card_tx('before','Online','Telemedicine','By appointment only. Please call us first.','<p>We use a telemedicine site called Doxy.me. All you need is a computer, smartphone or tablet with a camera and microphone. By appointment only (no visits without an appointment; please call us to book).</p>','en-telemedicine.html','Telemedicine details')}
