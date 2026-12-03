@@ -545,3 +545,35 @@ h1,h2,h3,.subtitle,.lead,.slide-tx p,.sec-hd p,.card .ds{word-break:auto-phrase;
 }
 @media (max-width:600px){.ph-card .ci img{height:auto}}
 @media (max-width:600px){.ph-card .ci{background:#fff}}
+
+/* ===== phones & tablets: smoother scrolling and lighter animations =====
+   frosted blur on fixed/overlapping layers is the main cause of scroll stutter on iPhone,
+   so touch devices get solid translucent fills instead; entrances are shorter and travel less */
+html{-webkit-tap-highlight-color:transparent}
+a,button,.card{touch-action:manipulation}
+@media (hover:none),(max-width:1080px){
+  .hd{background:rgba(255,255,255,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .sheet{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .slide-tx{background:rgba(255,255,255,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .glass{background:rgba(255,255,255,.92);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .band-cta .tels a{background:rgba(255,255,255,.88);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .lb-bg{background:rgba(20,22,26,.72);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .x span,.h-arrow{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .x span{background:rgba(0,0,0,.6)}
+  /* 診療科目: quicker flip, one soft float instead of three */
+  .js .g-s > .card.rv.in{animation:kr-flip .6s cubic-bezier(.22,.9,.24,1) backwards,kr-bob 1.2s ease-in-out 1;
+    animation-delay:calc(var(--i,0) * 60ms),calc(var(--i,0) * 60ms + 650ms)}
+  .js .g-s > .card.rv.in .ic{animation-delay:calc(var(--i,0) * 60ms + 420ms)}
+  /* 医師: short glide from the right (no wide off-screen travel) */
+  .js .g-p > .card.rv.in{animation:kr-slide-m .55s cubic-bezier(.22,1.15,.36,1) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+  /* 特集: short drop from just above instead of from the top of the screen */
+  .js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in{animation:kr-fall-m .7s cubic-bezier(.3,1.25,.55,1) backwards;animation-delay:calc(var(--i,0) * 80ms)}
+  .js .card[data-group=topics].rv,.js .card[data-group=en-up].rv{transform:translateY(-60px)}
+  .g-s > .card.sm,.js .g-p > .card.rv,.js .card[data-group=topics].rv,.js .card[data-group=en-up].rv,.js .card[data-group=pkg]{will-change:transform}
+  .js .card.rv.in{will-change:auto}
+}
+@keyframes kr-slide-m{0%{opacity:0;transform:translateX(70px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes kr-fall-m{0%{opacity:0;transform:translateY(-70px) rotate(-3deg)}40%{opacity:1}75%{transform:translateY(5px)}100%{opacity:1;transform:none}}
+/* continuous animations pause while off screen */
+.ph-jitter.off .ph-img img,.js .grid.off > .card[data-group=pkg].rv.in{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.js .g-p > .card.rv.in,.js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in{animation:none}}

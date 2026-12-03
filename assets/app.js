@@ -67,6 +67,10 @@ if(ht){
 }
 
 d.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+/* pause endless animations while they are off screen (saves battery, keeps scrolling smooth) */
+const offObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));
+d.querySelectorAll('.ph-jitter').forEach(el=>offObs.observe(el));
+d.querySelectorAll('.card[data-group=pkg]').forEach(c=>{const g=c.parentElement;if(!g.dataset.off){g.dataset.off=1;offObs.observe(g)}});
 /* scroll reveal (transform/opacity only: no layout shift) */
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
 /* cards in a grid animate as one sequence when the grid scrolls into view (start positions may be off screen) */
