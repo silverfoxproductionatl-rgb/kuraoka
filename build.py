@@ -189,6 +189,9 @@ WP_LANG = {}
 def wplinks(h):
     return re.sub(r'(["\'])([a-z]+)\.html(#[\w-]+)?\1', lambda m: m.group(1) + WP_PATH[m.group(2)] + (m.group(3) or '') + m.group(1), h)
 
+INTRO = lambda: (f'<div class="intro" id="intro" aria-hidden="true"><img src="{ifile("logo")}" alt="" width="230" height="100"></div>'
+    "<script>try{if(sessionStorage.getItem('krIntro'))document.getElementById('intro').remove();else sessionStorage.setItem('krIntro','1')}catch(e){}</script>")
+
 # ---------- layout ----------
 NAV = [('services.html','診療科目','services'),('ningendoc.html','人間ドック','ningendoc'),('telemedicine.html','オンライン診療','telemedicine'),
        ('hoken.html','保険','hoken'),('staff.html','当院について','staff'),('location.html','ロケーション','location'),('forms.html','各種書類','forms')]
@@ -244,6 +247,7 @@ def page(slug, title, desc, body, cur='', extra_head=''):
 <link rel="stylesheet" href="assets/style.css?v={VER}">
 {extra_head}</head>
 <body>
+{INTRO() if slug in ('index','en') else ''}
 <a class="sr" href="#main">{"Skip to content" if LANG[0]=="en" else "本文へスキップ"}</a>
 {header_en() if LANG[0]=="en" else header(cur)}
 <main id="main">
@@ -256,13 +260,13 @@ def page(slug, title, desc, body, cur='', extra_head=''):
 '''
     if WPMODE:
         en = LANG[0] == 'en'
-        b = f'<a class="sr" href="#main">{"Skip to content" if en else "本文へスキップ"}</a>\n{header_en() if en else header(cur)}\n<main id="main">\n{body}\n</main>\n{footer_en() if en else footer()}'
+        b = (INTRO() if slug in ('index', 'en') else '') + f'<a class="sr" href="#main">{"Skip to content" if en else "本文へスキップ"}</a>\n{header_en() if en else header(cur)}\n<main id="main">\n{body}\n</main>\n{footer_en() if en else footer()}'
         if en: WP_LANG[WP_PATH[slug]] = 'en'
         WP_PAGES[WP_PATH[slug]] = wplinks(b)
         return
     (OUT/f'{slug}.html').write_text(doc, encoding='utf-8')
 
-def ph(title, lead='', crumb=True, im=None, alt='', ar=None):
+def ph(title, lead='', crumb=True, im=None, alt='', ar=None, cls=''):
     c = f'<p class="crumb"><a href="index.html">ホーム</a> › {title}</p>' if crumb else ''
     pic = ''
     if im:
@@ -270,8 +274,8 @@ def ph(title, lead='', crumb=True, im=None, alt='', ar=None):
         pic = f'<div class="ph-img" style="--ar:{ar or f"{w}/{h}"}">{img(im, alt or title, lazy=False)}</div>'
     side = bool(im) and isize(im)[0] / isize(im)[1] < 2
     if side:
-        return f'<section class="ph side"><div>{c}<h1>{title}</h1>{f"<p>{lead}</p>" if lead else ""}</div>{pic}</section>'
-    return f'<section class="ph">{c}<h1>{title}</h1>{f"<p>{lead}</p>" if lead else ""}{pic}</section>'
+        return f'<section class="ph side {cls}"><div>{c}<h1>{title}</h1>{f"<p>{lead}</p>" if lead else ""}</div>{pic}</section>'
+    return f'<section class="ph {cls}">{c}<h1>{title}</h1>{f"<p>{lead}</p>" if lead else ""}{pic}</section>'
 
 def aside_call(extra=''):
     tels = ''.join(f'<p class="kv"><b>{c["name"]}</b><br><a href="{telhref(c["tel"])}">{c["tel"]}</a>　<a href="mailto:{c["mail"]}">{c["mail"]}</a></p>' for c in CLINICS)
@@ -458,7 +462,7 @@ dock_cards = (f'<section class="sec alt"><div class="wrap"><div class="sec-hd"><
  + card_ph('pkg','il-kodomo','小児科検診パッケージ','お子さま専用のコーナーもご用意しています。','<p>現地校の新学期前に小児科健診を済ませておきましょう。倉岡クリニックでは、お子さま専用のコーナーをご用意しております。</p>',ey='小児科',href='shonika.html',label='小児科パッケージを見る',alt='小児科検診（視力検査）のイラスト',contain=True)
  + card_ph('pkg','report','人間ドック体験レポート','倉岡クリニックで人間ドックを受けた方の体験談です。','<p>病院嫌いの筆者が、倉岡クリニックで胃カメラ（経鼻）や腹部超音波を含む人間ドックを受けた体験をレポートしています。</p>',ey='体験談',href='report.html',label='レポートを読む')
  + '</div></div></section>')
-body = ph('人間ドック','１年に１回人間ドックを受けましょう。自覚症状のない病気や将来の病気のリスクを、早期に発見するための総合的な健康診断です。', im='dock', alt='人間ドック')
+body = ph('人間ドック','１年に１回人間ドックを受けましょう。自覚症状のない病気や将来の病気のリスクを、早期に発見するための総合的な健康診断です。', im='dock', alt='人間ドック', cls='ph-jitter')
 body += dock_cards
 body += f'<section class="sec" id="pdf"><div class="wrap split"><div class="prose">{dock_inner}</div>{aside_call()}</div></section>' + cta_band()
 page('ningendoc','人間ドック','倉岡クリニックの人間ドック（成人・婦人科・小児科パッケージ）。レントゲン・超音波・胃のバリウムを院内で実施、米放射線専門認定医が読影。土曜受診可、予約から結果まで日本語。アトランタ・ダラス・オハイオ。', body, 'ningendoc')

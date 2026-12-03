@@ -435,3 +435,73 @@ body{background:#fbfcfe}
 }
 @media (prefers-reduced-motion:reduce){.js .card[data-group=topics].rv,.js .card[data-group=en-up].rv{opacity:1;transform:none}
   .js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in,.js .g-s > .card.rv.in{animation:none}}
+
+/* ===== 診療科目: cards flip from back to front, top-left first, then float ~3s ===== */
+.g-s > .card.sm{overflow:visible;transform-style:preserve-3d}
+.g-s > .card.sm > *{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.g-s > .card.sm::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.9) 0 18%,transparent 19%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 14px),
+    linear-gradient(135deg,#cfe8f6,#e3dcf6 55%,#fbe3d8);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.6);
+  transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.js .g-s > .card.rv{opacity:1;transform:perspective(900px) rotateY(180deg);transition:box-shadow .35s var(--ease)}
+.js .g-s > .card.rv.in{opacity:1;transform:none;
+  animation:kr-flip .85s cubic-bezier(.22,.9,.24,1) backwards,kr-bob 1s ease-in-out 3;
+  animation-delay:calc(var(--i,0) * 95ms),calc(var(--i,0) * 95ms + 900ms)}
+.js .g-s > .card.rv.in .ic{animation:kr-hop .6s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0) * 95ms + 620ms)}
+@keyframes kr-flip{0%{transform:perspective(900px) rotateY(180deg)}100%{transform:perspective(900px) rotateY(0)}}
+@media (hover:hover){
+  .g-s > .card.sm{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s var(--ease)}
+  .g-s > .card.sm:hover{transform:translateY(-8px);box-shadow:0 16px 34px rgba(40,60,90,.16)}
+}
+
+/* ===== 特集・お知らせ: cards fall from the top of the screen, one after another ===== */
+.js .card[data-group=topics].rv,.js .card[data-group=en-up].rv{opacity:1;transform:translateY(-100vh)}
+.js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in{transform:none;
+  animation:kr-fall 1.15s cubic-bezier(.3,1.25,.55,1) backwards;animation-delay:calc(var(--i,0) * 140ms)}
+@keyframes kr-fall{0%{transform:translateY(-100vh) rotate(-6deg)}70%{transform:translateY(10px) rotate(1deg)}85%{transform:translateY(-6px)}100%{transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .g-s > .card.rv,.js .card[data-group=topics].rv,.js .card[data-group=en-up].rv{transform:none}
+  .js .g-s > .card.rv.in,.js .g-s > .card.rv.in .ic,.js .card[data-group=topics].rv.in,.js .card[data-group=en-up].rv.in{animation:none}
+}
+/* topics: stay hidden until their turn so they never float over the section above */
+.js .card[data-group=topics].rv:not(.in),.js .card[data-group=en-up].rv:not(.in){visibility:hidden}
+
+/* ===== opening cover: logo-shaped window that opens up ===== */
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:pointer;
+  background:linear-gradient(135deg,#f3f9fd,#f1eefa 55%,#fdf1ec)}
+.intro img{width:min(300px,62vw);height:auto;animation:intro-in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes intro-in{from{opacity:0;transform:scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.intro.open img{visibility:hidden}
+.intro.open{
+  -webkit-mask:var(--logo) center/var(--w) auto no-repeat,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:var(--logo) center/var(--w) auto no-repeat exclude,linear-gradient(#000 0 0);
+  animation:intro-open 1.35s cubic-bezier(.75,0,.25,1) forwards}
+@keyframes intro-open{
+  0%{-webkit-mask-size:var(--w) auto,100% 100%;mask-size:var(--w) auto,100% 100%;opacity:1}
+  70%{opacity:1}
+  100%{-webkit-mask-size:calc(var(--w) * 40) auto,100% 100%;mask-size:calc(var(--w) * 40) auto,100% 100%;opacity:0}}
+html.intro-on{overflow:hidden}
+
+/* 人間ドック: stop-motion style "kaku-kaku" wobble on the top illustration */
+.ph-jitter .ph-img{overflow:hidden}
+.ph-jitter .ph-img img{transform-origin:50% 60%;animation:kr-jitter 1.6s steps(1,end) infinite}
+@keyframes kr-jitter{
+  0%{transform:scale(1.06) rotate(-1.4deg) translate(0,0)}
+  25%{transform:scale(1.06) rotate(.9deg) translate(3px,-3px)}
+  50%{transform:scale(1.06) rotate(-.4deg) translate(-3px,2px)}
+  75%{transform:scale(1.06) rotate(1.5deg) translate(1px,-1px)}}
+
+/* 人間ドックのパッケージ: the four cards sway and float like a slow dance */
+.js .card[data-group=pkg].rv.in{animation:kr-dance 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.85s)}
+@keyframes kr-dance{
+  0%,100%{transform:translateY(0) rotate(0)}
+  25%{transform:translateY(-12px) rotate(-1.6deg)}
+  50%{transform:translateY(-4px) rotate(.4deg)}
+  75%{transform:translateY(-14px) rotate(1.6deg)}}
+.card[data-group=pkg]:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ph-jitter .ph-img img,.js .card[data-group=pkg].rv.in{animation:none}}

@@ -9,6 +9,29 @@ const ICON={x:'<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke
   l:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"/></svg>',
   r:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg>'};
 
+
+/* opening cover: the logo becomes a window that opens up to reveal the page */
+const intro=d.getElementById('intro');
+if(intro){
+  const done=()=>{intro.remove();root.classList.remove('intro-on')};
+  if(reduce){done()}else{
+    root.classList.add('intro-on');
+    const im=intro.querySelector('img');
+    const go=()=>{
+      if(!intro.isConnected)return;
+      const w=im.getBoundingClientRect().width||240;
+      const url='url("'+im.currentSrc+'")';
+      intro.style.setProperty('--logo',url);intro.style.setProperty('--w',w+'px');
+      intro.classList.add('open');
+      intro.addEventListener('animationend',e=>{if(e.animationName==='intro-open')done()});
+      setTimeout(done,2600);
+    };
+    const start=()=>setTimeout(go,850);
+    if(im.complete)start();else{im.addEventListener('load',start);im.addEventListener('error',done)}
+    intro.addEventListener('click',done);
+  }
+}
+
 /* fixed header: measure real height so content is never hidden under it */
 const hd=d.querySelector('.hd');
 const setH=()=>root.style.setProperty('--hh',hd.offsetHeight+'px');
@@ -44,7 +67,10 @@ if(ht){
 d.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
 /* scroll reveal (transform/opacity only: no layout shift) */
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
-d.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+/* cards in a grid animate as one sequence when the grid scrolls into view (start positions may be off screen) */
+const gridObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope>.rv').forEach(c=>c.classList.add('in'));gridObs.unobserve(e.target)}}),{threshold:.12});
+d.querySelectorAll('.grid').forEach(g=>{if(g.querySelector(':scope>.rv'))gridObs.observe(g)});
+d.querySelectorAll('.rv').forEach(el=>{if(!el.parentElement.classList.contains('grid'))rvObs.observe(el)});
 
 /* ---------- card lightbox ---------- */
 const lb=d.createElement('div');
