@@ -403,3 +403,12 @@ body{background:#fbfcfe}
 .lb-track.dragging{cursor:grabbing;user-select:none}
 .lb-track.dragging *{user-select:none}
 @media (pointer:fine){.lb-slide .panel figure{cursor:grab}}
+/* 診療科目: cards pop in one by one, icons hop (playful entrance) */
+.js .g-s > .card.rv{opacity:0;transform:translateY(26px) scale(.86);transition:box-shadow .35s var(--ease)}
+.js .g-s > .card.rv.in{opacity:1;transform:none;animation:kr-pop .72s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+.js .g-s > .card.rv.in .ic{animation:kr-hop .7s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0) * 70ms + 320ms)}
+@keyframes kr-pop{0%{opacity:0;transform:translateY(26px) scale(.86) rotate(-2.5deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes kr-hop{0%{transform:scale(.5) rotate(-14deg)}55%{transform:scale(1.18) rotate(7deg)}78%{transform:scale(.95) rotate(-3deg)}100%{transform:none}}
+@keyframes kr-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.08)}50%{transform:rotate(7deg) scale(1.08)}75%{transform:rotate(-4deg)}}
+@media (hover:hover){.g-s > .card.sm:hover .ic{animation:kr-wiggle .55s ease}}
+@media (prefers-reduced-motion:reduce){.js .g-s > .card.rv{opacity:1;transform:none}.js .g-s > .card.rv.in,.js .g-s > .card.rv.in .ic{animation:none}}
