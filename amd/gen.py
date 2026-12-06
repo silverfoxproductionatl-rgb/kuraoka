@@ -82,7 +82,7 @@ HERO = ('<section class="hero" aria-roledescription="carousel" aria-label="Highl
 def cat_detail(c):
     items = ''.join(f'<li><a href="{O}/treatments/{p}/" target="_blank" rel="noopener">{n}</a></li>' for cc, n, p, d in T if cc == c)
     return f'<ul>{items}</ul>'
-cats = ''.join(card_ph('cat', k, c, sub, cat_detail(c), ey='Treatments', href='#treatments', label='See all treatments') for c, k, sub in CATS)
+cats = ''.join(card_ph('cat', k, c, sub, cat_detail(c), ey='Treatments', href='#treatments', label='See all treatments', glass=False) for c, k, sub in CATS)
 treats = ''.join(tr_card(*t) for t in T)
 concerns = ''.join(card_ph('concern', k, n, d, f'<p>{d}</p>', ey='Concern', portrait=True, href=f'{O}/{p}/', label='Read more ↗') for n, p, k, d in CONCERNS)
 reviews = ''.join(f'<article class="card rv" data-group="topics" tabindex="0" role="button" aria-haspopup="dialog"><div class="cb"><p class="ey">Google review</p><h3>{E(n)}</h3><p class="ds">{E(t)}</p><span class="go">Read</span></div>'
@@ -103,7 +103,7 @@ BODY = f'''{HERO}
 </div></section>
 <section class="sec alt" id="concerns" aria-labelledby="co-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="co-h">Concerns</h2><p>Not sure where to start? Begin with what bothers you.</p></div></div>
- <div class="grid g-p">{concerns}</div>
+ <div class="grid g-p amd4">{concerns}</div>
 </div></section>
 <section class="sec" id="about" aria-labelledby="ab-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="ab-h">Meet Dr. Maki Rheaume, MD</h2></div></div>
@@ -148,6 +148,7 @@ DOC = f'''<!DOCTYPE html>
 <link rel="stylesheet" href="../assets/style.css?v={g["VER"]}">
 <style>
 :root{{--brand:#6cc3cd;--brand-d:#2b8a96;--brand-l:#e7f5f6}}
+@media (min-width:701px){{.grid.g-p.amd4{{grid-template-columns:repeat(2,1fr)}}}} @media (min-width:1000px){{.grid.g-p.amd4{{grid-template-columns:repeat(4,1fr)}}}}
 .prose .btn{{display:inline-flex;gap:6px;align-items:center}} .prose .btn svg{{width:16px;height:16px}}
 </style></head>
 <body>
