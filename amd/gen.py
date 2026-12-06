@@ -18,6 +18,8 @@ for n, p, w, h in [('logo','2022/11/2405649-2.png',325,108),('hero','2022/11/her
     ('well','2022/11/wellness-min.jpg',350,350),('r19','2022/11/Rectangle-19.png',360,500),('r20','2022/11/Rectangle-20.png',360,500),
     ('r21','2022/11/Rectangle-21.png',360,500),('r22','2022/11/Rectangle-22-1.png',360,500),('fav','2022/12/AdvancedMDFavIcon.png',64,64)]:
     reg(n, p, w, h)
+TPIC = {'trusculpt-id': ('2022/12/AdobeStock_287013920-1.jpg', 575, 877), 'trusculpt-flex': ('2022/12/AdobeStock_499029559-1.jpg', 585, 877), 'laser-hair-removal': ('2022/11/AdobeStock_329110059-1-min.jpg', 650, 975), 'laser-tattoo-removal': ('2022/11/AdobeStock_201941443-1-min.jpg', 605, 875), 'chemical-peels': ('2022/12/AdobeStock_433221062-1-1.jpg', 601, 792), 'laser-facials': ('2022/11/AdobeStock_210649401-1-min.jpg', 355, 532), 'acne-treatment-with-aviclear': ('2022/11/AdobeStock_241922640-1.jpg', 605, 908), 'rf-microneedling': ('2022/12/AdobeStock_518250482-1.jpg', 650, 877), 'non-surgical-facelift': ('2022/12/AdobeStock_287975599-1-min.jpg', 736, 908), 'dermaplaning': ('2022/12/AdobeStock_498343304-1.jpg', 608, 877), 'hydrafacial': ('2022/11/AdobeStock_380238019-1.jpg', 605, 908), 'hydrafacial-keravive': ('2022/11/AdobeStock_468971040-1.jpg', 605, 908), 'alma-ted-hair-restoration': ('2022/12/AdobeStock_494129421-1-min.jpg', 370, 490), 'botox': ('2022/11/AdobeStock_280740720_Preview-1.png', 604, 877), 'dermal-fillers': ('2022/11/AdobeStock_546038867-1-min.jpg', 604, 906), 'prp-platelet-rich-plasma': ('2022/12/AdobeStock_330456406-1-min.jpg', 355, 497), 'iv-therapy': ('2022/12/AdobeStock_231426556-1.jpg', 656, 877), 'vitamin-b12-injections': ('2022/12/AdobeStock_383216669-1-min.jpg', 585, 877), 'semaglutide-weight-loss-injection': ('2022/12/AdobeStock_182184535-1-min.jpg', 1080, 1358), 'nad-injections': ('2023/03/AdobeStock_267995972-1-min.jpg', 900, 1311), 'stem-cells': ('2024/04/stem-cells-5-min.jpg', 604, 877), 'sexual-wellness': ('2024/04/sexual-wellness-treatment-1-min.jpg', 604, 877)}
+for k,(pp,w,h) in TPIC.items(): reg('t-'+k, pp, w, h)
 g['ifile'] = lambda n: SIZES[n][0]
 g['isize'] = lambda n: SIZES[n][1:]
 g['GO'] = lambda: 'Learn more'
@@ -64,7 +66,7 @@ REVIEWS = [('Alexandrea Peralta','So happy to have found Advanced Aesthetics! As
            ('Asia Nelson','I’ve gone here multiple times for lip flips and lip filler, I love it every single time. The staff is so friendly and Dr. Maki…')]
 
 def tr_card(c, n, p, d):
-    return card_tx('treat', c, n, d, f'<p>{d}</p><p class="kv">Category: {c}</p>', href=f'{O}/treatments/{p}/', label='Read the full page ↗')
+    return card_ph('treat', 't-'+p, n, d, f'<p>{d}</p><p class="kv">Category: {c}</p>', ey=c, href=f'{O}/treatments/{p}/', label='Read the full page ↗', glass=False)
 
 hero = [('hero','Medical Spa in Atlanta','Unlock your true beauty','Trust your skin, face, and body to AdvancedMD Aesthetics.','#treatments','View all treatments'),
         ('cta','Consultation','Schedule a consultation','Every treatment starts with a one on one consultation with Dr. Maki Rheaume.','call','Call 678-846-3737'),
@@ -149,6 +151,7 @@ DOC = f'''<!DOCTYPE html>
 <style>
 :root{{--brand:#6cc3cd;--brand-d:#2b8a96;--brand-l:#e7f5f6}}
 @media (min-width:701px){{.grid.g-p.amd4{{grid-template-columns:repeat(2,1fr)}}}} @media (min-width:1000px){{.grid.g-p.amd4{{grid-template-columns:repeat(4,1fr)}}}}
+.card[data-group=treat] .ci{{aspect-ratio:4/3}} .card[data-group=treat] .ci img{{object-position:50% 22%}}
 .prose .btn{{display:inline-flex;gap:6px;align-items:center}} .prose .btn svg{{width:16px;height:16px}}
 </style></head>
 <body>
