@@ -57,7 +57,7 @@ def PAIR(slug):
     return 'en' if slug == 'index' else 'en-' + slug
 def GO(): return 'More information' if LANG[0] == 'en' else '詳しく見る'
 def CREDIT(url):
-    return (f'<span class="credit">Website designed by <a href="{url}" target="_blank" rel="noopener">'
+    return (f'<span class="credit">Website designed &amp; developed by <a href="{url}" target="_blank" rel="noopener">'
             f'<span class="nobr">Silver Fox Production ATL, Inc.</span></a></span>')
 STATE_D = {"ga": "M8.7,2.4 L52.4,2.0 L48.7,6.3 L58.6,11.9 L67.9,27.7 L75.4,38.0 L83.5,52.5 L91.3,63.4 L87.0,70.1 L81.2,90.8 L76.6,90.8 L71.1,98.0 L68.1,93.7 L21.8,90.8 L19.3,84.8 L17.4,79.0 L18.5,64.1 L21.3,58.7 L16.2,46.5Z", "tx": "M28.3,4.7 L50.6,4.7 L50.6,21.2 L56.5,24.1 L64.5,24.8 L73.2,26.3 L81.7,26.9 L91.0,29.0 L94.3,29.8 L94.3,43.0 L98.0,49.9 L96.5,59.4 L95.7,62.6 L89.6,64.3 L83.6,69.7 L76.6,74.0 L69.9,82.2 L69.6,90.6 L71.5,94.4 L68.7,95.3 L63.5,93.4 L57.2,90.3 L54.1,81.2 L49.8,76.0 L43.6,65.2 L38.4,61.8 L32.4,62.0 L27.8,68.7 L21.7,66.2 L17.9,63.6 L16.1,58.9 L13.7,54.2 L5.6,48.0 L2.7,44.8 L2.0,43.0 L28.2,42.9Z", "oh": "M5.4,9.6 L33.8,8.8 L41.7,12.5 L49.6,16.3 L70.1,15.0 L79.6,8.2 L94.6,2.0 L94.6,38.2 L91.4,39.9 L92.9,47.4 L87.9,63.7 L79.6,72.3 L70.5,75.3 L68.0,80.4 L63.1,83.1 L59.3,93.7 L51.5,98.0 L46.9,94.2 L37.2,92.6 L29.1,92.9 L21.4,88.8 L15.8,82.0 L5.4,79.6Z"}
 def state_svg(k, label=''):
