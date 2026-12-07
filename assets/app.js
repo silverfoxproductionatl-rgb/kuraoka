@@ -11,19 +11,10 @@ const ICON={x:'<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke
 
 
 /* opening cover: the logo becomes a window that opens up to reveal the page */
-/* shown inside another site's frame (e.g. the Silver Fox portfolio cube): skip the opening cover and
-   slowly scroll through the page on its own; a visitor's own scroll or tap stops it. Normal visits are unaffected. */
+/* shown inside another site's frame (e.g. the Silver Fox portfolio cube): skip the opening cover.
+   Scrolling inside the cube is driven by the "Silver Fox sample auto-scroll" Code Snippet. */
 let FRAMED=false;try{FRAMED=W.self!==W.top}catch(e){FRAMED=true}
-if(FRAMED){root.classList.add('framed');const ic=d.getElementById('intro');if(ic)ic.remove();
-  let stop=false,last=0,pause=1500,dir=1;const SPEED=45;
-  ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>W.addEventListener(ev,()=>{stop=true},{passive:true,once:true}));
-  const step=t=>{if(stop)return;if(!last)last=t;const dt=Math.min(t-last,64);last=t;
-    if(pause>0){pause-=dt;return requestAnimationFrame(step)}
-    const max=root.scrollHeight-innerHeight;
-    if(dir>0){W.scrollTo(0,Math.min(max,scrollY+SPEED*dt/1000));if(scrollY>=max-1){dir=-1;pause=2500}}
-    else{W.scrollTo({top:0,behavior:'smooth'});dir=1;pause=4000}
-    requestAnimationFrame(step)};
-  addEventListener('load',()=>setTimeout(()=>requestAnimationFrame(step),800));}
+if(FRAMED){root.classList.add('framed');const ic=d.getElementById('intro');if(ic)ic.remove()}
 const intro=d.getElementById('intro');
 if(intro){
   const done=()=>{intro.remove();root.classList.remove('intro-on')};
