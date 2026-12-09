@@ -238,4 +238,29 @@ addEventListener('pointerup',e=>{
   /* swallow the click that ends a drag so it doesn't close the card */
   const stop=ev=>{ev.stopPropagation();ev.preventDefault()};track.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>track.removeEventListener('click',stop,{capture:true}),50);
 });
+/* presentation mode: open any page with ?scroll to glide from top to bottom on its own (for demos and screen recordings).
+   &lead=seconds to hold at the top (default 4), &dur=seconds for the whole scroll (default 45).
+   A wheel, touch, key or click stops it. Without ?scroll nothing here runs. */
+(()=>{let q;try{q=new URLSearchParams(location.search)}catch(e){return}
+  if(!q.has('scroll'))return;
+  const num=(k,def)=>{const v=parseFloat(q.get(k));return isFinite(v)&&v>=0?v:def};
+  const lead=num('lead',4)*1000,dur=Math.max(1,num('dur',45))*1000;
+  try{history.scrollRestoration='manual'}catch(e){}
+  root.style.scrollBehavior='auto';
+  let stopped=false,raf=0;
+  const stop=()=>{stopped=true;cancelAnimationFrame(raf)};
+  const arm=()=>['wheel','touchstart','keydown','mousedown'].forEach(ev=>W.addEventListener(ev,stop,{passive:true,once:true}));
+  const to=y=>W.scrollTo({top:y,left:0,behavior:'instant'});
+  const ease=p=>.5-Math.cos(Math.PI*p)/2;  // slow start, a little faster in the middle, slow finish
+  const run=()=>{if(stopped)return;const t0=performance.now();
+    const step=now=>{if(stopped)return;const p=Math.min(1,(now-t0)/dur);
+      const max=Math.max(0,root.scrollHeight-innerHeight);  // measured every frame: lazy images can change the height
+      to(Math.round(ease(p)*max));
+      if(p<1)raf=requestAnimationFrame(step);else{to(max)}};
+    raf=requestAnimationFrame(step)};
+  const begin=()=>{to(0);arm();setTimeout(run,lead)};
+  // wait for the opening cover (if it is showing) to finish, then hold at the top for `lead`
+  const ready=()=>{const ic=d.getElementById('intro');if(ic&&ic.isConnected){setTimeout(ready,100);return}begin()};
+  if(d.readyState==='complete')ready();else W.addEventListener('load',ready,{once:true});
+})();
 }
