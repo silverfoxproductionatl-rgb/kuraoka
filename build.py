@@ -192,6 +192,7 @@ WP_PATH = {'index':'/','services':'/services/','naika':'/services/naika-shonika/
 WP_PAGES = {}
 WP_LANG = {}
 WP_TITLE = {}
+WP_META = {}
 for _k in list(WP_PATH):
     if _k not in ('en',): WP_PATH['en-' + _k] = '/en' + WP_PATH[_k]
 WP_PATH['en-index'] = '/home-en/'
@@ -277,6 +278,7 @@ def page(slug, title, desc, body, cur='', extra_head=''):
             WP_LANG[WP_PATH[slug]] = 'en'
             if slug != 'en': WP_TITLE[WP_PATH[slug]] = title
         WP_PAGES[WP_PATH[slug]] = wplinks(b)
+        WP_META[WP_PATH[slug]] = dict(slug=slug, lang=LANG[0], desc=desc, title=title)
         return
     (OUT/f'{slug}.html').write_text(doc, encoding='utf-8')
 
@@ -727,13 +729,88 @@ sub('careers','求人情報','倉岡クリニック オハイオ医院のスタ�
 
 print('built', sorted(p.name for p in OUT.glob('*.html')))
 
+
+# ---------- SEO: titles, descriptions, social cards, language pairs, structured data (WordPress export) ----------
+def seo_title(m):
+    t = re.sub(r'\s*\|\s*Kuraoka Clinic$', '', m['title'] or '').strip()
+    if m['lang'] == 'en':
+        if m['slug'] in ('en', 'en-index') or not t or t == 'Kuraoka Clinic':
+            return 'Kuraoka Clinic | Japanese and English Medical Care in Atlanta, Dallas and Ohio'
+        return f'{t} | Kuraoka Clinic (Atlanta, Dallas, Ohio)'
+    if m['slug'] == 'index':
+        return '倉岡クリニック｜アトランタ・ダラス・オハイオの日本語クリニック（内科・小児科・人間ドック）'
+    return f'{t}｜倉岡クリニック（アトランタ・ダラス・オハイオ）'
+
+def org_ld(en):
+    days = {'月曜日':'Monday','火曜日':'Tuesday','水曜日':'Wednesday','木曜日':'Thursday','金曜日':'Friday','土曜日':'Saturday','日曜日':'Sunday'}
+    def hours(c):
+        out = []
+        for d, v in c['hours']:
+            if v == '休診': continue
+            o, cl = [x.strip() for x in v.split('-')]
+            out.append({"@type":"OpeningHoursSpecification","dayOfWeek":days[d],"opens":o,"closes":cl})
+        return out
+    clinics = [{"@type":"MedicalClinic","@id":f"{ORIG}/location/#{c['id']}",
+                "name":f"Kuraoka Clinic {c['en']}" if en else f"倉岡クリニック {c['name']}",
+                "url":ORIG + ('/en/location/' if en else '/location/'),"telephone":"+1-"+c['tel'],"faxNumber":"+1-"+c['fax'].replace('.','-'),"email":c['mail'],
+                "address":{"@type":"PostalAddress","streetAddress":c['street'],"addressLocality":c['city'],"addressRegion":c['region'],"postalCode":c['zip'],"addressCountry":"US"},
+                "openingHoursSpecification":hours(c),"availableLanguage":["Japanese","English"],"sameAs":[c['fb']],
+                "medicalSpecialty":["PrimaryCare","Pediatric","Gynecologic","Psychiatric"],"parentOrganization":{"@id":f"{ORIG}/#org"}} for c in CLINICS]
+    org = {"@type":"MedicalOrganization","@id":f"{ORIG}/#org","name":"Kuraoka Clinic","alternateName":"倉岡クリニック","url":ORIG + '/',
+           "logo":ORIG + ifile('logo'),"email":"info@kuraokaclinic.com","sameAs":[c['fb'] for c in CLINICS],
+           "areaServed":["Georgia","Texas","Ohio"],"availableLanguage":["Japanese","English"],"subOrganization":[{"@id":x["@id"]} for x in clinics]}
+    site = {"@type":"WebSite","@id":f"{ORIG}/#site","url":ORIG + '/',"name":"Kuraoka Clinic","alternateName":"倉岡クリニック","inLanguage":["ja","en"],"publisher":{"@id":f"{ORIG}/#org"}}
+    return {"@context":"https://schema.org","@graph":[org, site] + clinics}
+
+def doctors_ld():
+    g = []
+    for k, im, ja, en, dept, *_ in DOCTORS:
+        name = re.sub(r',\s*(M\.D\.|Ph\.D\.|PA-C)$', '', en).title()
+        g.append({"@type":"Person","name":name,"alternateName":ja,"jobTitle":dept,"honorificSuffix":en.split(',')[-1].strip(),
+                  "image":ORIG + ifile(im),"worksFor":{"@id":f"{ORIG}/#org"}})
+    return {"@context":"https://schema.org","@graph":g}
+
+def crumbs_ld(path, name, en):
+    home = ORIG + ('/home-en/' if en else '/')
+    items = [{"@type":"ListItem","position":1,"name":"Home" if en else "ホーム","item":home}]
+    if path not in ('/', '/home-en/'):
+        items.append({"@type":"ListItem","position":2,"name":name,"item":ORIG + path})
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items}
+
+def seo_heads():
+    heads = {}
+    rev = {v: k for k, v in WP_PATH.items()}
+    for path, m in WP_META.items():
+        en = m['lang'] == 'en'
+        t = seo_title(m); WP_TITLE[path] = t
+        url = ORIG + path
+        h = [f'<meta name="description" content="{E(m["desc"])}">',
+             '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Kuraoka Clinic">',
+             f'<meta property="og:title" content="{E(t)}">', f'<meta property="og:description" content="{E(m["desc"])}">',
+             f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{ORIG}{ifile("hero-family")}">',
+             f'<meta property="og:locale" content="{"en_US" if en else "ja_JP"}">', '<meta name="twitter:card" content="summary_large_image">']
+        if path.startswith('/en/'): h.append(f'<link rel="canonical" href="{url}">')
+        pair = WP_PATH.get(PAIR(m['slug']))
+        if pair and pair in WP_META:
+            ja_p, en_p = (pair, path) if en else (path, pair)
+            h += [f'<link rel="alternate" hreflang="ja" href="{ORIG}{ja_p}">', f'<link rel="alternate" hreflang="en" href="{ORIG}{en_p}">',
+                  f'<link rel="alternate" hreflang="x-default" href="{ORIG}{ja_p}">']
+        lds = []
+        if m['slug'] in ('index', 'en', 'location', 'en-location'): lds.append(org_ld(en))
+        if m['slug'] in ('staff', 'en-staff'): lds.append(doctors_ld())
+        name = re.sub(r'\s*\|\s*Kuraoka Clinic$', '', m['title'] or '').strip() or ('Kuraoka Clinic' if en else '倉岡クリニック')
+        lds.append(crumbs_ld(path, name, en))
+        h += [f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds]
+        heads[path] = '\n'.join(h) + '\n'
+    return heads
+
 exec(open(ROOT/'build_en.py', encoding='utf-8').read())
 
 if WPMODE:
     import hashlib as _h
     css = '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");\n' + (ROOT/'assets'/'style.css').read_text(encoding='utf-8')
     js = (ROOT/'assets'/'app.js').read_text(encoding='utf-8')
-    data = {'version': VER, 'css': css, 'js': js, 'pages': WP_PAGES, 'lang': WP_LANG, 'titles': WP_TITLE}
+    data = {'version': VER, 'css': css, 'js': js, 'pages': WP_PAGES, 'lang': WP_LANG, 'titles': WP_TITLE, 'head': seo_heads()}
     (OUT/'wp').mkdir(parents=True, exist_ok=True)
     (OUT/'wp'/'data.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
     print('wp export', len(WP_PAGES), 'pages', sorted(WP_PAGES))

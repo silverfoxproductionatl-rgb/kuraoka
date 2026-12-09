@@ -3,7 +3,7 @@
  * Plugin Name: Kuraoka Renewal (card design)
  * Description: Preview mode: only logged-in administrators see the new design until it is switched public. Shows the new card-based design on the clinic's existing URLs. Keeps WordPress's own <title> and head output (wp_head), so URLs and page titles do not change. Add ?classic=1 to any URL to see the old design. Deactivate to switch back completely.
  * Author: Silver Fox Production ATL, Inc.
- * Version: 1.2.0
+ * Version: 1.3.0
  */
 if (!defined('ABSPATH')) exit;
 
@@ -30,6 +30,10 @@ add_action('template_redirect', function () {
 		if ($wp_query) $wp_query->is_404 = false;
 		$kr_title = $data['titles'][$path];
 		add_filter('pre_get_document_title', function () use ($kr_title) { return $kr_title; }, 99);
+	}
+	if (!empty($data['head'][$path])) { // meta description, social cards, ja/en language pairs, structured data
+		$kr_head = $data['head'][$path];
+		add_action('wp_head', function () use ($kr_head) { echo $kr_head; }, 2);
 	}
 	show_admin_bar(false);
 	remove_action('wp_head', 'wp_custom_css_cb', 101);
@@ -97,4 +101,22 @@ add_action('admin_post_kr_import', function () {
 	update_option('kr_renewal_data', $j, false);
 	wp_safe_redirect(admin_url('tools.php?page=kr-renewal&done=1'));
 	exit;
+});
+
+// English pages that have no WordPress page of their own: list them in the WordPress sitemap (/wp-sitemap.xml)
+add_action('init', function () {
+	if (!function_exists('wp_register_sitemap_provider') || !class_exists('WP_Sitemaps_Provider')) return;
+	if (!get_option('kr_renewal_public')) return;
+	if (!class_exists('KR_EN_Sitemap')) {
+		class KR_EN_Sitemap extends WP_Sitemaps_Provider {
+			public function __construct() { $this->name = 'kren'; $this->object_type = 'kren'; }
+			public function get_url_list($page_num, $object_subtype = '') {
+				$d = get_option('kr_renewal_data'); $out = array();
+				foreach ((array) ($d['lang'] ?? array()) as $p => $l) if (strpos($p, '/en/') === 0) $out[] = array('loc' => home_url($p));
+				return $out;
+			}
+			public function get_max_num_pages($object_subtype = '') { return 1; }
+		}
+	}
+	wp_register_sitemap_provider('kren', new KR_EN_Sitemap());
 });
