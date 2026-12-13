@@ -116,6 +116,15 @@ const panelAt=i=>slides()[i]&&slides()[i].querySelector('.panel');
 function setIdx(i){idx=i;[...slides()].forEach((s,j)=>{s.inert=j!==i});prevB.disabled=i<=0;nextB.disabled=i>=cards.length-1}
 let settleT=null,lastTouch=0,settled=-1;
 function goTo(i){if(i<0||i>=cards.length)return;track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'})}
+/* touch: our own short glide that a new flick can interrupt at any moment (iPhone ignores scroll changes
+   made during a built-in smooth scroll, which made the 2nd and 3rd quick flicks feel stuck) */
+let glide=0,target=0;
+function glideTo(i){
+  i=Math.max(0,Math.min(cards.length-1,i));target=i;cancelAnimationFrame(glide);glide=0;
+  const from=track.scrollLeft,to=i*track.clientWidth;if(reduce||from===to){track.scrollLeft=to;return}
+  const t0=performance.now(),D=300;
+  const step=now=>{const p=Math.min(1,(now-t0)/D);track.scrollLeft=from+(to-from)*(1-Math.pow(1-p,3));glide=p<1?requestAnimationFrame(step):0};
+  glide=requestAnimationFrame(step)}
 /* while a swipe is moving, only track the index; making slides inert or moving focus mid-gesture
    cancels the next swipe on iPhone, so that waits until the scroll has settled */
 track.addEventListener('scroll',()=>{if(!isOpen)return;
@@ -139,7 +148,7 @@ function open(card){
   root.classList.add('lbopen');root.style.overflow='hidden';
   lb.classList.add('open');isOpen=true;
   track.style.scrollSnapType='none';track.scrollLeft=i*track.clientWidth;track.style.scrollSnapType='';
-  setIdx(i);settled=i;
+  setIdx(i);settled=i;target=i;
   const p=panelAt(i),a=card.getBoundingClientRect(),b=p.getBoundingClientRect();
   if(!reduce){busy=true;
     const an=p.animate([{transform:rectTransform(a,b),transformOrigin:'0 0',opacity:.4},{transform:'none',transformOrigin:'0 0',opacity:1}],{duration:440,easing:EASE});
@@ -191,14 +200,16 @@ track.addEventListener('touchstart',e=>{
   const pb=p.querySelector('.pb');
   lastTouch=Date.now();
   [...slides()].forEach(s=>{s.inert=false});  // every card stays reachable while swiping
-  t={p,pb,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),mode:null,inBody:!!e.target.closest('.pb'),dy:0,dx:0,start:track.scrollLeft};
+  const wasGliding=!!glide;cancelAnimationFrame(glide);glide=0;track.style.scrollSnapType='none';
+  t={p,pb,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),mode:null,inBody:!!e.target.closest('.pb'),dy:0,dx:0,start:track.scrollLeft,
+     base:wasGliding?target:Math.round(track.scrollLeft/track.clientWidth)};
 },{passive:true});
 track.addEventListener('touchmove',e=>{
   if(!t)return;
   const dx=e.touches[0].clientX-t.x,dy=e.touches[0].clientY-t.y;
   if(!t.mode){
     if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
-    if(Math.abs(dx)>Math.abs(dy)){t.mode='h';t.start=track.scrollLeft;track.style.scrollSnapType='none'}
+    if(Math.abs(dx)>Math.abs(dy)){t.mode='h'}
     else t.mode=(dy>0&&Math.abs(dy)>Math.abs(dx)*1.2&&(!t.inBody||t.pb.scrollTop<=0))?'drag':'none';
     if(t.mode==='drag')track.classList.add('lock');
   }
@@ -209,12 +220,11 @@ track.addEventListener('touchmove',e=>{
 const endT=()=>{
   if(!t)return;const s=t;t=null;lastTouch=Date.now();
   if(s.mode==='h'){
-    const w=track.clientWidth,base=Math.round(s.start/w),v=Math.abs(s.dx)/Math.max(1,Date.now()-s.t);
-    const step=(Math.abs(s.dx)>w*.18||(v>.3&&Math.abs(s.dx)>20))?(s.dx<0?1:-1):0;
-    const i=Math.max(0,Math.min(cards.length-1,base+step));
-    track.scrollTo({left:i*w,behavior:reduce?'auto':'smooth'});
-    setTimeout(()=>{track.style.scrollSnapType=''},420);
+    const w=track.clientWidth,v=Math.abs(s.dx)/Math.max(1,Date.now()-s.t);
+    const step=(Math.abs(s.dx)>w*.15||(v>.25&&Math.abs(s.dx)>16))?(s.dx<0?1:-1):0;
+    glideTo(s.base+step);
     return}
+  if(s.mode!=='drag'&&glide===0&&track.scrollLeft%track.clientWidth!==0){glideTo(Math.round(track.scrollLeft/track.clientWidth))}
   if(s.mode!=='drag'){return}
   track.classList.remove('lock');
   const v=s.dy/Math.max(1,Date.now()-s.t);
