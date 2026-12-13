@@ -114,8 +114,18 @@ function slideHTML(c,i,n){
 const slides=()=>track.children;
 const panelAt=i=>slides()[i]&&slides()[i].querySelector('.panel');
 function setIdx(i){idx=i;[...slides()].forEach((s,j)=>{s.inert=j!==i});prevB.disabled=i<=0;nextB.disabled=i>=cards.length-1}
+let settleT=null,lastTouch=0,settled=-1;
 function goTo(i){if(i<0||i>=cards.length)return;track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'})}
-track.addEventListener('scroll',()=>{if(!isOpen)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx){setIdx(i);const x=panelAt(i).querySelector('.x');x&&x.focus({preventScroll:true})}},{passive:true});
+/* while a swipe is moving, only track the index; making slides inert or moving focus mid-gesture
+   cancels the next swipe on iPhone, so that waits until the scroll has settled */
+track.addEventListener('scroll',()=>{if(!isOpen)return;
+  clearTimeout(settleT);
+  settleT=setTimeout(()=>{if(!isOpen)return;const i=Math.round(track.scrollLeft/track.clientWidth);
+    if(typeof t!=='undefined'&&t)return;  // a finger is still down: leave everything reachable
+    const moved=i!==settled;settled=i;setIdx(i);
+    if(moved&&Date.now()-lastTouch>1500){const x=panelAt(i)&&panelAt(i).querySelector('.x');x&&x.focus({preventScroll:true})}},140);
+  const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx){idx=i;prevB.disabled=i<=0;nextB.disabled=i>=cards.length-1}
+},{passive:true});
 
 function rectTransform(a,b){return 'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+')'}
 function visible(r){return r.bottom>0&&r.top<innerHeight&&r.width>0}
@@ -129,7 +139,7 @@ function open(card){
   root.classList.add('lbopen');root.style.overflow='hidden';
   lb.classList.add('open');isOpen=true;
   track.style.scrollSnapType='none';track.scrollLeft=i*track.clientWidth;track.style.scrollSnapType='';
-  setIdx(i);
+  setIdx(i);settled=i;
   const p=panelAt(i),a=card.getBoundingClientRect(),b=p.getBoundingClientRect();
   if(!reduce){busy=true;
     const an=p.animate([{transform:rectTransform(a,b),transformOrigin:'0 0',opacity:.4},{transform:'none',transformOrigin:'0 0',opacity:1}],{duration:440,easing:EASE});
@@ -179,22 +189,33 @@ let t=null;
 track.addEventListener('touchstart',e=>{
   const p=e.target.closest('.panel');if(!p||e.touches.length>1){t=null;return}
   const pb=p.querySelector('.pb');
-  t={p,pb,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),mode:null,inBody:!!e.target.closest('.pb'),dy:0};
+  lastTouch=Date.now();
+  [...slides()].forEach(s=>{s.inert=false});  // every card stays reachable while swiping
+  t={p,pb,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),mode:null,inBody:!!e.target.closest('.pb'),dy:0,dx:0,start:track.scrollLeft};
 },{passive:true});
 track.addEventListener('touchmove',e=>{
   if(!t)return;
   const dx=e.touches[0].clientX-t.x,dy=e.touches[0].clientY-t.y;
   if(!t.mode){
     if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
-    t.mode=(dy>0&&Math.abs(dy)>Math.abs(dx)*1.2&&(!t.inBody||t.pb.scrollTop<=0))?'drag':'none';
+    if(Math.abs(dx)>Math.abs(dy)){t.mode='h';t.start=track.scrollLeft;track.style.scrollSnapType='none'}
+    else t.mode=(dy>0&&Math.abs(dy)>Math.abs(dx)*1.2&&(!t.inBody||t.pb.scrollTop<=0))?'drag':'none';
     if(t.mode==='drag')track.classList.add('lock');
   }
+  if(t.mode==='h'){e.preventDefault();t.dx=dx;track.scrollLeft=t.start-dx;return}
   if(t.mode==='drag'){e.preventDefault();t.dy=Math.max(0,dy);
     t.p.style.transform='translateY('+t.dy+'px) scale('+(1-Math.min(t.dy,400)/2600)+')';bg.style.opacity=String(Math.max(.2,1-t.dy/500))}
 },{passive:false});
 const endT=()=>{
-  if(!t)return;const s=t;t=null;
-  if(s.mode!=='drag')return;
+  if(!t)return;const s=t;t=null;lastTouch=Date.now();
+  if(s.mode==='h'){
+    const w=track.clientWidth,base=Math.round(s.start/w),v=Math.abs(s.dx)/Math.max(1,Date.now()-s.t);
+    const step=(Math.abs(s.dx)>w*.18||(v>.3&&Math.abs(s.dx)>20))?(s.dx<0?1:-1):0;
+    const i=Math.max(0,Math.min(cards.length-1,base+step));
+    track.scrollTo({left:i*w,behavior:reduce?'auto':'smooth'});
+    setTimeout(()=>{track.style.scrollSnapType=''},420);
+    return}
+  if(s.mode!=='drag'){return}
   track.classList.remove('lock');
   const v=s.dy/Math.max(1,Date.now()-s.t);
   if(s.dy>110||(v>.55&&s.dy>40)){s.p.style.transform='';close(s.dy)}

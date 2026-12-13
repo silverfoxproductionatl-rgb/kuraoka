@@ -690,3 +690,6 @@ a,button,.card{touch-action:manipulation}
   .sec:has(.card[data-group=topics]){overflow-x:clip}
 }
 @media (max-width:700px){.sec:has(.grid.g-stack){overflow-x:clip}.grid.g-stack > .card{transform-origin:50% 100%}}
+
+/* card popups: sideways swipes are handled by app.js (one card per flick); vertical scrolling stays native */
+.lb-track{touch-action:pan-y}
