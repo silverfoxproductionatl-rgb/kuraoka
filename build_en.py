@@ -24,6 +24,7 @@ def en_clinic_detail(c):
     s = (f'<p class="stline">{state_svg(c["st"], c["state_en"])}<span>{c["state_en"]}</span></p><p class="kv">{e["addr"]}</p>'
          f'<p class="kv">Phone: <a href="{telhref(c["tel"])}">{e["tel"]}</a>　FAX: {e["fax"]}<br>Email: <a href="mailto:{c["mail"]}">{c["mail"]}</a></p>'
          f'<h3 style="font-size:15px;margin:14px 0 0">Hours</h3>{en_hours(c["id"])}<p class="kv" style="margin-top:8px">{HOLIDAY_EN}</p>')
+    s += clinic_rooms(c, True)
     if e['note']: s += f'<p class="kv">{e["note"]}</p>'
     if c['id'] == 'ohio': s += '<p class="kv">The Ohio office is hiring. (<a href="en-careers.html">Details</a>)</p>'
     s += f'<p class="kv" style="margin-top:12px">{ext("https://www.google.com/maps/search/?api=1&query=" + c["map"], "Open in Google Maps")}　{ext(c["fb"], "Facebook")}</p>'

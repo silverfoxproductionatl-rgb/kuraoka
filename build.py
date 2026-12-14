@@ -82,6 +82,20 @@ CLINICS = [
       map='kuraoka%20clinic%20ohio', note='上記新住所で診療を行なっております。＊道路側にある正面玄関右側のドアから入り、エレベーターで１階に降りて、右に進んでください。', state='オハイオ州'),
 ]
 HOLIDAY = 'アメリカの主な祝日は休診になります。'
+CL_ROOMS = {'atlanta':[('','https://doxy.me/kuraoka')], 'dallas':[('','https://doxy.me/nakashima')],
+            'ohio':[('','https://doxy.me/miyazaki'),('カウンセリング|Counseling','https://doxy.me/omonishi')]}
+def clinic_rooms(c, en=False):
+    rows = ''
+    for lab, u in CL_ROOMS[c['id']]:
+        l = lab.split('|')[1 if en else 0] if lab else ''
+        btn = ('Open the room' if en else '診察ルームを開く') + (f'（{l}）' if l and not en else (f' ({l})' if l else ''))
+        rows += (f'<div class="cr-row"><code class="room-url">{u}</code><div class="room-acts">'
+                 f'<a class="btn btn-p" href="{u}" target="_blank" rel="noopener">{btn}</a>'
+                 f'<button class="btn btn-w room-copy" type="button" data-copy="{u}" data-done="{"Copied" if en else "コピーしました"}">{"Copy link" if en else "リンクをコピー"}</button></div></div>')
+    h = 'Telemedicine room' if en else 'オンライン診察ルーム'
+    n = ('By appointment only. Open it 5 minutes before your appointment.' if en else '完全予約制です。予約時間の5分前に開いてください。')
+    more = ('<a href="en-telemedicine.html">How telemedicine works ›</a>' if en else '<a href="telemedicine.html">オンライン診療の流れ ›</a>')
+    return f'<div class="cl-room"><h3>{h}</h3>{rows}<p class="room-note">{n}　{more}</p></div>'
 def telhref(t): return 'tel:+1' + t.replace('-', '').replace('.', '')
 
 FORMS = {
@@ -160,6 +174,7 @@ def clinic_detail(c, with_map=False):
     s = (f'<p class="stline">{state_svg(c["st"], c["state"])}<span>{c["state"]}（{c["state_en"]}）</span></p><p class="kv">{c["addr"]}</p>'
          f'<p class="kv">電話 <a href="{telhref(c["tel"])}">{c["tel"]}</a>　FAX {c["fax"]}<br>Email <a href="mailto:{c["mail"]}">{c["mail"]}</a></p>'
          f'<h3 style="font-size:15px;margin:14px 0 0">診察時間</h3>{hours_table(c)}<p class="kv" style="margin-top:8px">{HOLIDAY}</p>')
+    s += clinic_rooms(c)
     if c['note']: s += f'<p class="kv">{c["note"]}</p>'
     if c['id'] == 'ohio': s += '<p class="kv">オハイオ医院ではスタッフ募集中です。（<a href="careers.html">詳細はこちら</a>）</p>'
     s += (f'<p class="kv" style="margin-top:12px">{ext("https://www.google.com/maps/search/?api=1&query=" + c["map"], "Googleマップで開く")}　'

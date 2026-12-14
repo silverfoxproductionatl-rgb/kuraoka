@@ -708,3 +708,10 @@ a,button,.card{touch-action:manipulation}
 .room-copy{border:1.5px solid var(--brand,#2f7fb0)!important;color:var(--brand-d,#1f5f86)!important;background:#fff!important}
 /* phones: hide the side arrows in an opened card (swipe instead) so they never cover links */
 @media (max-width:600px){.lb-nav{display:none}}
+
+.cl-room{margin:16px 0 4px;padding:14px 16px;background:var(--brand-l,#eef4f9);border-radius:var(--r)}
+.cl-room h3{font-size:15px;margin:0 0 8px}
+.cl-room .cr-row{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.cl-room .room-url{background:#fff}
+.cl-room .room-note{margin:4px 0 0}
+@media (max-width:600px){.cl-room .room-acts .btn{flex:1;justify-content:center;text-align:center}}
