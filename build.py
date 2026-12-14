@@ -324,10 +324,10 @@ def pdf_links(kind='dock'):
 # INDEX
 # =====================================================================
 HERO = [
+ ('hero-tele','Tele-Medicine','オンライン診療も<wbr>行っています','クリニックまで来れない時にとても便利です。','<a class="btn btn-w" href="telemedicine.html">詳細はこちらから</a>','オンライン診療も行っています'),
  ('hero-flu','Flu Shot','インフルエンザ<wbr>ワクチン<wbr>入荷しました','インフルエンザの流行に備えて、早めの接種をお勧めします','<button class="btn btn-w" type="button" data-call>お電話でご予約ください</button>','インフルエンザワクチン入荷しました'),
  ('hero-dock','Annual Checkup','人間ドック','１年に１回人間ドックを受けましょう','<a class="btn btn-w" href="ningendoc.html">詳細はこちらから</a>','人間ドック'),
  ('hero-family','Bilingual services','日本語で<wbr>安心です','','<a class="btn btn-w" href="#services">診療科目をチェック</a>','日本語で安心です'),
- ('hero-tele','Tele-Medicine','オンライン診療も<wbr>行っています','クリニックまで来れない時にとても便利です。','<a class="btn btn-w" href="telemedicine.html">詳細はこちらから</a>','オンライン診療も行っています'),
 ]
 def hero():
     sl = ''.join(f'<div class="slide" role="group" aria-roledescription="スライド" aria-label="{i+1} / {len(HERO)}">{img(im, alt, lazy=i>0)}'

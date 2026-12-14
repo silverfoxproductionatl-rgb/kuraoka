@@ -188,10 +188,10 @@ def en_doctor_cards(group='staff', only=None):
 
 # ---------------- TOP (/home-en/) ----------------
 EN_HERO = [
+ ('hero-tele','Telemedicine','Online visits available','Very convenient when you can’t come to the clinic.','<a class="btn btn-w" href="en-telemedicine.html">Learn more</a>','Online visits available'),
  ('hero-flu','Flu Shot','Flu vaccine now available','We recommend getting vaccinated early, before flu season.','<button class="btn btn-w" type="button" data-call>Please call to make an appointment</button>','Flu vaccine now available'),
  ('hero-dock','Annual Checkup','Ningen Dock checkup','Get a checkup once a year.','<a class="btn btn-w" href="en-ningendoc.html">Learn more</a>','Checkups'),
  ('hero-family','Bilingual services','Care in Japanese and English','','<a class="btn btn-w" href="en-services.html">See our services</a>','Care in Japanese and English'),
- ('hero-tele','Telemedicine','Online visits available','Very convenient when you can’t come to the clinic.','<a class="btn btn-w" href="en-telemedicine.html">Learn more</a>','Online visits available'),
 ]
 def en_hero():
     sl = ''.join(f'<div class="slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(EN_HERO)}">{img(im, alt, lazy=i>0)}'
