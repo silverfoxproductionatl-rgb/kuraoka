@@ -4,7 +4,7 @@ root.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE='cubic-bezier(.2,.8,.2,1)';
 const EN=(d.querySelector('.hd')||{}).dataset?.lang==='en';
-const T=EN?{close:'Close',prev:'Previous card',next:'Next card',more:'Read more',dlg:'Details'}:{close:'閉じる',prev:'前のカード',next:'次のカード',more:'詳細を見る',dlg:'詳細'};
+const T=EN?{close:'Close',prev:'Previous card',next:'Next card',more:'Learn More',dlg:'Details'}:{close:'閉じる',prev:'前のカード',next:'次のカード',more:'詳細を見る',dlg:'詳細'};
 const ICON={x:'<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg>',
   l:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"/></svg>',
   r:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg>'};

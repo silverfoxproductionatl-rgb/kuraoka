@@ -55,7 +55,7 @@ CUR = ['index']
 def PAIR(slug):
     if slug.startswith('en'): return 'index' if slug == 'en' else slug[3:]
     return 'en' if slug == 'index' else 'en-' + slug
-def GO(): return 'More information' if LANG[0] == 'en' else '詳しく見る'
+def GO(): return 'Learn More' if LANG[0] == 'en' else '詳しく見る'
 def CREDIT(url):
     return (f'<span class="credit">Website designed &amp; developed by <a href="{url}" target="_blank" rel="noopener">'
             f'<span class="nobr">Silver Fox Production ATL, Inc.</span></a></span>')
@@ -79,29 +79,29 @@ CLINICS = [
       addr='1151 Bethel Road • Suite 101<br>Columbus, OH 43220', street='1151 Bethel Road, Suite 101', city='Columbus', region='OH', zip='43220',
       hours=[('月曜日','08:30 - 16:30'),('火曜日','08:30 - 16:30'),('水曜日','08:30 - 16:30'),('木曜日','休診'),('金曜日','08:30 - 16:30'),('土曜日','08:30 - 12:00'),('日曜日','休診')],
       short='<span class="nobr">月・火・水・金 8:30–16:30</span>／<span class="nobr">土 8:30–12:00</span>', fb='https://www.facebook.com/profile.php?id=100065647113148', img='staff-ohio', st='oh', state_en='Ohio',
-      map='kuraoka%20clinic%20ohio', note='上記新住所で診療を行なっております。＊道路側にある正面玄関右側のドアから入り、エレベーターで１階に降りて、右に進んでください。', state='オハイオ州'),
+      map='kuraoka%20clinic%20ohio', note='移転先の上記住所で診療しています。＊道路側にある正面玄関の右側のドアから入り、エレベーターで1階に降りて、右に進んでください。', state='オハイオ州'),
 ]
-HOLIDAY = 'アメリカの主な祝日は休診になります。'
+HOLIDAY = 'アメリカの主な祝日は休診です。'
 CL_ROOMS = {'atlanta':[('','https://doxy.me/kuraoka')], 'dallas':[('','https://doxy.me/nakashima')],
             'ohio':[('','https://doxy.me/miyazaki'),('カウンセリング|Counseling','https://doxy.me/omonishi')]}
 def clinic_rooms(c, en=False):
     rows = ''
     for lab, u in CL_ROOMS[c['id']]:
         l = lab.split('|')[1 if en else 0] if lab else ''
-        btn = ('Open the room' if en else '診察ルームを開く') + (f'（{l}）' if l and not en else (f' ({l})' if l else ''))
+        btn = ('Join Visit' if en else '診察ルームを開く') + (f'（{l}）' if l and not en else (f' ({l})' if l else ''))
         rows += (f'<div class="cr-row"><code class="room-url">{u}</code><div class="room-acts">'
                  f'<a class="btn btn-p" href="{u}" target="_blank" rel="noopener">{btn}</a>'
-                 f'<button class="btn btn-w room-copy" type="button" data-copy="{u}" data-done="{"Copied" if en else "コピーしました"}">{"Copy link" if en else "リンクをコピー"}</button></div></div>')
-    h = 'Telemedicine room' if en else 'オンライン診察ルーム'
-    n = ('By appointment only. Open it 5 minutes before your appointment.' if en else '完全予約制です。予約時間の5分前に開いてください。')
-    more = ('<a href="en-telemedicine.html">How telemedicine works ›</a>' if en else '<a href="telemedicine.html">オンライン診療の流れ ›</a>')
+                 f'<button class="btn btn-w room-copy" type="button" data-copy="{u}" data-done="{"Copied" if en else "コピーしました"}">{"Copy Link" if en else "リンクをコピー"}</button></div></div>')
+    h = 'Join Your Video Visit' if en else 'オンライン診療の診察ルーム'
+    n = ('Telemedicine is by appointment only. Please join 5 minutes before your scheduled time.' if en else '完全予約制です。予約時間の5分前に開いてください。')
+    more = ('<a href="en-telemedicine.html">How Telemedicine Works ›</a>' if en else '<a href="telemedicine.html">オンライン診療の流れ ›</a>')
     return f'<div class="cl-room"><h3>{h}</h3>{rows}<p class="room-note">{n}　{more}</p></div>'
 def telhref(t): return 'tel:+1' + t.replace('-', '').replace('.', '')
 
 FORMS = {
- 'atlanta': [('患者様登録用紙','初診の方、個人情報に変更がある方のみ','2026/08/Registration-Form-ATL-Rev08-25-26.pdf'),('問診票','','2024/08/All-monshinhyo-202408.pdf'),('人間ドック申し込み用紙','','2026/07/Kuraoka_Atlanta-Ningendoc_From-202607.pdf')],
- 'dallas': [('患者様登録用紙','初診の方、個人情報に変更がある方のみ','2026/08/Registration-Form-Dallas-Rev08-25-26.pdf'),('問診票','','2024/08/All-monshinhyo-202408.pdf'),('人間ドック申し込み用紙','','2026/04/Dallas-ningendoc-info-application-form-v202601.pdf')],
- 'ohio': [('患者様登録用紙','初診の方、個人情報に変更がある方のみ','2026/10/Registration-Form-Ohio-Rev10-21-26.pdf'),('問診票','','2024/08/All-monshinhyo-202408.pdf'),('人間ドック申し込み用紙','','2026/02/PHY_APPLICATION_FORM_OHIO-fillable-v20250813.pdf')],
+ 'atlanta': [('患者登録票','初診の方、登録内容に変更がある方のみ','2026/08/Registration-Form-ATL-Rev08-25-26.pdf'),('問診票','','2024/08/All-monshinhyo-202408.pdf'),('人間ドック申込書','','2026/07/Kuraoka_Atlanta-Ningendoc_From-202607.pdf')],
+ 'dallas': [('患者登録票','初診の方、登録内容に変更がある方のみ','2026/08/Registration-Form-Dallas-Rev08-25-26.pdf'),('問診票','','2024/08/All-monshinhyo-202408.pdf'),('人間ドック申込書','','2026/04/Dallas-ningendoc-info-application-form-v202601.pdf')],
+ 'ohio': [('患者登録票','初診の方、登録内容に変更がある方のみ','2026/10/Registration-Form-Ohio-Rev10-21-26.pdf'),('問診票','','2024/08/All-monshinhyo-202408.pdf'),('人間ドック申込書','','2026/02/PHY_APPLICATION_FORM_OHIO-fillable-v20250813.pdf')],
 }
 DOCK_PDF = {k: v[2][2] for k, v in FORMS.items()}
 SPA = 'https://advancedmdaesthetics.com/'
@@ -172,11 +172,11 @@ def hours_table(c):
 
 def clinic_detail(c, with_map=False):
     s = (f'<p class="stline">{state_svg(c["st"], c["state"])}<span>{c["state"]}（{c["state_en"]}）</span></p><p class="kv">{c["addr"]}</p>'
-         f'<p class="kv">電話 <a href="{telhref(c["tel"])}">{c["tel"]}</a>　FAX {c["fax"]}<br>Email <a href="mailto:{c["mail"]}">{c["mail"]}</a></p>'
-         f'<h3 style="font-size:15px;margin:14px 0 0">診察時間</h3>{hours_table(c)}<p class="kv" style="margin-top:8px">{HOLIDAY}</p>')
+         f'<p class="kv">電話 <a href="{telhref(c["tel"])}">{c["tel"]}</a>　FAX {c["fax"]}<br>メール <a href="mailto:{c["mail"]}">{c["mail"]}</a></p>'
+         f'<h3 style="font-size:15px;margin:14px 0 0">診療時間</h3>{hours_table(c)}<p class="kv" style="margin-top:8px">{HOLIDAY}</p>')
     s += clinic_rooms(c)
     if c['note']: s += f'<p class="kv">{c["note"]}</p>'
-    if c['id'] == 'ohio': s += '<p class="kv">オハイオ医院ではスタッフ募集中です。（<a href="careers.html">詳細はこちら</a>）</p>'
+    if c['id'] == 'ohio': s += '<p class="kv">オハイオ医院ではスタッフを募集しています。（<a href="careers.html">詳しくはこちら</a>）</p>'
     s += (f'<p class="kv" style="margin-top:12px">{ext("https://www.google.com/maps/search/?api=1&query=" + c["map"], "Googleマップで開く")}　'
           f'{ext(c["fb"], "Facebook")}</p>')
     return s
@@ -185,14 +185,14 @@ def clinic_cards(group='clinic'):
     out = []
     for c in CLINICS:
         out.append(card_ph(group, c['img'], c['name'], f'{c["city"]}, {c["region"]}<br>{c["short"]}', clinic_detail(c),
-                           ey=c['state'], href=f'location.html#{c["id"]}', label='ロケーションページへ', alt=f'{c["name"]}のスタッフ', badge=state_svg(c['st'], c['state'])))
+                           ey=c['state'], href=f'location.html#{c["id"]}', label='医院案内・アクセスへ', alt=f'{c["name"]}のスタッフ', badge=state_svg(c['st'], c['state'])))
     return ''.join(out)
 
 def cta_band():
     if LANG[0] == 'en': return cta_band_en()
     tels = ''.join(f'<a href="{telhref(c["tel"])}"><small>{c["name"]}</small>{c["tel"]}</a>' for c in CLINICS)
     return (f'<section class="sec" aria-labelledby="cta-h"><div class="wrap"><div class="band-cta rv">'
-            f'<div><h2 id="cta-h">ご予約・お問い合わせ</h2><p>ご予約はお電話で承っております。日本語でお気軽にご相談ください。'
+            f'<div><h2 id="cta-h">ご予約・お問い合わせ</h2><p>ご予約はお電話で承っています。日本語でお気軽にご相談ください。'
             f'オンライン診療も完全予約制です。</p></div><div class="tels">{tels}</div></div></div></section>')
 
 
@@ -219,7 +219,7 @@ INTRO = lambda: (f'<div class="intro" id="intro" aria-hidden="true"><img src="{i
 
 # ---------- layout ----------
 NAV = [('services.html','診療科目','services'),('ningendoc.html','人間ドック','ningendoc'),('telemedicine.html','オンライン診療','telemedicine'),
-       ('hoken.html','保険','hoken'),('staff.html','当院について','staff'),('location.html','ロケーション','location'),('forms.html','各種書類','forms')]
+       ('hoken.html','保険','hoken'),('staff.html','当院について','staff'),('location.html','医院案内・アクセス','location'),('forms.html','各種書類','forms')]
 
 def callpop():
     rows = ''.join(f'<div class="cp-row"><b>{c["name"]}</b><small>{c["short"]}</small><a class="tel" href="{telhref(c["tel"])}">{PHONE}{c["tel"]}</a></div>' for c in CLINICS)
@@ -245,13 +245,13 @@ def header(cur):
 def footer():
     cl = ''.join(f'<div><h4>{c["name"]}</h4><ul><li><a href="{telhref(c["tel"])}">{c["tel"]}</a></li><li><a href="mailto:{c["mail"]}">{c["mail"]}</a></li>'
                  f'<li>{ext(c["fb"], "Facebook")}</li></ul></div>' for c in CLINICS)
-    svc = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in [('naika.html','一般内科・小児科'),('ningendoc.html','人間ドック（成人）'),('fujinka.html','婦人科検診'),
-        ('shonika.html','小児科検診'),('yobosesshu.html','予防接種'),('pain.html','ペイン・クリニック'),('kinen.html','禁煙外来'),('counselling.html','カウンセリング'),('telemedicine.html','オンライン診療')])
+    svc = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in [('naika.html','一般内科・小児科'),('ningendoc.html','人間ドック（成人向け）'),('fujinka.html','婦人科検診'),
+        ('shonika.html','小児科健診'),('yobosesshu.html','予防接種'),('pain.html','ペインクリニック'),('kinen.html','禁煙外来'),('counselling.html','カウンセリング'),('telemedicine.html','オンライン診療')])
     return (f'<footer class="ft"><div class="ft-grid"><div class="fl">{img("logo", "Kuraoka Clinic")}'
-            f'<p>倉岡クリニックは、ジョージア州とテキサス州、オハイオ州やその近隣州にお住まいの日本人の方々に、一般内科と小児科の診察と治療、人間ドックや各種検診、ペインクリニック、禁煙外来などを提供しております。日本人医師とスタッフが、日本語で丁寧にご説明しますので、安心です。</p>'
-            f'<p>日本の旅行者保険をお持ちの方は、キャッシュレスでご利用いただけます。オンラインで行う便利な遠隔診療もおこなっております。</p></div>'
+            f'<p>倉岡クリニックは、ジョージア州、テキサス州、オハイオ州とその近隣州にお住まいの皆さまに、一般内科・小児科、人間ドック、各種検診、ペインクリニック、禁煙外来などを提供しています。日本人医師とスタッフが、日本語で丁寧にご説明します。</p>'
+            f'<p>日本の海外旅行保険をお持ちの方は、キャッシュレスでご利用いただけます。ご自宅から受診できるオンライン診療も行っています。</p></div>'
             f'{cl}<div><h4>診療科目</h4><ul>{svc}</ul></div></div>'
-            f'<div class="ft-grid" style="margin-top:24px"><div class="fl"></div><div><h4>当医院について</h4><ul><li><a href="staff.html">医師・スタッフ</a></li><li><a href="hoken.html">保険の取り扱いについて</a></li><li><a href="location.html">ロケーション</a></li><li><a href="careers.html">求人情報</a></li></ul></div>'
+            f'<div class="ft-grid" style="margin-top:24px"><div class="fl"></div><div><h4>当院について</h4><ul><li><a href="staff.html">医師・スタッフ</a></li><li><a href="hoken.html">保険の取り扱いについて</a></li><li><a href="location.html">医院案内・アクセス</a></li><li><a href="careers.html">求人情報</a></li></ul></div>'
             f'<div><h4>各種書類</h4><ul><li><a href="forms.html">各種書類のダウンロード</a></li></ul></div>'
             f'<div><h4>メディカルスパ</h4><ul><li>{ext(SPA, "AdvancedMD Aesthetics of Atlanta")}</li></ul></div>'
             '</div>'
@@ -259,7 +259,7 @@ def footer():
 
 def page(slug, title, desc, body, cur='', extra_head=''):
     CUR[0] = slug
-    t = title if LANG[0] == 'en' else f'{title}｜{SITE}' if slug != 'index' else f'{SITE}｜バイリンガルの最先端医療サービス（アトランタ・ダラス・オハイオ）'
+    t = title if LANG[0] == 'en' else f'{title}｜{SITE}' if slug != 'index' else f'{SITE}｜アトランタ・ダラス・オハイオの日本語クリニック'
     doc = f'''<!DOCTYPE html>
 <html lang="{LANG[0]}">
 <head>
@@ -316,18 +316,18 @@ def aside_call(extra=''):
 
 def pdf_links(kind='dock'):
     if LANG[0] == 'en': return pdf_links_en()
-    lab = {'atlanta':'アトランタ医院で受診の方','dallas':'ダラス医院で受診の方','ohio':'オハイオ医院で受診の方'}
+    lab = {'atlanta':'アトランタ医院で受診される方','dallas':'ダラス医院で受診される方','ohio':'オハイオ医院で受診される方'}
     return '<div class="dl">' + ''.join(
-        f'<a href="{UP}{DOCK_PDF[k]}" target="_blank" rel="noopener"><span>{lab[k]}<small>パッケージ詳細・価格・お申込書（PDF）</small></span>{DL}</a>' for k in ['atlanta','dallas','ohio']) + '</div>'
+        f'<a href="{UP}{DOCK_PDF[k]}" target="_blank" rel="noopener"><span>{lab[k]}<small>パッケージ詳細・料金・申込書（PDF）</small></span>{DL}</a>' for k in ['atlanta','dallas','ohio']) + '</div>'
 
 # =====================================================================
 # INDEX
 # =====================================================================
 HERO = [
- ('hero-tele','Tele-Medicine','オンライン診療も<wbr>行っています','クリニックまで来れない時にとても便利です。','<a class="btn btn-w" href="telemedicine.html">詳細はこちらから</a>','オンライン診療も行っています'),
- ('hero-flu','Flu Shot','インフルエンザ<wbr>ワクチン<wbr>入荷しました','インフルエンザの流行に備えて、早めの接種をお勧めします','<button class="btn btn-w" type="button" data-call>お電話でご予約ください</button>','インフルエンザワクチン入荷しました'),
- ('hero-dock','Annual Checkup','人間ドック','１年に１回人間ドックを受けましょう','<a class="btn btn-w" href="ningendoc.html">詳細はこちらから</a>','人間ドック'),
- ('hero-family','Bilingual services','日本語で<wbr>安心です','','<a class="btn btn-w" href="#services">診療科目をチェック</a>','日本語で安心です'),
+ ('hero-tele','Telemedicine','オンライン診療も<wbr>行っています','ご来院が難しい場合も、ご自宅から受診できます。','<a class="btn btn-w" href="telemedicine.html">詳しく見る</a>','オンライン診療も行っています'),
+ ('hero-flu','Flu Shot','インフルエンザの<wbr>予防接種を<wbr>受け付けています','流行シーズンに備えて、早めの接種をおすすめします。','<button class="btn btn-w" type="button" data-call>お電話でご予約ください</button>','インフルエンザの予防接種を受け付けています'),
+ ('hero-dock','Annual Checkup','人間ドック','年に一度、人間ドックを受けましょう。','<a class="btn btn-w" href="ningendoc.html">詳しく見る</a>','人間ドック'),
+ ('hero-family','Bilingual Care','日本語で<wbr>受診できます','','<a class="btn btn-w" href="#services">診療科目を見る</a>','日本語で受診できます'),
 ]
 def hero():
     sl = ''.join(f'<div class="slide" role="group" aria-roledescription="スライド" aria-label="{i+1} / {len(HERO)}">{img(im, alt, lazy=i>0)}'
@@ -336,76 +336,76 @@ def hero():
     arr = '<button class="h-arrow p" type="button" aria-label="前のスライド"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 4l-6 6 6 6"/></svg></button><button class="h-arrow n" type="button" aria-label="次のスライド"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.5 4l6 6-6 6"/></svg></button>'
     return f'<section class="hero" aria-roledescription="カルーセル" aria-label="お知らせ"><div class="hero-track">{sl}</div>{arr}<div class="dots">{dots}</div></section>'
 
-WELCOME = '倉岡クリニックは、一般内科と小児科の診察と治療、人間ドックや小児科健診、婦人科検診、禁煙外来、ペイン・クリニック、カウンセリングを、日本語と英語で行う最先端医療サービスです。現在ジョージア州とオハイオ州、テキサス州にクリニックがあり、アメリカにお住いの日本人の皆様の健康管理をお手伝いしております。'
+WELCOME = '倉岡クリニックは、アトランタ、ダラス、オハイオに拠点を持つ、日本語と英語で受診できるクリニックです。一般内科・小児科をはじめ、人間ドック、婦人科検診、予防接種、ペインクリニック、禁煙外来、カウンセリングなど、幅広い診療を通じて、アメリカで暮らす皆さまの健康をサポートしています。'
 
 def services_cards(group='svc'):
     S = [
-     ('steth','一般内科・小児科','風邪から生活習慣病、お子様の診療まで',
-      '<p>風邪や体調不良、生活習慣病（高血圧、糖尿病、高脂血症など）、アレルギー症状、胃の不快感など、迷わずご相談ください。お子様の病気・怪我など、健康に関するトラブルやご相談にも、どんなことでも対応いたします。</p>','naika.html','hero-family'),
-     ('dock','人間ドック','1年に1回、人間ドックを受けましょう',
-      '<p>人間ドックは、自覚症状のない病気や将来の病気のリスクを早期に発見するための総合的な健康診断です。健康診断よりも検査項目が多く、より詳細な検査を受けることができます。</p>','ningendoc.html','dock'),
-     ('fem','婦人科検診','年に一度は婦人科検診を',
-      '<p>病気の早期発見や不調解消のために、年に一度は婦人科健診を受けましょう。婦人科パッケージは成人人間ドックのいずれかのパッケージに追加することができます。乳腺外来も行っています。</p>','fujinka.html','il-fujinka'),
-     ('kid','小児科検診','新学期前の健診はお早めに',
-      '<p>現地校が新学期になる前に、小児科健診を済ませておきましょう。倉岡クリニックでは、お子さま専用のコーナーをご用意しております。</p>','shonika.html','il-kodomo'),
-     ('vac','予防接種','アメリカでの予防接種とインフルエンザ',
-      '<p>アメリカの予防接種は日本のものと種類や回数で違いがあります。ジョージア州公立校に入学する際に必要な証明書（FORM 3231・3300）も発行しております。アトランタ院では、今シーズンのインフルエンザ予防接種を行なっています。</p>','yobosesshu.html','hero-flu'),
-     ('pain','ペイン・クリニック','「痛み」の専門治療',
-      '<p>ぎっくり腰、五十肩、首の痛み、慢性腰痛、関節痛、ゴルフ・テニス肘、その他痛みでお悩みの方は、一度ご相談ください。「神経ブロック」を始めとする手術以外の方法で、痛みの治療をします。</p>','pain.html','pain'),
-     ('nosmoke','禁煙外来','止めたいのに止められない方へ',
-      '<p>喫煙はただの嗜好ではなく、たばこに含まれるニコチンによるニコチン依存症という病気です。医師の指導のもと、禁煙補助薬を上手に使用して治療を受け、禁煙を成功させましょう。</p>','kinen.html','kinen'),
-     ('chat','カウンセリング','心の悩みを日本語で',
-      '<p>個人やカップル、家族のカウンセリングや、お子さんの知能テスト、学習障害、ADHD等の診断を日本語で行っています。（＊お子様の知能テスト、学習障害、ADHDのアセスメントと診断は、現在オハイオ州のみで行っています）</p>','counselling.html','il-stress'),
+     ('steth','一般内科・小児科','お子さまから大人まで、幅広い症状に対応',
+      '<p>風邪や体調不良、生活習慣病（高血圧、糖尿病、高脂血症など）、アレルギー症状、胃の不快感など、お気軽にご相談ください。お子さまの病気やけが、健康に関するお悩みにも対応しています。</p>','naika.html','hero-family'),
+     ('dock','人間ドック','年に一度、人間ドックを受けましょう',
+      '<p>人間ドックは、自覚症状のない病気や将来の病気のリスクを早期に見つけるための総合的な健康診断です。一般的な健康診断よりも検査項目が多く、より詳しく調べることができます。</p>','ningendoc.html','dock'),
+     ('fem','婦人科検診','年に一度の婦人科検診を',
+      '<p>病気の早期発見や不調の解消のために、年に一度は婦人科検診を受けましょう。婦人科パッケージは、成人向け人間ドックの各コースに追加できます。乳腺外来も行っています。</p>','fujinka.html','il-fujinka'),
+     ('kid','小児科健診','新学期前の健診はお早めに',
+      '<p>現地校の新学期が始まる前に、小児科健診を済ませておきましょう。当院には、お子さま専用のスペースがあります。</p>','shonika.html','il-kodomo'),
+     ('vac','予防接種','各種予防接種・インフルエンザワクチン',
+      '<p>アメリカと日本では、予防接種の種類や回数が異なります。ジョージア州の公立校への入学に必要な証明書（FORM 3231・3300）も発行しています。アトランタ医院では、今シーズンのインフルエンザ予防接種を行っています。</p>','yobosesshu.html','hero-flu'),
+     ('pain','ペインクリニック','手術をしない痛みの治療',
+      '<p>ぎっくり腰、五十肩、首の痛み、慢性的な腰痛、関節痛、ゴルフ肘・テニス肘など、痛みでお悩みの方はご相談ください。神経ブロック注射をはじめとする、手術以外の方法で治療します。</p>','pain.html','pain'),
+     ('nosmoke','禁煙外来','たばこをやめたい方へ',
+      '<p>禁煙が難しい背景には、ニコチンへの依存があります。医師が一人ひとりに合った治療計画を立て、必要に応じて禁煙補助薬を使いながら、禁煙をサポートします。</p>','kinen.html','kinen'),
+     ('chat','カウンセリング','日本語で受けられるカウンセリング',
+      '<p>個人・カップル・ご家族を対象に、日本語でカウンセリングを行っています。お子さまの知能検査、学習障害・ADHDの評価と診断にも対応しています。（＊お子さまの知能検査、学習障害・ADHDの評価と診断は、現在オハイオ州のみで行っています）</p>','counselling.html','il-stress'),
      ('video','オンライン診療','ビデオ通話で受診できます',
-      '<p>パソコン・スマートフォン・タブレット等のビデオ通話機能を用いてオンラインで行う診察です。完全予約制です。必ずお電話でご予約ください。</p>','telemedicine.html','hero-tele'),
-     ('mind','精神科・心療内科','提携医による遠隔診療',
-      '<p>テキサス州、ジョージア州、アラバマ州で、ニューヨーク在住の精神科/心療内科専門の松木隆志先生による遠隔診察での精神科・心療内科診療、お薬の処方、心理療法（サイコセラピー、カウンセリング）を日本語で行っています。</p>','staff.html#matsuki','matsuki-feature'),
-     ('spark','美容診療','アトランタ院3階・メディカルスパ',
-      '<p>アトランタ院の３階では、様々な医療レーザ機器を使って、シミなどのお肌のお悩みから、たるみ改善やリフトアップ、脱毛、刺青の除去など、さまざまな美容診療を行っております。ボトックスやヒアルロン酸の注射治療も行っています。</p><p class="kv">メディカルスパ：AdvancedMD Aesthetics of Atlanta（別サイト）</p>',SPA,'spa'),
-     ('shield','保険の取り扱い','旅行者保険はキャッシュレス',
-      '<p>日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます（代理請求サービス）。＊健診、予防接種、持病は対象外となります。アメリカの保険の取り扱いは医院ごとに異なります。</p>','hoken.html','il-hoken'),
+      '<p>パソコンやスマートフォン、タブレットを使って、ご自宅からビデオ通話で医師の診察を受けられます。完全予約制のため、事前にお電話でご予約ください。</p>','telemedicine.html','hero-tele'),
+     ('mind','精神科・心療内科','提携医によるオンライン診療',
+      '<p>テキサス州、ジョージア州、アラバマ州にお住まいの方を対象に、ニューヨーク在住の精神科・心療内科専門医、松木隆志先生が、オンライン診療による精神科・心療内科の診療、お薬の処方、心理療法（サイコセラピー、カウンセリング）を日本語で行っています。</p>','staff.html#matsuki','matsuki-feature'),
+     ('spark','美容診療','アトランタ医院3階のメディカルスパ',
+      '<p>アトランタ医院の3階では、医療用レーザー機器を使い、シミなどのお肌のお悩みから、たるみの改善やリフトアップ、脱毛、タトゥー除去まで、さまざまな美容診療を行っています。ボトックスやヒアルロン酸の注射治療も行っています。</p><p class="kv">メディカルスパ：AdvancedMD Aesthetics of Atlanta（別サイト）</p>',SPA,'spa'),
+     ('shield','保険の取り扱い','海外旅行保険はキャッシュレス',
+      '<p>日本で加入された海外旅行保険は、キャッシュレスでご利用いただけます（代理請求サービス）。＊健診、予防接種、持病は対象外です。アメリカの保険の取り扱いは医院ごとに異なります。</p>','hoken.html','il-hoken'),
     ]
     return ''.join(card_sm(group, icn, t, ds, dt, href, im, '外部サイトを見る ↗' if href == SPA else None) for icn, t, ds, dt, href, im in S)
 
 TOPICS = [
- ('dock','人間ドック','一年に一度人間ドックを受けましょう！','人間ドックは、自覚症状のない病気や将来の病気のリスクを早期に発見するための総合的な健康診断です。',
-  '<p>人間ドックは、自覚症状のない病気や将来の病気のリスクを早期に発見するための総合的な健康診断です。健康診断よりも検査項目が多く、より詳細な検査を受けることができます。</p>','ningendoc.html',None),
- ('hair','美容診療','ヘア・トランスプラント開始！','薄毛や生え際の後退、脱毛症でお悩みの方はご相談ください。',
-  '<p>美容診療部門でヘア・トランスプラントを提供します。薄毛や生え際の後退、脱毛症でお悩みの方はご相談ください。</p>','https://advancedmdaesthetics.com/hair-loss/','ヘア・トランスプラントについて ↗'),
- ('spa','美容診療','３階で美容診療も行っています','シミ、たるみ改善やリフトアップ、脱毛、刺青の除去など。',
-  '<p>アトランタ院の３階では、様々な医療レーザ機器を使って、シミなどのお肌のお悩みから、たるみ改善やリフトアップ、脱毛、刺青の除去など、さまざまな美容診療を行っております。ボトックスやヒアルロン酸の注射治療も行っています。</p>',SPA,'メディカルスパのサイトへ ↗'),
- ('pain','ペイン・クリニック','腰痛等で悩んでいませんか？','『痛み』の専門治療 (Pain Clinic) も行います。',
-  '<p>『痛み』の専門治療 (Pain Clinic) も行います。ぎっくり腰、五十肩、首の痛み、慢性腰痛、関節痛、ゴルフ・テニス肘、その他痛みでお悩みの方は、一度ご相談ください。倉岡クリニック内にての治療が可能です。</p>','pain.html',None),
- ('uric','一般内科','『尿酸値』、気になりますか？','検査をして正しい治療を受けましょう。',
-  '<p>尿酸は体内でできる老廃物の一つです。血液中の尿酸の濃度が高い状態が続くと、体内に尿酸の結晶が蓄積して痛風を起こしたり、生活習慣病を悪化させたりします。検査をして正しい治療を受けましょう。</p>','naika.html',None),
- ('pylori','一般内科','胃に炎症を起こす『ピロリ菌』','まずは検査をしましょう。',
-  '<p>胃潰瘍や十二指腸潰瘍の人の多くがピロリ菌に感染しており、潰瘍発症の大きな原因と考えられています。検査をして、陽性の場合はしっかりと除菌をしておきましょう。</p>','naika.html',None),
- ('kinen','禁煙外来','止めたいのに止められない方、ご相談ください','医師の指導のもとで行う禁煙治療です。',
-  '<p>タバコが健康に悪いのはわかっているし、家族からも禁煙を勧められている。吸える場所も少なくなり肩身が狭いのにやめられない。そんな方の禁煙治療を行っています。</p>','kinen.html',None),
- ('matsuki-feature','精神科・心療内科','精神科・心療内科医と提携','日本語での遠隔診察・処方・心理療法。',
-  '<p>テキサス州、ジョージア州、アラバマ州で、ニューヨーク在住の精神科/心療内科専門の松木隆志先生による遠隔診察での精神科・心療内科診療、お薬の処方、心理療法（サイコセラピー、カウンセリング）を日本語で行っています。</p>','staff.html#matsuki','松木先生のプロフィール'),
+ ('dock','人間ドック','年に一度、人間ドックを受けましょう','自覚症状のない病気や将来のリスクを、早期に見つけるための総合的な健康診断です。',
+  '<p>人間ドックは、自覚症状のない病気や将来の病気のリスクを早期に見つけるための総合的な健康診断です。一般的な健康診断よりも検査項目が多く、より詳しく調べることができます。</p>','ningendoc.html',None),
+ ('hair','美容診療','植毛治療を始めました','薄毛や生え際の後退、脱毛症でお悩みの方はご相談ください。',
+  '<p>美容診療部門で植毛治療（ヘア・トランスプラント）を始めました。薄毛や生え際の後退、脱毛症でお悩みの方はご相談ください。</p>','https://advancedmdaesthetics.com/hair-loss/','植毛治療について ↗'),
+ ('spa','美容診療','3階で美容診療を行っています','シミ、たるみの改善やリフトアップ、脱毛、タトゥー除去など。',
+  '<p>アトランタ医院の3階では、医療用レーザー機器を使い、シミなどのお肌のお悩みから、たるみの改善やリフトアップ、脱毛、タトゥー除去まで、さまざまな美容診療を行っています。ボトックスやヒアルロン酸の注射治療も行っています。</p>',SPA,'メディカルスパのサイトへ ↗'),
+ ('pain','ペインクリニック','腰痛などでお悩みではありませんか','痛みに対する専門的な治療（ペインクリニック）も行っています。',
+  '<p>痛みに対する専門的な治療（ペインクリニック）も行っています。ぎっくり腰、五十肩、首の痛み、慢性的な腰痛、関節痛、ゴルフ肘・テニス肘など、痛みでお悩みの方はご相談ください。治療は当院で受けられます。</p>','pain.html',None),
+ ('uric','一般内科','尿酸値が気になる方へ','検査を受けて、適切な治療につなげましょう。',
+  '<p>尿酸は、体内でできる老廃物の一つです。血液中の尿酸の濃度が高い状態が続くと、体内に尿酸の結晶がたまって痛風を起こしたり、生活習慣病を悪化させたりすることがあります。検査を受けて、適切な治療につなげましょう。</p>','naika.html',None),
+ ('pylori','一般内科','胃の炎症の原因になるピロリ菌','まずは検査を受けましょう。',
+  '<p>胃潰瘍や十二指腸潰瘍のある方の多くがピロリ菌に感染しており、潰瘍の大きな原因と考えられています。検査で陽性の場合は、しっかりと除菌しておきましょう。</p>','naika.html',None),
+ ('kinen','禁煙外来','たばこをやめたい方、ご相談ください','医師のサポートのもとで行う禁煙治療です。',
+  '<p>たばこが健康によくないことはわかっていて、ご家族からも禁煙をすすめられている。それでもなかなかやめられない、という方は少なくありません。当院では、そのような方の禁煙治療を行っています。</p>','kinen.html',None),
+ ('matsuki-feature','精神科・心療内科','精神科・心療内科の専門医と提携','日本語でのオンライン診療、処方、心理療法。',
+  '<p>テキサス州、ジョージア州、アラバマ州にお住まいの方を対象に、ニューヨーク在住の精神科・心療内科専門医、松木隆志先生が、オンライン診療による精神科・心療内科の診療、お薬の処方、心理療法（サイコセラピー、カウンセリング）を日本語で行っています。</p>','staff.html#matsuki','松木先生のプロフィール'),
 ]
 
 DOCTORS = [
  ('kuraoka','dr-kuraoka','倉岡 真紀','MAKI KURAOKA, M.D.','内科専門認定医',
-  ['大阪出身、兵庫医科大学卒業','Atlanta Medical Center内科レジデンシー卒','アメリカ内科専門認定医（The American Board of Internal Medicine certified）','アメリカと日本医師免許保有',
-   '日本語で丁寧に、子供から大人まで一般的に幅広く診察、治療を行っている','ジョージア日本語学校校医、アトランタ医療従事者会幹事','Who’s Who in Asian American Communities 2006に選ばれる','読売テレビ『ぐっと！地球便』出演','TBS『日本人妻はみた！』に出演'],
+  ['大阪出身、兵庫医科大学卒業','Atlanta Medical Center 内科レジデンシー修了','アメリカ内科専門認定医（The American Board of Internal Medicine certified）','アメリカと日本の医師免許を保有',
+   'お子さまから大人まで、幅広い診察と治療を日本語で丁寧に行っている','ジョージア日本語学校校医、アトランタ医療従事者会幹事','Who’s Who in Asian American Communities 2006に選ばれる','読売テレビ『ぐっと！地球便』出演','TBS『日本人妻はみた！』出演'],
   '日本語、英語＆スペイン語',''),
  ('rheaume','dr-rheaume','レオム マーク','MARK RHEAUME, M.D.','放射線科・ペインクリニック',
-  ['アトランタ出身、テネシー大学医学部卒業','フルブライト奨学生として1997年大阪大学医学部に在籍','Emory大学病院放射線科レジデンシー卒','インターベンショナルレディオロジーのフェローシップ卒','アメリカ放射線専門認定医','アメリカインターベンショナルレディオロジー専門認定医','倉岡真紀先生の夫で、２児の父','倉岡クリニックにてペインクリニック、胃バリウム、レントゲン、超音波等の診断を担当'],
+  ['アトランタ出身、テネシー大学医学部卒業','フルブライト奨学生として1997年大阪大学医学部に在籍','Emory大学病院 放射線科レジデンシー修了','インターベンショナルラジオロジーのフェローシップ修了','アメリカ放射線専門認定医','アメリカ インターベンショナルラジオロジー専門認定医','倉岡真紀医師の夫で、2児の父','当院でペインクリニック、胃部バリウム検査、レントゲン、超音波などの診断を担当'],
   '英語＆日本語',''),
  ('moon','pa-moon','ムーン・ステファニー','STEPHANIE MOON, PA-C','アトランタ医院',
-  ['長崎生まれ。父親はアメリカ人、母親は日本人。4歳で渡米。','ジョージア日本語学校に6年生まで在学、日本語堪能。','UGA大学微生物学学士号、韓国語副専攻、マグナ・クム・ラウデ最優秀成績で卒業。','サウスアフリカにて医療ボランティア活動に参加。その後皮膚科で勤務経験あり。','マーサー大学 Physician Assistant (PA) 修士号取得','倉岡クリニック アトランタ医院勤務'],
+  ['長崎生まれ。父はアメリカ人、母は日本人。4歳で渡米','ジョージア日本語学校に6年生まで在学し、日本語が堪能','ジョージア大学（UGA）で微生物学の学士号を取得（韓国語副専攻）。マグナ・クム・ラウデ（優等）で卒業','南アフリカで医療ボランティア活動に参加。その後、皮膚科での勤務を経験','マーサー大学で Physician Assistant（PA）の修士号を取得','倉岡クリニック アトランタ医院に勤務'],
   '日本語＆英語',''),
  ('miyazaki','dr-miyazaki','宮崎 郁','KAORU MIYAZAKI, M.D.','オハイオ医院・内科／小児科',
-  ['栃木県出身、ケースウエスタンリザーブ大学卒業','Ohio州立大学大学院医学部卒業','Riverside Methodist病院でファミリー内科レジデンシー卒','予防医学、栄養学、ファミリー内科専門','American Medical Association 会員','American Academy of Family Physicians 会員','ダブリン、オハイオ州の倉岡クリニックで内科、小児科の診療を行っている'],
+  ['栃木県出身、ケース・ウェスタン・リザーブ大学卒業','オハイオ州立大学医学部卒業','Riverside Methodist病院でファミリーメディスンのレジデンシー修了','予防医学、栄養学、ファミリーメディスンが専門','American Medical Association 会員','American Academy of Family Physicians 会員','オハイオ州の倉岡クリニックで内科・小児科の診療を担当'],
   '日本語＆英語',''),
  ('omonishi','dr-omonishi','表西 恵','MEGUMI OMONISHI, Ph.D.','カウンセリング（オハイオ）',
-  ['大阪出身、関西大学卒業、サザンアーカンソー州立大学卒業','Central Arkansas大学大学院カウンセリング心理学科卒業','Georgia州立大学にて同科博士号取得','Tennessee大学 Health Science Centerにてインターンシップ 修了','オハイオ州、ニューヨーク州、ニュージャージー州認定サイコロジスト','毎月、倉岡クリニックオハイオにてカウンセリングを担当'],
+  ['大阪出身、関西大学卒業、サザンアーカンソー州立大学卒業','Central Arkansas大学大学院カウンセリング心理学科卒業','Georgia州立大学にて同科博士号取得','Tennessee大学 Health Science Centerでインターンシップ修了','オハイオ州、ニューヨーク州、ニュージャージー州の認定サイコロジスト','毎月、倉岡クリニック オハイオ医院でカウンセリングを担当'],
   '日本語＆英語',
-  '<p>著書：『アメリカ人は気軽に精神科医に行く』ワニブックス　' + ext('https://www.kinokuniya.co.jp/f/dsg-01-9784847065637','本を購入') + '　' + ext('https://www.kinokuniya.co.jp/disp/CSfGoodsPage_001.jsp?CAT=08&GOODS_STK_NO=EK-0281224','電子版') + '</p>'),
+  '<p>著書：『アメリカ人は気軽に精神科医に行く』（ワニブックス）　' + ext('https://www.kinokuniya.co.jp/f/dsg-01-9784847065637','本を購入') + '　' + ext('https://www.kinokuniya.co.jp/disp/CSfGoodsPage_001.jsp?CAT=08&GOODS_STK_NO=EK-0281224','電子版') + '</p>'),
  ('matsuki','dr-matsuki','松木 隆志','TAKASHI MATSUKI, M.D.','精神科（倉岡クリニック提携医師）',
-  ['東京医科歯科大学医学部医学科卒業。横須賀米海軍病院、横須賀市立うわまち病院救急総合診療部にて研修修了','ニューヨーク市内のマウントサイナイ医科大学ベスイスラエル病院 精神科にて精神科専門医研修を修了','米国精神科専門医資格を取得','マウントサイナイ医科大学精神科助教授および同医科大学セントルークス・ウェスト病院精神科救急部の指導医','テキサス州とジョージア州、アラバマ州全域を対象に遠隔診療も提供。(倉岡クリニック提携医師)','薬を用いた治療だけでなく、サイコセラピー (精神療法・カウンセリング) も積極的に行っている。'],
+  ['東京医科歯科大学医学部医学科卒業。横須賀米海軍病院、横須賀市立うわまち病院救急総合診療部で研修修了','ニューヨーク市のマウントサイナイ医科大学ベスイスラエル病院精神科で、精神科専門医研修を修了','米国精神科専門医資格を取得','マウントサイナイ医科大学精神科助教授、同医科大学セントルークス・ウェスト病院精神科救急部の指導医','テキサス州、ジョージア州、アラバマ州全域を対象にオンライン診療も提供（倉岡クリニック提携医師）','薬による治療だけでなく、サイコセラピー（精神療法・カウンセリング）にも積極的に取り組んでいる'],
   '日本語＆英語',
   '<p>' + ext('https://georgia.takashimatsukimd.com/','ジョージア州の詳細') + '　' + ext('https://texas.takashimatsukimd.com/','テキサス州の詳細') + '</p>'),
 ]
@@ -424,11 +424,11 @@ ld = {"@context":"https://schema.org","@graph":[{"@type":"MedicalClinic","name":
 
 index_body = f'''{hero()}
 <section class="sec" aria-labelledby="welcome-h"><div class="wrap">
- <h1 id="welcome-h" class="rv" style="font-size:clamp(26px,3.6vw,40px);margin-bottom:16px">倉岡クリニック</h1><p class="subtitle rv">日本語と英語で行う、<wbr>バイリンガルの<wbr>最先端医療サービス</p>
+ <h1 id="welcome-h" class="rv" style="font-size:clamp(26px,3.6vw,40px);margin-bottom:16px">倉岡クリニック</h1><p class="subtitle rv">日本語と英語で、<wbr>安心して受けられる<wbr>医療を。</p>
  <p class="lead rv">{WELCOME}</p>
 </div></section>
 <section class="sec alt" id="services" aria-labelledby="svc-h"><div class="wrap">
- <div class="sec-hd"><div><h2 id="svc-h">診療科目</h2><p>カードをタップすると概要が開きます。左右のスワイプで切り替えられます。</p></div></div>
+ <div class="sec-hd"><div><h2 id="svc-h">診療科目</h2><p>カードをタップすると概要が表示されます。左右にスワイプすると切り替わります。</p></div></div>
  <div class="grid g-s">{services_cards()}</div>
 </div></section>
 <section class="sec" aria-labelledby="topics-h"><div class="wrap">
@@ -436,298 +436,297 @@ index_body = f'''{hero()}
  <div class="grid g-l g-4">{''.join(card_ph('topics', im, t, ds, dt, ey=ey, href=href, label=lab, glass=False) for im, ey, t, ds, dt, href, lab in TOPICS)}</div>
 </div></section>
 <section class="sec alt" aria-labelledby="loc-h"><div class="wrap">
- <div class="sec-hd"><div><h2 id="loc-h">3つの医院</h2><p>{HOLIDAY}</p></div><a class="more" href="location.html">ロケーション詳細 ›</a></div>
+ <div class="sec-hd"><div><h2 id="loc-h">3つの医院</h2><p>{HOLIDAY}</p></div><a class="more" href="location.html">医院案内・アクセス ›</a></div>
  <div class="grid g-l g-stack">{clinic_cards()}</div>
 </div></section>
 <section class="sec" aria-labelledby="staff-h"><div class="wrap">
- <div class="sec-hd"><div><h2 id="staff-h">医師・スタッフ</h2><p>日本人医師とスタッフが、日本語で丁寧にご説明しますので、安心です。</p></div><a class="more" href="staff.html">当院について ›</a></div>
+ <div class="sec-hd"><div><h2 id="staff-h">医師・スタッフ</h2><p>日本人医師とスタッフが、日本語で丁寧にご説明します。</p></div><a class="more" href="staff.html">当院について ›</a></div>
  <div class="grid g-p">{doctor_cards('staff-top')}</div>
 </div></section>
 <section class="sec alt" aria-labelledby="first-h"><div class="wrap">
  <div class="sec-hd"><div><h2 id="first-h">ご来院の前に</h2></div></div>
  <div class="grid g-l g-stack">
-  {card_tx('before','保険','保険の取り扱いについて','日本の海外旅行者保険はキャッシュレスでご利用いただけます。','<p>日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます（代理請求サービス）。＊健診、予防接種、持病は対象外となります。</p><p>アメリカの保険は、医院ごとにネットワーク内の保険が異なります。その他の保険については、お電話やEメールでお問い合せください。</p>','hoken.html','保険の詳細を見る')}
-  {card_tx('before','書類','各種書類のダウンロード','新患登録票・問診票・人間ドック申込書（PDF）','<p>それぞれの書類をクリックしてPDFファイルをダウンロードしてください。ディバイス上で記入してプリントするか、プリントをしてご記入の上お持ちください。または、各医院のメールアドレスまでお送りください。</p>','forms.html','書類ページへ')}
-  {card_tx('before','オンライン','オンライン診療（Tele-Medicine）','完全予約制。まずはお電話ください。','<p>『Doxy.me』という診療サイトのシステムを利用しての遠隔診察です。カメラとマイク付きのパソコン、スマートフォン、またはタブレットがあれば、簡単に受診いただけます。完全予約制（予約なしでの診察はできません。必ずお電話でご予約ください）</p>','telemedicine.html','オンライン診療の詳細')}
+  {card_tx('before','保険','保険の取り扱いについて','日本の海外旅行保険はキャッシュレスでご利用いただけます。','<p>日本で加入された海外旅行保険は、キャッシュレスでご利用いただけます（代理請求サービス）。＊健診、予防接種、持病は対象外です。</p><p>アメリカの保険は、医院ごとにネットワーク内の保険が異なります。その他の保険については、お電話またはメールでお問い合わせください。</p>','hoken.html','保険の詳細を見る')}
+  {card_tx('before','書類','各種書類のダウンロード','患者登録票・問診票・人間ドック申込書（PDF）','<p>必要な書類をダウンロードし、パソコンなどで入力してから印刷するか、印刷後に手書きでご記入ください。記入済みの書類は、ご来院時にお持ちいただくか、各医院のメールアドレスまでお送りください。</p>','forms.html','書類ページへ')}
+  {card_tx('before','オンライン','オンライン診療（Telemedicine）','完全予約制です。まずはお電話ください。','<p>オンライン診療サービス「Doxy.me」を使って、ビデオ通話で診察を受けられます。カメラとマイクの付いたパソコン、スマートフォン、タブレットがあれば受診できます。完全予約制のため、予約なしでの診察はできません。必ずお電話でご予約ください。</p>','telemedicine.html','オンライン診療の詳細')}
  </div>
 </div></section>
 {cta_band()}'''
-page('index', '', '倉岡クリニックは、ジョージア州（アトランタ）、テキサス州（ダラス）、オハイオ州で、一般内科・小児科、人間ドック、婦人科・小児科検診、予防接種、ペイン・クリニック、禁煙外来、カウンセリング、オンライン診療を日本語と英語で行うクリニックです。',
+page('index', '', '倉岡クリニックは、ジョージア州（アトランタ）、テキサス州（ダラス）、オハイオ州で、一般内科・小児科、人間ドック、婦人科検診、小児科健診、予防接種、ペインクリニック、禁煙外来、カウンセリング、オンライン診療を日本語と英語で行うクリニックです。',
      index_body, extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
 
 # =====================================================================
 # SUBPAGES
 # =====================================================================
-def sub(slug, title, desc, inner, cur='', lead='', im=None, alt='', ar=None, aside=True, aside_extra=''):
+def sub(slug, title, desc, inner, cur='', lead='', im=None, alt='', ar=None, aside=True, aside_extra='', cta=True):
     body = ph(title, lead, im=im, alt=alt, ar=ar)
     if aside:
         body += f'<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap split"><div class="prose">{inner}</div>{aside_call(aside_extra)}</div></section>'
     else:
         body += inner
-    body += cta_band()
+    if cta: body += cta_band()
     page(slug, title, desc, body, cur)
 
 # --- 一般内科・小児科
-NAIKA = ['風邪や体調不良のとき','メタボリックシンドロームかな？と思われるとき','生活習慣病（高血圧、糖尿病、高脂血症など）が気になる','蕁麻疹、ぜんそくなどアレルギーと思われる症状がある',
-         '胃や下腹部の痛み・不快感があるとき','ピロリ菌の検査を受けたい','むねやけ、げっぷがひどいとき','咳が止まらないとき','尿酸値が気になる','生活習慣病予防の相談がしたい','病気というほどでもないが、健康に不安がある']
-sub('naika','一般内科・小児科','倉岡クリニックの一般内科・小児科。風邪や生活習慣病、アレルギー、ピロリ菌検査、尿酸値から、お子様の病気・怪我、小児科健診、予防接種証明の母子手帳への日本語記入まで対応します。',
- '<h2>一般内科</h2><p>以下の項目に一つでも当てはまる場合は、迷わずご相談ください。</p><ul>' + ''.join(f'<li>{x}</li>' for x in NAIKA) + '</ul>'
+NAIKA = ['風邪や体調不良','メタボリックシンドロームが気になる','生活習慣病（高血圧、糖尿病、高脂血症など）が気になる','じんましん、ぜんそくなど、アレルギーのような症状がある',
+         '胃や下腹部の痛み・不快感','ピロリ菌の検査を受けたい','胸やけ、げっぷがひどい','せきが止まらない','尿酸値が気になる','生活習慣病の予防について相談したい','病気というほどではないが、健康に不安がある']
+sub('naika','一般内科・小児科','倉岡クリニックの一般内科・小児科。風邪や生活習慣病、アレルギー、ピロリ菌検査、尿酸値から、お子さまの病気・けが、小児科健診、予防接種記録の母子手帳への日本語記入まで対応します。',
+ '<h2>一般内科</h2><p>次のような症状やお悩みがありましたら、お気軽にご相談ください。</p><ul>' + ''.join(f'<li>{x}</li>' for x in NAIKA) + '</ul>'
  '<p><a href="ningendoc.html">人間ドックのパッケージ詳細 ›</a></p>'
- '<h2>小児科</h2><p>また、お子様の病気・怪我など、健康に関するトラブルやご相談には、どんなことでも対応いたします。お子様の症状で、「どこの科で診てもらったら良いのだろう？」とお悩みの際は、まず当クリニックへお越しください。</p>'
- '<p>現地校が新学期になる前に、小児科健診を済ませておきましょう。アメリカでは、新しく学校に入る際には予防接種の記録の提出が必要ですし、スポーツを始める場合も健康診断書の提出を求められ事が多いのですが、間際に健診の予約を取ろうとしてもすぐには取れない場合も有ります。余裕を持って夏休みの間に準備しておくことをお勧めします。</p>'
- '<div class="note"><p>＊ 子どもの予防接種証明を、日本の母子手帳に日本語で記入いたします。</p><p style="margin:0">＊ 他のクリニックから倉岡クリニックにMedical Recordを取り寄せた場合でも、そのクリニックに行けなくなるということはありませんので、ご安心ください。</p></div>'
- '<p style="margin-top:1.2em"><a href="shonika.html">小児科検診パッケージ ›</a>　<a href="yobosesshu.html">予防接種 ›</a></p>'
+ '<h2>小児科</h2><p>お子さまの病気やけが、健康に関するお悩みなど、お気軽にご相談ください。「どの科を受診すればよいかわからない」という場合も、まずは当院へお越しください。</p>'
+ '<p>現地校の新学期が始まる前に、小児科健診を済ませておきましょう。アメリカでは、新しく学校に入る際に予防接種の記録の提出が必要です。スポーツを始める際にも、健康診断書の提出を求められることがよくあります。直前に予約しようとしても、すぐには取れない場合がありますので、夏休みの間に余裕を持って準備しておくことをおすすめします。</p>'
+ '<div class="note"><p>＊ お子さまの予防接種の記録を、日本の母子手帳に日本語で記入します。</p><p style="margin:0">＊ ほかのクリニックから当院に医療記録（Medical Record）を取り寄せた場合でも、そのクリニックを受診できなくなることはありませんので、ご安心ください。</p></div>'
+ '<p style="margin-top:1.2em"><a href="shonika.html">小児科健診パッケージ ›</a>　<a href="yobosesshu.html">予防接種 ›</a></p>'
  f'<figure>{img("il-naika","一般内科のイメージイラスト")}</figure>',
- cur='services', lead='日本語で、子供から大人まで。迷ったら、まずご相談ください。', im='hero-family', alt='日本語で安心です')
+ cur='services', lead='お子さまから大人まで、日本語で安心して受診いただけます。気になる症状がありましたら、お気軽にご相談ください。', im='hero-family', alt='日本語で受診できます')
 
 # --- 人間ドック
-DOCKF = ['レントゲン、超音波、胃のバリウムも当医院内にて実施','米放射線専門認定医による放射線(X線など)や他の画像技術(超音波や核磁気共鳴画像法等)の読影','土曜日に人間ドック受診可能','全て電子カルテ','人間ドック患者専用待合室','予約から診察まで全て日本語','検査結果とその詳細は日本語で送付']
-dock_inner = ('<h2>成人パッケージ</h2><p><b>毎年人間ドックを受けて、生活習慣病の予防をしましょう！</b></p>'
- '<p>日本人の死因を見ると、3人に2人が「がん」「心臓病」「脳卒中」などの生活習慣病で亡くなっています。生活習慣病の多くは、長い年月をかけて徐々に進行します。偏った食生活、運動不足、過度の飲酒、喫煙、不規則な生活など、日々の生活習慣の積み重ねが、命に関わる病気を引き起こす原因となるのです。</p>'
- '<p>では、生活習慣病を予防するためには、どうすればよいのでしょうか。もちろん、自分自身の生活を見直し、健康的な生活習慣を身につけること（一次予防）は非常に大切です。しかし、それだけでは十分とはいえません。なぜなら、生活習慣病の多くは、自覚症状が現れた時には、すでに病気がかなり進行している可能性が高いからです。</p>'
- '<p>そこで重要になるのが、人間ドックによる早期発見（二次予防）です。自覚症状のない段階で異常を見つけ、早期に治療につなげることが、生活習慣病の予防・重症化防止に非常に効果的です。</p>'
- '<h2>倉岡クリニックの人間ドック・成人パッケージ</h2><ul>' + ''.join(f'<li>{x}</li>' for x in DOCKF) + '</ul>'
- '<h2>パッケージ詳細・価格・お申込書</h2><p>それぞれの医院のパッケージ詳細と価格、お申込書はこちらからダウンロードしてください。</p>' + pdf_links() +
- '<p style="margin-top:1em" class="kv">各医院の申込書が異なります。ご利用の医院を選び、PDFファイルをダウンロードして記入の後、ファックスかスキャンしたものをメールでお送りください。</p>'
+DOCKF = ['レントゲン、超音波、胃部バリウム検査も院内で実施','レントゲンなどの放射線画像や、超音波・MRIなどの画像を、米国の放射線専門認定医が読影','土曜日も人間ドックを受診可能','電子カルテを導入しています','人間ドック受診者専用の待合室','ご予約から診察まで、すべて日本語で対応','検査結果とその詳しい説明を日本語でお届け']
+dock_inner = ('<h2>成人向け人間ドック</h2><p><b>毎年の人間ドックで、生活習慣病を予防しましょう。</b></p>'
+ '<p>日本人の死因を見ると、3人に2人が、がん、心臓病、脳卒中などの生活習慣病で亡くなっています。生活習慣病の多くは、長い年月をかけて少しずつ進行します。偏った食生活、運動不足、過度の飲酒、喫煙、不規則な生活など、日々の生活習慣の積み重ねが、命に関わる病気につながることがあります。</p>'
+ '<p>生活習慣病を予防するには、ご自身の生活を見直し、健康的な生活習慣を身につけること（一次予防）がとても大切です。ただ、それだけでは十分とはいえません。生活習慣病の多くは、自覚症状が現れたときには、すでにある程度進行していることが多いためです。</p>'
+ '<p>そこで大切になるのが、人間ドックによる早期発見（二次予防）です。自覚症状のない段階で異常を見つけ、早めに治療につなげることが、生活習慣病の予防と重症化の防止に役立ちます。</p>'
+ '<h2>倉岡クリニックの成人向け人間ドック</h2><ul>' + ''.join(f'<li>{x}</li>' for x in DOCKF) + '</ul>'
+ '<h2>パッケージ詳細・料金・申込書</h2><p>各医院のパッケージ詳細と料金、申込書は、こちらからダウンロードしてください。</p>' + pdf_links() +
+ '<p style="margin-top:1em" class="kv">申込書は医院ごとに異なります。受診される医院を選んでPDFファイルをダウンロードし、ご記入のうえ、ファックス、またはスキャンしてメールでお送りください。</p>'
  f'<figure>{img("il-heart","生活習慣病予防のイメージイラスト")}</figure>')
 dock_cards = (f'<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>人間ドックのパッケージ</h2></div></div><div class="grid g-l g-4">'
- + card_ph('pkg','dock','成人パッケージ','レントゲン・超音波・胃のバリウムまで院内で実施。','<p>レントゲン、超音波、胃のバリウムも当医院内にて実施。土曜日の受診も可能です。検査結果とその詳細は日本語で送付します。パッケージ詳細と価格は各医院のPDFをご覧ください。</p>',ey='人間ドック',href='#pdf',label='お申込書を見る')
- + card_ph('pkg','il-fujinka','婦人科パッケージ','成人人間ドックに追加できます。乳腺外来も。','<p>年に一度は婦人科検診を受けましょう。上記の婦人科検診パッケージは成人人間ドックのいずれかのパッケージに追加することができます。婦人科検診のみをご希望の方は、別途診察料がかかります。</p>',ey='婦人科',href='fujinka.html',label='婦人科パッケージを見る',alt='婦人科検診のイラスト',contain=True)
- + card_ph('pkg','il-kodomo','小児科検診パッケージ','お子さま専用のコーナーもご用意しています。','<p>現地校の新学期前に小児科健診を済ませておきましょう。倉岡クリニックでは、お子さま専用のコーナーをご用意しております。</p>',ey='小児科',href='shonika.html',label='小児科パッケージを見る',alt='小児科検診（視力検査）のイラスト',contain=True)
- + card_ph('pkg','report','人間ドック体験レポート','倉岡クリニックで人間ドックを受けた方の体験談です。','<p>病院嫌いの筆者が、倉岡クリニックで胃カメラ（経鼻）や腹部超音波を含む人間ドックを受けた体験をレポートしています。</p>',ey='体験談',href='report.html',label='レポートを読む')
+ + card_ph('pkg','dock','成人向け人間ドック','レントゲン、超音波、胃部バリウム検査まで院内で実施。','<p>レントゲン、超音波、胃部バリウム検査も院内で実施しています。土曜日の受診も可能です。検査結果とその詳しい説明は日本語でお届けします。パッケージ詳細と料金は、各医院のPDFをご覧ください。</p>',ey='人間ドック',href='#pdf',label='申込書を見る')
+ + card_ph('pkg','il-fujinka','婦人科パッケージ','成人向け人間ドックに追加できます。乳腺外来にも対応しています。','<p>年に一度は婦人科検診を受けましょう。婦人科パッケージは、成人向け人間ドックの各コースに追加できます。婦人科検診のみをご希望の場合は、別途診察料がかかります。</p>',ey='婦人科',href='fujinka.html',label='婦人科パッケージを見る',alt='婦人科検診のイラスト',contain=True)
+ + card_ph('pkg','il-kodomo','小児科健診パッケージ','お子さま専用のスペースもご用意しています。','<p>現地校の新学期が始まる前に、小児科健診を済ませておきましょう。当院には、お子さま専用のスペースがあります。</p>',ey='小児科',href='shonika.html',label='小児科健診パッケージを見る',alt='小児科健診（視力検査）のイラスト',contain=True)
+ + card_ph('pkg','report','人間ドック体験レポート','倉岡クリニックで人間ドックを受けた方の体験談です。','<p>病院が苦手な筆者が、倉岡クリニックで胃カメラ（経鼻）や腹部超音波を含む人間ドックを受けた体験をレポートしています。</p>',ey='体験談',href='report.html',label='レポートを読む')
  + '</div></div></section>')
-body = ph('人間ドック','１年に１回人間ドックを受けましょう。自覚症状のない病気や将来の病気のリスクを、早期に発見するための総合的な健康診断です。', im='dock', alt='人間ドック', cls='ph-jitter')
+body = ph('人間ドック','年に一度、人間ドックを受けましょう。自覚症状のない病気や将来の病気のリスクを、早期に見つけるための総合的な健康診断です。', im='dock', alt='人間ドック', cls='ph-jitter')
 body += dock_cards
 body += f'<section class="sec" id="pdf"><div class="wrap split"><div class="prose">{dock_inner}</div>{aside_call()}</div></section>' + cta_band()
-page('ningendoc','人間ドック','倉岡クリニックの人間ドック（成人・婦人科・小児科パッケージ）。レントゲン・超音波・胃のバリウムを院内で実施、米放射線専門認定医が読影。土曜受診可、予約から結果まで日本語。アトランタ・ダラス・オハイオ。', body, 'ningendoc')
+page('ningendoc','人間ドック','倉岡クリニックの人間ドック（成人向け・婦人科・小児科パッケージ）。レントゲン・超音波・胃部バリウム検査を院内で実施し、米国の放射線専門認定医が読影。土曜日も受診可能、予約から結果まで日本語で対応。アトランタ・ダラス・オハイオ。', body, 'ningendoc')
 
 # --- 婦人科
-sub('fujinka','婦人科パッケージ','倉岡クリニックの婦人科検診パッケージ。成人人間ドックに追加可能。アトランタ・ダラス・オハイオ各医院の検査項目、乳腺外来のご案内。',
- '<p><b>年に一度は婦人科検診を受けましょう！</b></p><p>年齢を重ねるにつれて、背負うリスクも増えていく女性のカラダ。子宮のトラブルや乳がんなどの病気は、決して人ごとではありません。病気の早期発見や不調解消のために、年に一度は婦人科健診を受けましょう。</p>'
- '<p>婦人科の病気は、｢生理以外に出血がある｣「帯下（オリモノ）がいつもと違う」など、体のサインが出ることで発見されることもありますが、何も症状がなく自分でも気付かないうちに進行していることもあります。妊娠のために産婦人科を受診し、その時たまたま検査をしたことによって、子宮癌が発見されるということも珍しくありません。婦人科検診は、女性にとって病気の早期発見にとても大切なのです。</p>'
- f'<h2>婦人科パッケージの検査項目（アトランタ医院＆ダラス医院）</h2><figure>{img("pkg-fujinka-atl","婦人科パッケージの検査項目（アトランタ医院・ダラス医院）")}</figure>'
- '<p>上記の婦人科検診パッケージは成人人間ドックのいずれかのパッケージに追加することができます。婦人科検診のみをご希望の方は、別途診察料がかかります旨、ご了承ください。</p>'
- '<div class="note"><p>* W2・W3・W4 を選択された方は、乳房超音波による乳がん検診となります。（通常40歳未満の方には、乳房超音波をお勧めしております。）</p><p style="margin:0">＊マモグラムをご希望の方は、別の機関で受けていただきます。ご予約は当院で承りますが、お支払いに関しましては、パッケージには含まれておりませんので必ず保険証をご予約のある医療機関にご提示ください。</p></div>'
+sub('fujinka','婦人科パッケージ','倉岡クリニックの婦人科検診パッケージ。成人向け人間ドックに追加できます。アトランタ・ダラス・オハイオ各医院の検査項目と、乳腺外来のご案内。',
+ '<p><b>年に一度、婦人科検診を受けましょう。</b></p><p>婦人科の病気には、自覚症状がないまま進行するものもあります。定期的な検診は、ご自身の健康状態を把握し、病気の早期発見につなげるために大切です。当院では、成人向け人間ドックの各コースに婦人科検診を追加できます。</p>'
+ '<p>婦人科の病気は、「生理以外の出血がある」「おりものがいつもと違う」など、体のサインがきっかけで見つかることもあります。一方で、症状がないまま気づかないうちに進行していることもあります。妊娠をきっかけに産婦人科を受診し、そのときの検査で子宮がんが見つかることも珍しくありません。婦人科検診は、病気の早期発見のためにとても大切です。</p>'
+ f'<h2>婦人科パッケージの検査項目（アトランタ医院・ダラス医院）</h2><figure>{img("pkg-fujinka-atl","婦人科パッケージの検査項目（アトランタ医院・ダラス医院）")}</figure>'
+ '<p>婦人科パッケージは、成人向け人間ドックの各コースに追加できます。婦人科検診のみをご希望の場合は、別途診察料がかかりますのでご了承ください。</p>'
+ '<div class="note"><p>* W2・W3・W4を選択された方は、乳房超音波による乳がん検診となります。（通常、40歳未満の方には乳房超音波をおすすめしています。）</p><p style="margin:0">＊マンモグラフィをご希望の方は、別の医療機関で受けていただきます。ご予約は当院で承りますが、費用はパッケージに含まれていません。必ず、予約先の医療機関で保険証をご提示ください。</p></div>'
  f'<h2>婦人科パッケージの検査項目（オハイオ医院）</h2><figure>{img("pkg-fujinka-ohio","婦人科パッケージの検査項目（オハイオ医院）")}</figure>'
- '<p>上記の婦人科検診パッケージは成人人間ドックのいずれかのパッケージに追加することができます。婦人科検診のみをご希望の方は、別途診察料がかかります旨、ご了承ください。（●印はお手持ちの健康保険への請求となります）</p>'
- '<div class="note"><p>* オハイオ州の法律上、子宮頸がん検査は保険を通さなければいけません。</p><p>** 通常40歳未満の方には、乳房超音波をお勧めしております。（保険適用40歳以上）</p><p style="margin:0">*** マモグラムをご希望の方は、別の機関で受けていただきます。ご予約は当院で承りますが、お支払いに関しましては、パッケージには含まれておりませんので必ず保険証をご予約のある医療機関にご提示ください。</p></div>'
- '<h2>詳細とお申込書</h2><p>人間ドック、小児科検診、婦人科検診の詳細とお申込書：各医院の申込書が異なります。ご利用の医院を下のリンクから選び、PDFファイルをダウンロードして記入の後、ファックスかスキャンしたものをメールでお送りください。</p>' + pdf_links() +
- '<h2>乳腺外来も行っています</h2><p>乳がんの早期発見・診断に特化した乳腺の専門外来です。乳がん検診などで、要精査、経過観察と診断された方や、しこり・腫れや赤みの伴う痛み・乳頭分泌物など、気になる症状のある方はお気軽にお問い合わせください。診断によっては、上記乳房超音などの検査が必要になります。（この場合、診察料と検査費がかかります）</p>',
- cur='ningendoc', lead='年に一度は婦人科検診を。成人人間ドックのいずれかのパッケージに追加できます。')
+ '<p>婦人科パッケージは、成人向け人間ドックの各コースに追加できます。婦人科検診のみをご希望の場合は、別途診察料がかかりますのでご了承ください。（●印の項目は、お持ちの健康保険への請求となります）</p>'
+ '<div class="note"><p>* オハイオ州の法律により、子宮頸がん検査は保険を通して行う必要があります。</p><p>** 通常、40歳未満の方には乳房超音波をおすすめしています。（保険適用は40歳以上）</p><p style="margin:0">*** マンモグラフィをご希望の方は、別の医療機関で受けていただきます。ご予約は当院で承りますが、費用はパッケージに含まれていません。必ず、予約先の医療機関で保険証をご提示ください。</p></div>'
+ '<h2>詳細と申込書</h2><p>人間ドック、小児科健診、婦人科検診の詳細と申込書です。申込書は医院ごとに異なります。受診される医院を下のリンクから選んでPDFファイルをダウンロードし、ご記入のうえ、ファックス、またはスキャンしてメールでお送りください。</p>' + pdf_links() +
+ '<h2>乳腺外来にも対応しています</h2><p>乳がんの早期発見と診断に特化した、乳腺の専門外来です。乳がん検診などで精密検査や経過観察が必要と言われた方、しこり、腫れ、赤みを伴う痛み、乳頭からの分泌物など、気になる症状がある方はお気軽にお問い合わせください。診断によっては、上記の乳房超音波などの検査が必要になります。（この場合、診察料と検査費がかかります）</p>',
+ cur='ningendoc', lead='年に一度の婦人科検診を。成人向け人間ドックの各コースに追加できます。')
 
-# --- 小児科検診
-sub('shonika','小児科検診パッケージ','倉岡クリニックの小児科検診パッケージ。お子さま専用コーナーあり。各医院のお申込書（PDF）をダウンロードできます。',
- f'<figure>{img("pkg-shonika","小児科検診パッケージの検査項目")}</figure>'
- '<div class="note"><p style="margin:0">＊ K3パッケージの場合、寄生虫卵便検査キットをご受診前に郵送いたしますので、採取の上当日ご持参ください。</p></div>'
- '<p style="margin-top:1.2em">倉岡クリニックでは、お子さま専用のコーナーをご用意しております。ご来院の際はご自由にご利用ください。</p>'
- '<h2>詳細とお申込書</h2><p>人間ドック、小児科検診、婦人科検診の詳細とお申込書：各医院の申込書が異なります。ご利用の医院を下のリンクから選び、PDFファイルをダウンロードして記入の後、ファックスかスキャンしたものをメールでお送りください。</p>' + pdf_links() +
- f'<figure>{img("il-kodomo","小児科検診のイメージイラスト")}</figure>',
- cur='ningendoc', lead='現地校の新学期前に、余裕を持って小児科健診の準備を。')
+# --- 小児科健診
+sub('shonika','小児科健診パッケージ','倉岡クリニックの小児科健診パッケージ。お子さま専用のスペースがあります。各医院の申込書（PDF）をダウンロードできます。',
+ f'<figure>{img("pkg-shonika","小児科健診パッケージの検査項目")}</figure>'
+ '<div class="note"><p style="margin:0">＊ K3パッケージの場合は、寄生虫卵の検便キットを受診前に郵送しますので、採取のうえ当日お持ちください。</p></div>'
+ '<p style="margin-top:1.2em">当院には、お子さま専用のスペースがあります。ご来院の際は、ご自由にご利用ください。</p>'
+ '<h2>詳細と申込書</h2><p>人間ドック、小児科健診、婦人科検診の詳細と申込書です。申込書は医院ごとに異なります。受診される医院を下のリンクから選んでPDFファイルをダウンロードし、ご記入のうえ、ファックス、またはスキャンしてメールでお送りください。</p>' + pdf_links() +
+ f'<figure>{img("il-kodomo","小児科健診のイメージイラスト")}</figure>',
+ cur='ningendoc', lead='新学期に向けて、お子さまの健康診断はお早めにご予約ください。')
 
 # --- 予防接種
 STEPS = [
- ('STEP 1','母子手帳のコピーを送付','母子手帳の表紙と予防接種記の全てのページのコピーを info@kuraokaclinic.com 宛に送付。','<p>母子手帳の表紙と予防接種記の全てのページのコピーを<a href="mailto:info@kuraokaclinic.com">info@kuraokaclinic.com</a>宛に送付。その他英文記録等があれば併せて送付。</p>'),
- ('STEP 2','GRITSへの入力・診察のご予約','当院がジョージア州の予防接種システムに情報を入力後、診察をご予約。','<p>当院がジョージア州の予防接種システム（Georgia Registry of Immunization Transactions &amp; Services、以下GRITS）に情報を入力後、当院での診察のご予約。</p>'),
- ('STEP 3','診察・証明書の受領','診察、視力・聴力検査、追加の予防注射の後、証明書を受領。','<p>当院で診察、視力検査、聴力検査、及び追加で必要な予防注射の接種後、証明書（3300, 3231）の受領。</p>'),
+ ('STEP 1','母子手帳のコピーを送付','母子手帳の表紙と、予防接種記録のすべてのページのコピーを info@kuraokaclinic.com へ送付。','<p>母子手帳の表紙と、予防接種記録のすべてのページのコピーを <a href="mailto:info@kuraokaclinic.com">info@kuraokaclinic.com</a> へお送りください。英文の記録などがあれば、あわせてお送りください。</p>'),
+ ('STEP 2','GRITSへの入力・診察のご予約','当院がジョージア州の予防接種システムに情報を入力した後、診察をご予約。','<p>当院がジョージア州の予防接種システム（Georgia Registry of Immunization Transactions &amp; Services、以下GRITS）に情報を入力した後、当院での診察をご予約ください。</p>'),
+ ('STEP 3','診察・証明書の受け取り','診察、視力・聴力検査、必要な追加の予防接種の後、証明書をお渡し。','<p>当院での診察、視力検査、聴力検査、必要な追加の予防接種の後、証明書（3300、3231）をお渡しします。</p>'),
 ]
-YNOTE = ['母子手帳のコピーは文字が判読出来るようにあまり縮小しないでご送付ください。','お子様が複数いらっしゃる場合は、どちらのお子様のコピーか分かるようにしてください。','入力に少なくとも１週間程要しますので、早めにご送付ください。',
-         'FORM 3300の歯科検査の部分は歯科医にて受診をお願い致します。','先に歯科検査を受けられた場合は、歯科検査部分が記入された証明書を当院での検診の際にご持参ください。',
-         'GRITSシステム登録と証明書発行は当院にて予防注射、診察を受けて頂く事が条件ですので、当院で受診されない場合は、GRITSシステム登録料として＄50/各１人を頂きます。']
+YNOTE = ['母子手帳のコピーは、文字が読めるよう、あまり縮小せずにお送りください。','お子さまが複数いらっしゃる場合は、どのお子さまのコピーかわかるようにしてください。','入力には少なくとも1週間ほどかかりますので、早めにお送りください。',
+         'FORM 3300の歯科検査の部分は、歯科医院で受診してください。','先に歯科検査を受けられた場合は、歯科検査の部分が記入された証明書を、当院での健診の際にお持ちください。',
+         'GRITSへの登録と証明書の発行は、当院で予防接種と診察を受けていただくことが条件です。当院で受診されない場合は、GRITS登録料としてお子さま1人につき$50をいただきます。']
 CDC = 'https://www.cdc.gov/vaccines/parents/records/keeping-track.html'
-y_body = ph('予防接種','アメリカでの子供の予防接種、ジョージア州公立校の入学書類、インフルエンザ予防接種のご案内です。', im='hero-flu', alt='インフルエンザワクチン入荷しました')
+y_body = ph('予防接種','アメリカでのお子さまの予防接種、ジョージア州公立校の入学書類、インフルエンザ予防接種のご案内です。', im='hero-flu', alt='インフルエンザの予防接種を受け付けています')
 y_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap split"><div class="prose">'
- '<h2>アメリカでの子供の予防接種</h2><p>アメリカの予防接種は日本のものと種類や回数で違いがあります。1年以上の滞在を予定しているなら、やはりアメリカのやり方にあわせた方がよいでしょう。特に、小学校や幼稚園の入学の際には一定の予防接種が済んでいることを証明する必要があります。１年未満の滞在であれば、日本の予防接種に合った形で予防接種をお願いすることもできます。</p>'
- '<p>また、アメリカでは、一度に複数の注射を行うことが一般的です。アメリカでの予防接種は AAP（アメリカ小児科学会・American Academy of Pediatrics）および CDC（Centers for Disease Control and Prevention，疾病管理予防センター）の勧告に基づいて行われています。</p>'
- f'<p>{ext(CDC,"CDCのWEBサイトを見る（英語のみ）")}　{ext(CDC,"AAPのWEBサイトを見る（英語のみ）")}</p>'
- '<h2>インフルエンザ予防接種</h2><p>アトランタ院では、今シーズンのインフルエンザ予防接種を行なっています。インフルエンザの流行に備えて、ご自身やご家族の健康を守るためにも、早めの接種をご検討ください。</p>'
- '<p>対象：生後6か月以上～64歳以下の方<br>※ ダラス院・オハイオ院でのインフルエンザ予防接種については、各院へ直接お問い合わせください。</p>'
+ '<h2>アメリカでのお子さまの予防接種</h2><p>アメリカと日本では、予防接種の種類や接種回数、スケジュールが異なります。お子さまの年齢や滞在予定期間に応じて、予防接種についてご相談いただけます。1年以上滞在される予定の場合は、アメリカのスケジュールに合わせて接種するのが一般的です。特に、小学校や幼稚園への入学の際には、決められた予防接種を済ませていることの証明が必要です。滞在が1年未満の場合は、日本のスケジュールに合わせて接種することもできます。</p>'
+ '<p>また、アメリカでは一度に複数の予防接種を行うのが一般的です。アメリカの予防接種は、AAP（American Academy of Pediatrics、米国小児科学会）と CDC（Centers for Disease Control and Prevention、米国疾病予防管理センター）の推奨に基づいて行われています。</p>'
+ f'<p>{ext(CDC,"CDCのウェブサイトを見る（英語のみ）")}　{ext(CDC,"AAPのウェブサイトを見る（英語のみ）")}</p>'
+ '<h2>インフルエンザ予防接種</h2><p>アトランタ医院では、今シーズンのインフルエンザ予防接種を行っています。流行シーズンに備えて、ご自身やご家族の健康を守るためにも、早めの接種をご検討ください。</p>'
+ '<p>対象：生後6か月以上～64歳以下の方<br>※ ダラス医院・オハイオ医院でのインフルエンザ予防接種については、各医院へ直接お問い合わせください。</p>'
  '<p><button class="btn btn-p" type="button" data-call>お電話でご予約ください</button></p>'
  f'</div>{aside_call()}</div></section>'
- '<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>ジョージア州公立校に入学する際に必要な書類</h2><p>1. FORM 3231（予防接種証明書）　2. FORM 3300（視力・聴力・歯科検査証明書）<br>倉岡クリニックでは、１＆２の両方の証明書を発行しております。</p></div></div>'
+ '<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>ジョージア州の公立校に入学する際に必要な書類</h2><p>1. FORM 3231（予防接種証明書）　2. FORM 3300（視力・聴力・歯科検査証明書）<br>当院では、1と2の両方の証明書を発行しています。</p></div></div>'
  '<div class="grid g-l">' + ''.join(card_tx('ysteps', n, t, ds, dt) for n, t, ds, dt in STEPS) + '</div>'
- '<div class="prose" style="margin-top:28px"><h3>【注意】</h3><ul>' + ''.join(f'<li>{x}</li>' for x in YNOTE) + '</ul>'
- '<p>ご予約、ご質問等ございましたら、E-mail (<a href="mailto:info@kuraokaclinic.com">info@kuraokaclinic.com</a>) もしくはお電話 (<a href="tel:+17709800000">770-980-0000</a>) にてお問い合わせください。</p>'
+ '<div class="prose" style="margin-top:28px"><h3>ご注意</h3><ul>' + ''.join(f'<li>{x}</li>' for x in YNOTE) + '</ul>'
+ '<p>ご予約やご質問は、メール（<a href="mailto:info@kuraokaclinic.com">info@kuraokaclinic.com</a>）またはお電話（<a href="tel:+17709800000">770-980-0000</a>）でお問い合わせください。</p>'
  f'<figure style="max-width:320px">{img("il-vaccine","予防接種のイメージイラスト")}</figure></div></div></section>')
 y_body += cta_band()
-page('yobosesshu','予防接種','アメリカでの子供の予防接種、ジョージア州公立校入学に必要なFORM 3231・FORM 3300の発行、インフルエンザ予防接種（アトランタ院）のご案内。', y_body, 'services')
+page('yobosesshu','予防接種','アメリカでのお子さまの予防接種、ジョージア州公立校の入学に必要なFORM 3231・FORM 3300の発行、インフルエンザ予防接種（アトランタ医院）のご案内。', y_body, 'services')
 
 # --- ペイン
 PAIN = ['帯状疱疹（ヘルペス）による痛み、帯状疱疹後神経痛（肋間神経痛など）','頭痛（片頭痛、群発頭痛、緊張型頭痛、その他の頭痛）',
- '後頚部から肩、手にかけての痛み（外傷性頚部症候群、頚椎症、頚椎骨軟骨症、頚椎椎間板ヘルニア、胸郭出口症候群、肩甲肋骨症候群、肩こりなど）','肩関節の痛み（四十肩、五十肩、腱板断裂）',
- '肘関節の痛み（テニス肘、野球肘）、腱鞘炎、手根管症候群','腰から下肢の痛み（いわゆる腰痛症、ぎっくり腰、腰椎椎間関節症、腰椎椎間板ヘルニア、腰椎分離すべり症、脊柱管狭窄症、腰の手術後に再発する痛みなど）',
- '各種疾患による股関節、膝関節の痛み','手術創の痛み、不快感（瘢痕性痛症候群）','手足の切断後の痛み（断端痛、幻肢痛）','複合性局所痛症候群（カウザルギー）、求心路遮断性痛、肩手症候群（脳卒中後の痛み）、視床痛',
- '閉塞性動脈硬化症、閉塞性血栓性血管炎（バージャー病）、レイノー症候群','その他（関節リウマチ、膠原病、痛風、糖尿病、悪性腫瘍などによる痛み）']
-sub('pain','ペイン・クリニック','倉岡クリニックのペイン・クリニック。神経ブロックなど手術以外の方法で、腰痛・肩の痛み・頭痛・帯状疱疹後神経痛などの痛みを治療します。',
- '<p>ペインとは、日本語で「痛み」のことで、主に「痛み」を専門に扱う科のことです。「痛みの外来」などと呼ばれることもあります。治療は、「神経ブロック」を始めとする『手術以外の方法』で、痛みの治療をします。</p>'
- '<p>「神経ブロック」とは、痛みの原因の神経に局所麻酔薬と、少量の抗炎症剤やホルモン剤（炎症や腫れをひかせる薬） などを注射する方法です。この注射により、痛みを感じている場所の血液の循環が良くなり、その場所の筋肉の緊張がゆるみます。筋肉の緊張が緩むと、その場所にたまっている痛みの原因物質（発痛物質）が、血液の循環で流され腫れ（はれ）がひきます。</p>'
- '<p>１回の薬の効果時間は短い（せいぜい数時間）のに、次第に痛みは軽くなり、すっかり治ってしまうケースも珍しくありません。</p>'
+ '首の後ろから肩、手にかけての痛み（外傷性頚部症候群、頚椎症、頚椎骨軟骨症、頚椎椎間板ヘルニア、胸郭出口症候群、肩甲肋骨症候群、肩こりなど）','肩関節の痛み（四十肩、五十肩、腱板断裂）',
+ '肘関節の痛み（テニス肘、野球肘）、腱鞘炎、手根管症候群','腰から脚にかけての痛み（いわゆる腰痛症、ぎっくり腰、腰椎椎間関節症、腰椎椎間板ヘルニア、腰椎分離すべり症、脊柱管狭窄症、腰の手術後に再発する痛みなど）',
+ 'さまざまな病気による股関節、膝関節の痛み','手術の傷あとの痛み、不快感（瘢痕性疼痛症候群）','手足の切断後の痛み（断端痛、幻肢痛）','複合性局所疼痛症候群（カウザルギー）、求心路遮断性疼痛、肩手症候群（脳卒中後の痛み）、視床痛',
+ '閉塞性動脈硬化症、閉塞性血栓血管炎（バージャー病）、レイノー症候群','その他（関節リウマチ、膠原病、痛風、糖尿病、悪性腫瘍などによる痛み）']
+sub('pain','ペインクリニック','倉岡クリニックのペインクリニック。神経ブロック注射など手術以外の方法で、腰痛、肩の痛み、頭痛、帯状疱疹後神経痛などの痛みを治療します。',
+ '<p>ペインクリニックでは、腰痛、肩や首の痛み、関節痛など、さまざまな痛みに対して、神経ブロック注射をはじめとする手術以外の治療を行っています。痛みの原因や症状に応じて、一人ひとりに合った治療方法をご提案します。</p>'
+ '<p>神経ブロックとは、痛みの原因となっている神経に、局所麻酔薬と少量の抗炎症剤やホルモン剤（炎症や腫れを抑える薬）などを注射する方法です。この注射によって、痛みのある場所の血流がよくなり、筋肉の緊張がゆるみます。筋肉の緊張がゆるむと、その場所にたまっていた痛みの原因物質（発痛物質）が血流によって流され、腫れが引いていきます。</p>'
+ '<p>1回の注射で薬が効いている時間は短く、長くても数時間ほどですが、次第に痛みが軽くなり、すっかり治るケースも珍しくありません。</p>'
  '<p><a href="report.html">患者さんによる体験談 ›</a></p>'
- '<h2>主な適応疾患</h2><ul>' + ''.join(f'<li>{x}</li>' for x in PAIN) + '</ul><p><b>『痛み』でお悩みの方は、今すぐご相談ください。</b></p>'
- f'<p><a class="btn btn-p" href="location.html">ご相談はこちらから</a></p><figure style="max-width:300px">{img("il-pain","腰の痛みのイメージイラスト")}</figure>',
- cur='services', lead='「痛み」を専門に扱う科です。手術以外の方法で、痛みの治療をします。', im='pain', alt='腰痛等で悩んでいませんか？')
+ '<h2>主な対象疾患</h2><ul>' + ''.join(f'<li>{x}</li>' for x in PAIN) + '</ul><p><b>痛みでお悩みの方は、お気軽にご相談ください。</b></p>'
+ f'<p><a class="btn btn-p" href="location.html">ご相談はこちら</a></p><figure style="max-width:300px">{img("il-pain","腰の痛みのイメージイラスト")}</figure>',
+ cur='services', lead='手術以外の方法で、さまざまな痛みを治療します。', im='pain', alt='腰痛などでお悩みではありませんか')
 
 # --- 禁煙
-KSTEPS = [('1','ニコチン依存度の判定','問診等を行い、ニコチンへの依存度を調べます。','<p>問診等を行い、ニコチンへの依存度を調べます。施設によっては尿検査を行い、ニコチン代謝物の量を計測します。</p>'),
- ('2','呼気一酸化炭素濃度測定','息がどの程度たばこで汚れているか調べます。','<p>息がどの程度たばこで汚れているか調べます。</p>'),
- ('3','禁煙補助薬の処方','ニコチン依存度に合わせ、貼り薬や飲み薬を使用します。','<p>ニコチン依存度に合わせた禁煙補助薬の処方。貼り薬や飲み薬を使用します。</p>'),
- ('4','禁煙に対するアドバイス','離脱症状への対応やストレス解消法をアドバイスします。','<p>医師や看護師から禁煙を成功できるように離脱症状に対応するための生活の仕方やストレスの解消法のアドバイスを受けたり、不安な気持ちなどを相談できます。</p>')]
-k_body = ph('禁煙外来','止めたいのに止められない喫煙は、もはや嗜好ではなく病気です。', im='kinen', alt='禁煙外来')
+KSTEPS = [('1','ニコチン依存度の判定','問診などで、ニコチンへの依存度を調べます。','<p>問診などで、ニコチンへの依存度を調べます。施設によっては尿検査を行い、ニコチンの代謝物の量を測定します。</p>'),
+ ('2','呼気一酸化炭素濃度の測定','吐く息に含まれる一酸化炭素の濃度を調べます。','<p>吐く息にどの程度たばこの影響が出ているか、一酸化炭素の濃度を調べます。</p>'),
+ ('3','禁煙補助薬の処方','ニコチン依存度に合わせて、貼り薬や飲み薬を使います。','<p>ニコチン依存度に合わせて禁煙補助薬を処方します。貼り薬や飲み薬を使います。</p>'),
+ ('4','禁煙のためのアドバイス','離脱症状への対処法やストレス解消法をアドバイスします。','<p>禁煙を続けられるよう、医師や看護師が、離脱症状に対処するための生活の工夫やストレス解消法をアドバイスします。不安なことも気軽にご相談いただけます。</p>')]
+k_body = ph('禁煙外来','たばこをやめたいと思っていても、自分の力だけで禁煙するのは難しいことがあります。', im='kinen', alt='禁煙外来')
 k_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap split"><div class="prose">'
- '<p>喫煙はただの嗜好ではなく、たばこに含まれるニコチンによるニコチン依存症という病気です。病気に対して治療を行うという考えのもと、外来で禁煙治療を行う禁煙外来を行っています。医師の指導のもと治療が行えるため、自分ひとりで禁煙を行うより成功しやすいといわれています。</p>'
- '<p>では、禁煙外来ではどのような治療が行われるのでしょうか？禁煙治療が開始されると、ニコチン依存度等のたばこによる身体への影響を調べた上で、治療計画が決められます。</p>'
- '<p>止めたいのに止められない喫煙は、もはや嗜好ではなく病気です。医師の指導のもと、禁煙補助薬を上手に使用して治療を受け、禁煙を成功させましょう。まずは、ご相談ください。</p>'
- f'<p><a class="btn btn-p" href="location.html">ご相談はこちらから</a></p></div>{aside_call()}</div></section>'
+ '<h2>たばこをやめたい方へ</h2><p>たばこをやめたいと思っていても、ニコチンへの依存によって、自分の力だけで禁煙することが難しい場合があります。</p>'
+ '<p>当院の禁煙外来では、医師がニコチンへの依存度や健康状態を確認し、一人ひとりに合った治療計画を立てます。必要に応じて禁煙補助薬を使用しながら、禁煙をサポートします。医師のサポートを受けることで、ひとりで取り組むよりも禁煙に成功しやすいといわれています。</p>'
+ '<p>まずはお気軽にご相談ください。</p>'
+ f'<p><a class="btn btn-p" href="location.html">ご相談はこちら</a></p></div>{aside_call()}</div></section>'
  '<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>禁煙外来の流れ</h2></div></div><div class="grid g-l g-4">'
  + ''.join(card_tx('ksteps', n, t, ds, dt) for n, t, ds, dt in KSTEPS) + '</div></div></section>' + cta_band())
-page('kinen','禁煙外来','倉岡クリニックの禁煙外来。ニコチン依存度の判定、呼気一酸化炭素濃度測定、禁煙補助薬の処方、禁煙のアドバイスまで、医師の指導のもとで禁煙をサポートします。', k_body, 'services')
+page('kinen','禁煙外来','倉岡クリニックの禁煙外来。ニコチン依存度の判定、呼気一酸化炭素濃度の測定、禁煙補助薬の処方、禁煙のアドバイスまで、医師が禁煙をサポートします。', k_body, 'services')
 
 # --- カウンセリング
-DEP = ['以前楽しいと思っていたことが全く楽しく感じられなくなった','何か悪いことがあると、きまって自分を責めてしまう','あまりにもそわそわ、あるいは動揺していて常に動いているか、何かしていなくてはならない','自分には存在価値が全く無い気がする',
-       '物事をするエネルギーが全くない','常にイライラしている','睡眠時間が極端に減った（または増えた）','体重が極端に減った（または増えた）','機会があれば自殺したいと思う']
-c_body = ph('カウンセリング','個人やカップル、家族のカウンセリングや、お子さんの知能テスト、学習障害、ADHD等の診断を日本語で行っています。')
+DEP = ['以前は楽しかったことが、まったく楽しく感じられなくなった','何かよくないことが起きると、いつも自分を責めてしまう','そわそわしたり動揺したりして、常に動いているか、何かをしていないと落ち着かない','自分には価値がないと感じる',
+       '何をする気力もわかない','いつもイライラしている','睡眠時間が極端に減った（または増えた）','体重が極端に減った（または増えた）','機会があれば自殺したいと思う']
+c_body = ph('カウンセリング','個人・カップル・ご家族を対象に、日本語でカウンセリングを行っています。')
 c_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap split"><div class="prose">'
- '<p>倉岡クリニックでは個人やカップル、家族のカウンセリングや、お子さんの知能テスト、学習障害、ADHD等の診断を日本語で行っています。ぜひ一度専門家にご相談ください。</p>'
- '<div class="note"><p style="margin:0">＊お子様の知能テスト、学習障害、ADHDのアセスメントと診断は、現在オハイオ州のみで行っています</p></div>'
- '<h3>相談内容例</h3><ul class="chips">' + ''.join(f'<li>{x}</li>' for x in ['仕事上の悩み','家族問題','対人関係','性格の悩み','うつ病','躁うつ病','ストレス','不安','トラウマ','虐待','PTSD（心的外傷後ストレス障害）','パニック障害','依存症','ドメスティック・バイオレンス（DV、家庭内暴力）']) + '</ul><p>等</p>'
- '<h2>何かとストレスの多いアメリカ生活、一人で悩みごとを抱えてませんか？</h2><p>心も身体と同じように疲れて、具合が悪くなることがあります。実際にそうなった時にどうしたらいいのでしょうか？ 信頼できる友人や家族に相談するのもよいでしょう。また、もっと気軽に知識や技術をもつ心理セラピストに相談できれば、どれほど力強く、また安心できることでしょうか。American Psychological Association (APA; 米国心理学協会)より、ストレスの特徴とその対処法が提案されています。</p>'
- f'<p><a href="stress.html">ストレスについてもっと詳しく読む ›</a></p><figure style="max-width:300px">{img("il-stress","ストレスのイメージイラスト")}</figure>'
- '<h2>下記のような症状で苦しんでいませんか？</h2><p>これらはうつ病の症状かもしれません。気になる方はご相談ください。</p><ul>' + ''.join(f'<li>{x}</li>' for x in DEP) + '</ul>'
- '<p><a class="btn btn-p" href="location.html">ご相談はこちらから</a></p>'
- '<h2>サイコロジスト（Psychologist）とは「心理学者」のことではありません</h2><p>心の専門家、「サイコロジスト」という職業をご紹介したいと思います。日本では馴染みの薄い職業ですが、アメリカでは一般的に心の悩み、心の病気を扱う専門家のことをいいます。この国でサイコロジストとして患者さんを診るには、日本でいう国家資格が必要です。</p>'
+ '<p>個人・カップル・ご家族を対象に、日本語でカウンセリングを行っています。また、オハイオ州では、お子さまの知能検査や、学習障害・ADHDの評価および診断にも対応しています。一人で抱え込まず、専門家にご相談ください。</p>'
+ '<div class="note"><p style="margin:0">＊お子さまの知能検査、学習障害・ADHDの評価と診断は、現在オハイオ州のみで行っています。</p></div>'
+ '<h3>ご相談内容の例</h3><ul class="chips">' + ''.join(f'<li>{x}</li>' for x in ['仕事の悩み','家族の問題','人間関係','性格や行動の悩み','うつ病','双極性障害（躁うつ病）','ストレス','不安','トラウマ','虐待','PTSD（心的外傷後ストレス障害）','パニック障害','依存症','ドメスティック・バイオレンス（DV、家庭内暴力）']) + '</ul><p>など</p>'
+ '<h2>一人で悩みを抱え込んでいませんか</h2><p>慣れない環境や文化の違いなど、アメリカでの生活にはさまざまなストレスが伴います。心も体と同じように疲れて、調子を崩すことがあります。信頼できる友人やご家族に相談するのもよいでしょう。また、知識と技術を持つ心理の専門家に気軽に相談できれば、大きな支えになります。米国心理学会（American Psychological Association、APA）は、ストレスの特徴とその対処法を紹介しています。</p>'
+ f'<p><a href="stress.html">ストレスについて詳しく読む ›</a></p><figure style="max-width:300px">{img("il-stress","ストレスのイメージイラスト")}</figure>'
+ '<h2>次のような症状はありませんか</h2><p>これらは、うつ病の症状かもしれません。気になる方はご相談ください。</p><ul>' + ''.join(f'<li>{x}</li>' for x in DEP) + '</ul>'
+ '<p><a class="btn btn-p" href="location.html">ご相談はこちら</a></p>'
+ '<h2>アメリカのサイコロジストとは</h2><p>「サイコロジスト（Psychologist）」は、日本語の「心理学者」とは少し意味が異なります。アメリカでは一般的に、心の悩みや心の病気を扱う専門家を指します。日本ではあまりなじみのない職業ですが、アメリカでサイコロジストとして患者さんを診るには、日本の国家資格にあたる免許が必要です。</p>'
  f'<p><a href="psychologist.html">サイコロジストについて続きを読む ›</a></p></div>{aside_call()}</div></section>'
  '<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>担当の専門家</h2></div><a class="more" href="staff.html">医師・スタッフ一覧 ›</a></div><div class="grid g-l">'
  + doctor_cards('counsel-staff', ['omonishi','matsuki']) + '</div></div></section>' + cta_band())
-page('counselling','カウンセリング','倉岡クリニックのカウンセリング。個人・カップル・家族のカウンセリング、お子さんの知能テスト・学習障害・ADHDの診断（オハイオ州）を日本語で。サイコロジストと提携精神科医が対応します。', c_body, 'services')
+page('counselling','カウンセリング','倉岡クリニックの日本語カウンセリング。個人・カップル・ご家族のカウンセリング、お子さまの知能検査・学習障害・ADHDの評価と診断（オハイオ州）に対応。サイコロジストと提携精神科医が担当します。', c_body, 'services')
 
 # --- stress article
 STRESS = [
- ('', '何かとストレスの多いアメリカ生活、ひとりで悩みごとを抱えてませんか？心も身体と同じように疲れて、具合が悪くなることがあります。実際にそうなった時にどうしたらいいのでしょうか？ 信頼できる友人や家族に相談するのもよいでしょう。また、もっと気軽に知識や技術をもつ心理セラピストに相談できれば、どれほど力強く、また安心できることでしょうか。American Psychological Association (APA; 米国心理学協会)よりストレスの特徴とその対処法が提案されています。ご参考にしてください。'),
- ('心身の健康：ストレス', 'ストレスは誰しもいつでも感じ得るものです。交通渋滞に巻き込まれるなどの状況的ストレス、または、人間関係のもつれ、家族の病気、配偶者の死など、継続的かつ複雑な問題がもたらすストレスもあります。逆にストレスのなかには、特定の課題を達成するときなどに、やる気を引き出す効果もあります。'),
- ('危険性のあるストレス', '強いストレスを感じ日常生活を送ることが困難になることがあります。こういった状況が長く続く場合に感じるストレスは危険性の高いものと考えられます。原因が比較的軽微であっても、 “制御不能”と感じ、どう対処すべきか見当がつかないものもあります。その結果、継続的な疲労、集中力低下、リラックスできない、などの症状が現れます。長期的に感じるストレスは過去の心的外傷体験（トラウマ）が関係している場合も多く、自覚せぬうちに自殺願望を高める可能性もあるので特に注意を要します。'),
- ('自然な反応', 'ストレス反応は人間の体に備わった自然な機能で、時に身体反応として現れます。例えば会社の重要な会議で発表することを考えると手に汗をかいたり、怖い映画を観ると心臓がどきどきしたりすることなどがその例です。これらの反応は、我々の祖先達が大昔の危険と隣り合わせだった環境に対処するためにホルモンが分泌されることによって引き起こされるものと科学的に考えられています。ストレスの原因が一時的な場合は、通常、身体的なストレス反応は通常短期間で終わります。'
-  '<br><br>ある研究では、睡眠時間や食事の質に関係なく、大学生達が感じる試験のプレッシャーとニキビの増加とその重症化が関係あると報告されています。逆に試験が終わるとニキビが減少したとも報告されています。腹痛や便秘も状況的ストレスに関係しているとされています。困難な状況が過ぎ去り、あなたの心はもはやストレスを感じなくなっていても、身体的にはストレスを感じ続けて、身体反応が継続的に現れる場合があります。これは、より深刻な健康問題につながることがあります。'),
- ('身体的摩滅', 'Stress ‘Ages’ A Person ということわざにもあるようにストレスと加齢の関連性が最近研究されています。重病を患った家族や障害をもつ子供の世話を長年続けてきた女性達を対象にした研究によると、彼女達の体は、もはや完全に血液細胞を再生することが出来ておらず、実年齢よりも身体的に１０歳年をとってしまっていることが証明されています。身体的摩滅は免疫システムを変化させ、身体機能の低下、心血管疾患、骨粗しょう症、炎症性関節炎、2型糖尿病、ある種の癌のような “高齢化”に関連があるともされています。研究はまた、ストレスは特定の毒素や潜在的に有害な分子をブロックする脳の能力を損なうことも示唆しています。こういった状況はまた、アルツハイマー病を患っている患者に共通したものです。'),
- ('病気との関連性', 'これまでの研究によると、それまで健康であっても突然の心理的ストレスとそれによってもたらされる重篤な心機能不全が関連付けられています。ただし、慢性的なストレスのみで心血管疾患になるかはまだ解明されていません。はっきりと言えることは、過剰なストレスは、高血圧や高脂血症など既存の危険要因を悪化させ、また怒りっぽく、頻繁に敵意を示す（ストレス時の挙動）人々には心臓病のリスクの増加が伴うということです。ストレスに伴う絶望的な感情は慢性的鬱病へと悪化することがあります。慢性的鬱病は健康的な食生活や活動習慣をおろそかさせる可能性があります。これは、結果的には心臓病、肥満、腎機能障害のリスクが高めることになるでしょう。'
-  '<br><br>ストレスはまた、深刻な病気からの回復機能を低下させます。スウェーデンの研究によると、心臓発作に苦しんでいる患者のうち、配偶者の不倫、アルコール乱用や肉体的または精神的暴力などの夫婦間の過度なストレスなどを経験している場合は予後が思わしくない傾向にあることが報告されています。逆に、ストレスマネジメントトレーニングを受けることが心臓発作からの回復を手助けすることが出来ることも実証済みです。'),
- ('いまからでも出来ることは沢山あります！', '自身でどんなストレスにも困難にも対処できると確信されている場合でも、将来の未知なるストレスに対処しうる効果的な対処法を今から積極的に学ばれることをお勧めします。最も一般的な長期的ストレス（例えば家族の病気、怪我からの回復の多くは、仕事に関するストレス）は、しばし何の前触れも無く、そして複数重なって発生することがあります。家族病歴に高血圧や心臓疾患がある場合、ストレスマネージメントは特に重要でしょう。'),
+ ('', '慣れない環境や文化の違いなど、アメリカでの生活にはさまざまなストレスが伴います。一人で悩みを抱え込んでいませんか。心も体と同じように疲れて、調子を崩すことがあります。信頼できる友人やご家族に相談するのもよいでしょう。また、知識と技術を持つ心理の専門家に気軽に相談できれば、大きな支えになります。ここでは、米国心理学会（American Psychological Association、APA）が紹介しているストレスの特徴とその対処法をご紹介します。ご参考にしてください。'),
+ ('心と体の健康とストレス', 'ストレスは、誰でも、いつでも感じるものです。交通渋滞に巻き込まれるといった一時的な状況によるストレスもあれば、人間関係のもつれ、家族の病気、配偶者の死など、長く続く複雑な問題によるストレスもあります。一方で、目標に向かって取り組むときなど、ストレスがやる気を引き出すこともあります。'),
+ ('注意が必要なストレス', '強いストレスによって、日常生活を送ることが難しくなることがあります。このような状態が長く続く場合のストレスは、注意が必要なものと考えられます。原因が比較的小さなことであっても、「自分ではどうにもできない」と感じ、どう対処すればよいかわからなくなることがあります。その結果、疲れが取れない、集中できない、リラックスできないなどの症状が現れます。長く続くストレスは、過去の心的外傷体験（トラウマ）が関係していることも多く、自覚のないまま自殺願望を強める可能性もあるため、特に注意が必要です。'),
+ ('ストレスは自然な反応', 'ストレス反応は、人間の体にもともと備わっている自然な働きで、体の反応として現れることもあります。たとえば、会社の大事な会議で発表することを考えると手に汗をかいたり、怖い映画を見ると心臓がドキドキしたりするのがその例です。こうした反応は、はるか昔、危険と隣り合わせの環境で暮らしていた私たちの祖先が身を守るために、ホルモンが分泌されることで起こるものと考えられています。ストレスの原因が一時的なものであれば、体の反応も通常は短い期間でおさまります。'
+  '<br><br>ある研究では、睡眠時間や食事の内容に関係なく、大学生が試験のプレッシャーを感じるとニキビが増えたり悪化したりし、試験が終わるとニキビが減ったと報告されています。腹痛や便秘も、一時的なストレスと関係があるとされています。困難な状況が過ぎ去り、心ではもうストレスを感じていなくても、体はストレスを感じ続け、反応が続くことがあります。これが、より深刻な健康問題につながる場合もあります。'),
+ ('ストレスと体の消耗', '英語には「Stress ‘Ages’ A Person（ストレスは人を老けさせる）」という言葉がありますが、近年、ストレスと老化の関係が研究されています。重い病気の家族や障害のあるお子さまの世話を長年続けてきた女性を対象にした研究では、彼女たちの体は血液細胞を十分に再生できなくなっており、実年齢より身体的に10歳年を取っていることが示されました。体の消耗は免疫システムを変化させ、身体機能の低下、心血管疾患、骨粗しょう症、炎症性関節炎、2型糖尿病、一部のがんなど、加齢に関わる病気とも関連があるとされています。また、ストレスによって、特定の毒素や有害となりうる分子をブロックする脳の働きが損なわれることも示唆されています。こうした状態は、アルツハイマー病の患者さんにも共通して見られるものです。'),
+ ('病気との関わり', 'これまでの研究では、それまで健康だった人でも、突然の強い心理的ストレスによって重い心機能の低下が起こることが報告されています。ただし、慢性的なストレスだけで心血管疾患になるかどうかは、まだ解明されていません。はっきりしているのは、過剰なストレスが高血圧や高脂血症など、すでにある危険因子を悪化させること、そして怒りっぽく、敵意を示すことの多い人（ストレス時の行動）は心臓病のリスクが高いということです。ストレスに伴う絶望感は、慢性的なうつ病に進むことがあります。慢性的なうつ病になると、健康的な食生活や運動の習慣がおろそかになりやすく、結果として心臓病、肥満、腎機能障害のリスクが高まることになります。'
+  '<br><br>ストレスは、重い病気からの回復力も低下させます。スウェーデンの研究では、心臓発作を起こした患者さんのうち、配偶者の不倫、アルコールの乱用、身体的・精神的な暴力など、夫婦間で強いストレスを抱えている人は、予後がよくない傾向にあると報告されています。一方で、ストレスマネジメントのトレーニングを受けることが、心臓発作からの回復を助けることも示されています。'),
+ ('今からできることはたくさんあります', 'どんなストレスや困難にも対処できると思っている方でも、将来起こりうるストレスに備えて、効果的な対処法を今から身につけておくことをおすすめします。家族の病気やけがからの回復、仕事に関するストレスなど、よくある長期的なストレスは、前触れなく、いくつも重なって起こることがあります。ご家族に高血圧や心臓病の病歴がある場合は、ストレスマネジメントが特に大切です。'),
 ]
-STIPS = [('原因を探る','意外にもストレスは些細な理由から発生するものかもしれません。心理セラピストとともにこれらのストレス要因を見つけだし、分析し、それらに対処するためのアクションプラン策定をしませんか？'),
- ('気分の起伏を書き留める','ストレスを感じた場合、そのストレスに至った要因や、その時の自分の気持ちや考え方を簡単に書き留めておくことをお勧めします。繰り返しになりますが、原因はあなたが最初に考えていたほど深刻なことではなく、ほんの些細なものかもしれません。'),
- ('ゆったりした時間を少なくとも週に2～3回時間をもつ','ゆったりした時間を最低でも毎日10分もつことで気分をリフレッシュでき、ストレス身体反応を緩めることができます。携帯電話の電源を切り、部屋で一人だけでゆっくりと時間を過ごしたり、瞑想したり、お気に入りの音楽を聴いたりと自分にとって最も過ごしやすい方法で心と体を休めて下さい。'),
- ('１０まで数える','怒りの感情に即反応するのではなく１０まで数えることによって、精神的落ち着きを取り戻してください。そして再度、状況を確認してみましょう。またウォーキングや軽い運動は心を落ち着けるのに役立ちます。'),
- ('スケジュール分析','物事の優先順位を決め、順位の低いタスクは他に任せましょう（例えば、忙しかった日の夕食はテークアウトで済ませるなど）。コツは”Should”と”Must”を見分けることです。つまり「しなければならない」タスクを実行し、「したほうがよい」タスクを排除するのです。'),
- ('ほどほどに','他人にも自身にも完璧を期待しないようにしましょう。')]
-BOOK = (f'<h2>表西恵先生が本を出版しました</h2><figure style="max-width:180px;border:0">{img("book-omonishi","『アメリカ人は気軽に精神科医に行く』表紙")}</figure>'
- '<p>アメリカよりも、家庭や職場で心の悩みやストレスに苦しんでいる人がたくさんおり、自殺者も多いとされる日本。そんな日本でなぜ「心の病」はタブー視されるのか？ アメリカで患者の心理援助にあたる“サイコロジスト”が、＜1＞日米の「心の病」への向き合い方の差異＜2＞日本における社会偏見＜3＞アメリカの革新的な心理アセスメント＜4＞「心の病」のシグナルの見抜き方や、シグナルが出た時はどうするべきか？……など、対処法から問題を未然に防ぐ実践法まで、幅広く綴ります。</p>'
- '<p>さらには、うつ病、不安症、出社・登校拒否、対人恐怖症、PTSD、パニック障害、自殺願望、飛行機恐怖症、人間関係の悩み、子育ての悩み、自身の性格の悩みまで、心の悩みや心の病気に応じて、さまざまな科学的研究に基づいた治療法も提案します。</p>'
+STIPS = [('原因を探る','ストレスは、意外にも小さなことから生まれているかもしれません。心理の専門家と一緒にストレスの原因を見つけて分析し、それに対処するための行動計画を立ててみませんか。'),
+ ('気分の浮き沈みを書き留める','ストレスを感じたときは、そのきっかけや、そのときの気持ち、考えたことを簡単に書き留めておくことをおすすめします。原因は、最初に思っていたほど深刻なものではなく、ほんの小さなことかもしれません。'),
+ ('ゆったりした時間を、少なくとも週に2～3回持つ','できれば毎日10分以上、ゆったりした時間を持つことで気分がリフレッシュし、ストレスによる体の反応をやわらげることができます。携帯電話の電源を切って一人で静かに過ごしたり、瞑想したり、好きな音楽を聴いたりと、ご自身に合った方法で心と体を休めてください。'),
+ ('10まで数える','怒りを感じたときは、すぐに反応せず、10まで数えて気持ちを落ち着けましょう。それから、もう一度状況を見直してみてください。ウォーキングや軽い運動も、心を落ち着けるのに役立ちます。'),
+ ('スケジュールを見直す','物事に優先順位をつけ、優先度の低いことはほかの人に任せましょう（たとえば、忙しい日の夕食はテイクアウトで済ませるなど）。コツは「Should（したほうがよいこと）」と「Must（しなければならないこと）」を見分けることです。しなければならないことを優先し、したほうがよい程度のことは手放しましょう。'),
+ ('ほどほどに','ほかの人にも自分にも、完璧を求めすぎないようにしましょう。')]
+BOOK = (f'<h2>表西恵先生の著書</h2><figure style="max-width:180px;border:0">{img("book-omonishi","『アメリカ人は気軽に精神科医に行く』表紙")}</figure>'
+ '<p>アメリカよりも、家庭や職場で心の悩みやストレスに苦しむ人が多く、自殺者も多いとされる日本。その日本で、なぜ「心の病」はタブー視されるのでしょうか。アメリカで患者さんの心理援助にあたるサイコロジストが、（1）日米の「心の病」への向き合い方の違い、（2）日本における社会的な偏見、（3）アメリカの先進的な心理アセスメント、（4）「心の病」のサインの見つけ方と、サインが出たときの対処法など、問題を未然に防ぐための実践的な方法まで幅広く紹介しています。</p>'
+ '<p>さらに、うつ病、不安症、出社・登校拒否、対人恐怖症、PTSD、パニック障害、自殺願望、飛行機恐怖症、人間関係の悩み、子育ての悩み、ご自身の性格の悩みまで、さまざまな心の悩みや病気に応じて、科学的な研究に基づく治療法も紹介しています。</p>'
  f'<p>{ext("https://www.kinokuniya.co.jp/f/dsg-01-9784847065637","本を購入","btn btn-g")}　{ext("https://www.kinokuniya.co.jp/disp/CSfGoodsPage_001.jsp?CAT=08&GOODS_STK_NO=EK-0281224","電子版を購入","btn btn-g")}</p>'
  f'<figure style="max-width:170px;border:0">{img("report-omonishi","表西恵先生が執筆を担当した出版物")}</figure>'
- '<p class="kv">その他の出版物：表西恵先生はこの中の『特集　I．各国の精神科医療事情: 米国の精神科医療事情－アメリカ社会におけるサイコロジスト』を担当、執筆しました。</p>')
-sub('stress','ストレスについて','米国心理学協会（APA）によるストレスの特徴と対処法を、サイコロジスト表西恵 Ph.D.が日本語で紹介します。',
+ '<p class="kv">その他の出版物：表西恵先生は、この中の『特集　I．各国の精神科医療事情: 米国の精神科医療事情－アメリカ社会におけるサイコロジスト』を執筆しました。</p>')
+sub('stress','ストレスとの向き合い方','米国心理学会（APA）が紹介するストレスの特徴と対処法を、サイコロジストの表西恵 Ph.D.が日本語でご紹介します。',
  ''.join((f'<h2>{h}</h2>' if h else '') + f'<p>{p}</p>' for h, p in STRESS)
- + '<ul>' + ''.join(f'<li><b>{h}：</b>{p}</li>' for h, p in STIPS) + '</ul>'
- + f'<p class="kv">文責：ＡＰＡアメリカ心理学協会、訳：表西 恵<br>表西 恵 Ph.D.（カウンセリング心理学博士；おもにしめぐみ）<br>参考：{ext("http://www.apa.org/helpcenter/stress.aspx","http://www.apa.org/helpcenter/stress.aspx")}</p>' + BOOK,
- cur='services', lead='カウンセリング › 心身の健康とストレスの特徴、その対処法。')
+ + '<h2>ストレスへの対処法</h2><ul>' + ''.join(f'<li><b>{h}：</b>{p}</li>' for h, p in STIPS) + '</ul>'
+ + f'<p class="kv">出典：APA（米国心理学会）、訳：表西 恵<br>表西 恵 Ph.D.（カウンセリング心理学博士／おもにし めぐみ）<br>参考：{ext("http://www.apa.org/helpcenter/stress.aspx","http://www.apa.org/helpcenter/stress.aspx")}</p>' + BOOK,
+ cur='services', lead='カウンセリング › ストレスの特徴と、心と体を守るための対処法。')
 
-PSY = ('<p><b>サイコロジスト（Psychologist）とは「心理学者」のことではありません</b></p>'
- '<p>心の専門家、「サイコロジスト」という職業をご紹介したいと思います。日本では馴染みの薄い職業ですが、アメリカでは一般的に心の悩み、心の病気を扱う専門家のことをいいます。この国でサイコロジストとして患者さんを診るには、日本でいう国家資格が必要です。この免許を取得するのは結構大変で、大学で心理学部または関連学部を卒業した後、大学院に進み博士号まで取ることが条件となっています。その間インターンなど各種の実習経験をつんで、卒業後にも更に一年間の臨床経験を経て、ようやく資格試験を受ける権利を手に入れます。ここまでで大学卒業後7年近くの年月を費やすことになります。各州が定める資格試験に合格すると、晴れてサイコロジストになります。</p>'
- '<p>アメリカはこの分野に大変重きを置いており、ゆえにサイコロジストになるためのハードルを大変高く設定しています。学校や企業が契約しているサイコロジストや、様々な悩みに個別に対応できるような専門分野を持つサイコロジストが存在します。アメリカよりも自殺者が圧倒的に多く、心の悩みやストレスなどに苦しんでいるひとがより沢山いると言われている日本が、この分野でアメリカよりも遥かに立ち遅れているという実態は理解に苦しみます（日本で心理療法を行う公認心理師は国家資格として認可されていますが、健康保険の適用にはまだまだ色々な制約があるようです。トレーニング内容も、それに要する時間も米国のサイコロジストほど厳しくはありません）。こういった制度面の遅れが日本で心理セラピーや心理アセスメントを馴染みの薄いものにしている原因なのかもしれません。</p>'
- '<p>一般的にサイコロジストの仕事内容は大きく二つに分かれます。心理セラピーと心理査定（アセスメント）です。アメリカではこれらは医療行為としてみなされており、ゆえに健康保険の利用も可能です。これらの業務内容をもう少し詳しくご説明したいと思います。</p>'
- '<h2>心理セラピーとは</h2><p>心理セラピーは、「問題を抱え生き辛さを感じている人の認知と行動に働きかけ、そこに望ましい変容をもたらすことを目指します」＊。ちょっと難しい表現ですが、つまり患者さんの心の悩み、心の病気に応じて、様々な科学的研究に基づいた治療方法を用いて患者さんの心理援助にあたる、サイコロジストのもっとも中核的な治療行為です。セラピストは患者さんが自らの物事の考え方、捉え方や行動を分析してより深く理解することを支援し、それに「自ら対処」できるようサポートします。</p>'
- '<p>心理セラピーはセラピストと患者さんの１対１形式で行われるのが一般的ですが、治療内容によってはカップル、家族、また同じ悩みを抱える人々があつまるグループ形式をとることもあります。対象となる問題は多岐にわたっており、例えば：</p><ul class="chips">'
- + ''.join(f'<li>{x}</li>' for x in ['うつ病','不安症','出社・登校拒否','対人恐怖症','様々な要因によるPTSD(心的外傷後ストレス障害)','パニック障害','自殺願望','性格のお悩み','人間関係のお悩み','子育てのお悩み','夫婦関係に関するお悩み','その他様々なお悩み']) + '</ul>'
- '<p>サイコロジストは厳しい守秘義務を遵守しており、その為の規定の契約を結んだ上で各種治療行為を行いますので、相談内容が外に漏れることはありません。日本ではいまだに上記のような問題に対する社会偏見がありますが、日本の現状にかんがみるに、急速に変わっていかねばならないと強く感じています。アメリカでは皆さん気軽にサイコロジストや精神科医を訪れており、それが問題を未然に防いでいると言っても過言ではありません。</p>'
- '<h2>心理査定（アセスメント）とは</h2><p>「心理アセスメントとは種々の心理検査や心理・観察面接を通じて、個人の独自性や個別性の特徴や問題点の所在を明らかにする試みであり、そこで得られた所見は時には他の専門家ととも検討を行い、より望ましい援助の方法を探る材料とします」＊ 。これもまた難しい表現ですが、要するに心理査定は通常の面接では中々得られない潜在情報を各種テストによりできる限り収集し、診断とその後の治療に役立てます。アセスメントの対象は一般的に以下のような分野ですが、そのほかの問題であってもお気軽にご相談下さい。よい治療方法が見つかるかも知れません。</p><ul class="chips">'
- + ''.join(f'<li>{x}</li>' for x in ['性格','知能','大脳機能','心理機能','職業適性','精神障害','注意欠陥多動障害（ＡＤＨＤ）','記憶、学習障害（ＬＤ）','心理発達障害、など']) + '</ul>'
- '<h2>サイコロジストの活動場所</h2><p>サイコロジストは専門性の高い職業でありながら、社会の様々な分野に浸透しています。例えば学校の相談室、病院、診療所、拘置所、少年院、刑務所、ナーシングホーム、企業など活動場所は多岐にわたります。</p>'
- '<h2>サイコロジストと精神科医（Psychiatrist, サイカイアトリスト）</h2><p>サイコロジストは精神科医とよく混同されます。この二つの職業の大きな違いは学位と心の病気へのアプローチの仕方にあります。上記のようにサイコロジストは博士号（Ph.D. かPsy.D.）を取得するのが条件ですが、精神科医は医師の資格(M.D., D.O.)が必要です。精神科医は一般的に心の病気に薬を用いて治療にあたりますが、サイコロジストは心理セラピーでアプローチします。症状の程度にもよりますが、セラピーと薬を両方合わせた治療法がより効果的だと現在では考えられています。サイコロジストと精神科医は時に同じ病院や診療所に所属しお互い協力して治療にあたることもあります。</p>'
- '<p class="kv">＊参考文献：日本臨床心理士資格認定協会ウェブサイト<br>表西 恵 Ph.D.（カウンセリング心理学博士；おもにしめぐみ）</p>' + BOOK)
-sub('psychologist','サイコロジストとは','アメリカの心の専門家「サイコロジスト」の仕事（心理セラピー・心理アセスメント）と精神科医との違いを、表西恵 Ph.D.が解説します。', PSY, cur='services', lead='カウンセリング › アメリカの心の専門家「サイコロジスト」について。')
+PSY = ('<p><b>「サイコロジスト（Psychologist）」は、日本語の「心理学者」とは少し意味が異なります</b></p>'
+ '<p>ここでは、心の専門家である「サイコロジスト」という職業をご紹介します。日本ではあまりなじみのない職業ですが、アメリカでは一般的に、心の悩みや心の病気を扱う専門家を指します。アメリカでサイコロジストとして患者さんを診るには、日本の国家資格にあたる免許が必要です。この免許を取得するのは簡単ではなく、大学で心理学部または関連学部を卒業した後、大学院に進んで博士号を取得することが条件となっています。その間にインターンシップなどさまざまな実習を経験し、卒業後もさらに1年間の臨床経験を積んで、ようやく資格試験を受けることができます。ここまでで、大学卒業後7年近くかかります。各州が定める資格試験に合格すると、サイコロジストとして活動できるようになります。</p>'
+ '<p>アメリカではこの分野が非常に重視されており、サイコロジストになるためのハードルも高く設定されています。学校や企業と契約しているサイコロジストや、さまざまな悩みに個別に対応できる専門分野を持つサイコロジストもいます。アメリカよりも自殺者が多く、心の悩みやストレスに苦しむ人がより多いといわれる日本が、この分野でアメリカより大きく遅れているのは残念なことです（日本でも、心理療法を行う公認心理師が国家資格として認められていますが、健康保険の適用にはまだ多くの制約があるようです。また、トレーニングの内容や期間も、米国のサイコロジストほど厳しくはありません）。こうした制度面の違いが、日本で心理療法や心理アセスメントがなじみの薄いものになっている一因かもしれません。</p>'
+ '<p>サイコロジストの仕事は、大きく二つに分かれます。心理療法（心理セラピー）と心理査定（アセスメント）です。アメリカではこれらは医療行為とみなされており、健康保険も利用できます。それぞれについて、もう少し詳しくご説明します。</p>'
+ '<h2>心理療法（心理セラピー）とは</h2><p>心理療法は、「問題を抱え生き辛さを感じている人の認知と行動に働きかけ、そこに望ましい変容をもたらすことを目指します」＊。少し難しい表現ですが、患者さんの心の悩みや病気に応じて、科学的な研究に基づくさまざまな治療法を用いて心理的な援助を行う、サイコロジストのもっとも中心的な治療です。セラピストは、患者さんがご自身の考え方や物事のとらえ方、行動を分析して理解を深められるよう支援し、患者さんが「自ら対処」できるようサポートします。</p>'
+ '<p>心理療法は、セラピストと患者さんの1対1で行うのが一般的ですが、治療内容によっては、カップルやご家族、同じ悩みを持つ人が集まるグループ形式で行うこともあります。対象となる問題は多岐にわたり、たとえば次のようなものがあります。</p><ul class="chips">'
+ + ''.join(f'<li>{x}</li>' for x in ['うつ病','不安症','出社・登校拒否','対人恐怖症','さまざまな要因によるPTSD（心的外傷後ストレス障害）','パニック障害','自殺願望','性格の悩み','人間関係の悩み','子育ての悩み','夫婦関係の悩み','その他のさまざまな悩み']) + '</ul>'
+ '<p>サイコロジストには厳しい守秘義務があり、所定の同意書を取り交わしたうえで治療を行いますので、相談内容が外部に漏れることはありません。日本では今も、こうした問題に対する社会的な偏見がありますが、日本の現状を考えると、早急に変わっていく必要があると強く感じています。アメリカでは多くの人が気軽にサイコロジストや精神科医を訪れており、それが問題を未然に防ぐことにつながっているといっても過言ではありません。</p>'
+ '<h2>心理査定（アセスメント）とは</h2><p>「心理アセスメントとは種々の心理検査や心理・観察面接を通じて、個人の独自性や個別性の特徴や問題点の所在を明らかにする試みであり、そこで得られた所見は時には他の専門家ととも検討を行い、より望ましい援助の方法を探る材料とします」＊。これも少し難しい表現ですが、通常の面接ではなかなか得られない情報を、さまざまな検査によってできる限り集め、診断とその後の治療に役立てるものです。アセスメントの対象は、一般的に次のような分野です。そのほかの問題についても、お気軽にご相談ください。よい治療方法が見つかるかもしれません。</p><ul class="chips">'
+ + ''.join(f'<li>{x}</li>' for x in ['性格','知能','大脳機能','心理機能','職業適性','精神障害','注意欠如・多動症（ADHD）','記憶、学習障害（LD）','発達障害、など']) + '</ul>'
+ '<h2>サイコロジストが活躍する場所</h2><p>サイコロジストは専門性の高い職業ですが、社会のさまざまな分野で活躍しています。学校の相談室、病院、診療所、拘置所、少年院、刑務所、ナーシングホーム、企業など、活動の場は多岐にわたります。</p>'
+ '<h2>サイコロジストと精神科医（Psychiatrist、サイカイアトリスト）の違い</h2><p>サイコロジストは、よく精神科医と混同されます。二つの職業の大きな違いは、学位と、心の病気へのアプローチの方法です。前述のとおり、サイコロジストには博士号（Ph.D.またはPsy.D.）が必要ですが、精神科医には医師の資格（M.D.、D.O.）が必要です。精神科医は一般的に薬を用いて心の病気を治療し、サイコロジストは心理療法でアプローチします。症状の程度にもよりますが、現在では心理療法と薬を組み合わせた治療がより効果的だと考えられています。サイコロジストと精神科医が同じ病院や診療所に所属し、協力して治療にあたることもあります。</p>'
+ '<p class="kv">＊参考文献：日本臨床心理士資格認定協会ウェブサイト<br>表西 恵 Ph.D.（カウンセリング心理学博士／おもにし めぐみ）</p>' + BOOK)
+sub('psychologist','アメリカのサイコロジストとは？','アメリカの心の専門家「サイコロジスト」の仕事（心理療法・心理アセスメント）と精神科医との違いを、表西恵 Ph.D.が解説します。', PSY, cur='services', lead='カウンセリング › アメリカの心の専門家「サイコロジスト」について。')
 
-REPORT = ['人間ドックとは、生活習慣病の予防やがんの早期発見などを目的とした、総合的な健康診断です。人間ドックに含まれる検査の内容は施設によってさまざまですが、日本人に多い主要ながんや、動脈硬化由来の疾患の検診を、一般的な健康診断と組み合わせているところが多いようです。',
- 'がん経験者のなかには、進行がんがみつかってから「毎年健診を受けていたのに…」と驚く人が多いのですが、通常の毎年実施される健康診断に、がん検診がほとんど含まれていません。がんは進行すると、肉体的にも精神的にも金銭的にも大変負担の大きな病気です。その為にも、毎年人間ドックを受けて、自覚症状が出る前に、早期発見・早期治療を心がけましょう。今回は、倉岡クリニックでの人間ドック体験レポートをお伝えしましょう。',
- '病院、殆どの人は嫌いです…よね？　なんとなく暗くて寒い、病人がいっぱいいて元気な自分まで病気になってしまいそう。先生も無愛想で一瞬しか相手にしてくれない。病院なんて痛い、臭い、汚いなんて思っているのは私だけでしょうか。',
- '今回は1年以上続く、喉周辺の痛みを見てもらいたく、胃カメラ（経鼻）で検査をして頂こうと、思い切って、新しく開業した倉岡クリニックに予約を入れさせて頂きました。ですが、病院嫌いの私は予約を入れた2週間ぐらい前から緊張が途切れませんでした。なんせ病院は嫌いですから。',
- '当日、倉岡クリニックに到着し、中に入ると受付のスタッフに暖かく迎えられた。あー、日本人は日本人のクリニックがアットホームって感じでいいですね。待合室も日本語のDVDが流れていてうれしい限りです。子連れの方には子供用の待合セクションもあり、塗り絵ができたり、遊べるスペースがあります。',
- 'ここまでの私の個人的な第一印象＝綺麗、明るい、清潔！ということで、安心感をもって名前を呼ばれるまで待てました。名前を呼ばれるととても綺麗な着替え室に案内され、人間ドックの準備に備える。しかも人間ドックを受ける人専用のラウンジは景色も良く、日本語番組も見れて、検査の後ようだと思うのですが、コーヒーやチョコなどのお菓子も置いてあります。まるで空港のビジネスクラスラウンジみたいな感じです。',
- '一番の恐怖の胃カメラも、検査前にレオム先生が親切にこれから行われる段取りを細かく説明して下さいました。それにより、私の胃カメラに対する恐怖はかなり薄れました。だって、鼻から通す「胃カメラ」って聞くと、「えっ？」と思いませんか？しか、喉を通すよりはるかに楽だということが実体験から分かりました。この胃カメラ（経鼻）はまだアトランタには数件しかないそうです。最新技術を取り入れ、患者がいかに苦しまず、リラックスして検査を受けられるかは写真を見て頂ければすぐに分かるかと思います。アメリカでは全身麻酔をして喉から通すのが主流です。倉岡クリニック、苦しまないで検査してくれてありがとうございます！',
- '無知な私は、胃カメラだけかと思っていたら腹部超音波（肝、胆、膵、腎、脾）検査までして頂けました。人間ドックのパッケージD以上に含まれています。妊婦にしか使わないと思っていた超音波検査、色々な内臓が見えました。癌でも腫瘍でも全部見えてしまうそうです。なにかしこりや痛みを感じている方は是非見てもらうと良いかと思います。',
- 'その他にも倉岡先生による問診、診察はもちろん、定番の体重、身長、血圧、体脂肪測定、視力、聴力検査もして頂きました。また胸部Ｘ線、心電図、潜血便検査、尿検査、血液検査などなど至れり尽くせりのコースでした。これだけ見て頂ければしばらく安心して人生を楽しめそうです。',
- '自分で想像する人間ドックとははるかに違う人間ドックでした。最新技術をとにかく取り入れ、いかに快適に検査が受けられるか、それが倉岡クリニックでした。',
- 'しこりを見つけたり、痛みが発生してから病院に行くより、定期的に検診を受けて早期発見をすれば殆どの病気は完治します。皆さんも是非、３０代になったら検診をしてみたらいかがでしょうか？',
- '最後に、人間ドックでお世話になった倉岡先生、レオム先生、また教育の行き届いたスタッフ全員が、とても愛想良く、親切でした。病院嫌いの私も、ここだったら是非今後もお世話になりたいと思いました。お世辞抜きです。倉岡クリニックのスタッフの皆様、どうもありがとうございました。']
-sub('report','人間ドックの勧め・体験レポート','倉岡クリニックで人間ドックを受けた方による体験レポート。胃カメラ（経鼻）、腹部超音波、問診・各種検査の様子をご紹介します。',
+REPORT = ['人間ドックとは、生活習慣病の予防やがんの早期発見などを目的とした総合的な健康診断です。検査内容は施設によってさまざまですが、日本人に多い主ながんや、動脈硬化が原因となる病気の検診を、一般的な健康診断と組み合わせているところが多いようです。',
+ 'がんを経験した方の中には、進行がんが見つかってから「毎年健診を受けていたのに…」と驚く人が少なくありません。実は、毎年の一般的な健康診断には、がん検診はほとんど含まれていないのです。がんは進行すると、体にも心にも、そしてお金の面でも大きな負担になる病気です。だからこそ、毎年人間ドックを受けて、自覚症状が出る前の早期発見・早期治療を心がけたいものです。今回は、倉岡クリニックで受けた人間ドックの体験をレポートします。',
+ '病院って、ほとんどの人は苦手ですよね？　なんとなく暗くて寒くて、病人がいっぱいいて、元気な自分まで病気になってしまいそう。先生も無愛想で、ほんの一瞬しか相手にしてくれない。病院は痛い、臭い、汚い……なんて思っているのは私だけでしょうか。',
+ '今回は、1年以上続いている喉のあたりの痛みを診てもらいたくて、胃カメラ（経鼻）で検査をしてもらおうと、思い切って新しく開業した倉岡クリニックに予約を入れました。ですが、病院嫌いの私は、予約を入れた2週間ほど前から緊張しっぱなし。なにしろ病院は苦手ですから。',
+ '当日、倉岡クリニックに到着して中に入ると、受付のスタッフが温かく迎えてくれました。やっぱり日本人には、日本人のクリニックがアットホームでいいですね。待合室には日本語のDVDが流れていて、うれしい限りです。お子さま連れの方のための待合スペースもあり、塗り絵をしたり遊んだりできるようになっています。',
+ 'ここまでの私の第一印象は「きれい、明るい、清潔！」。おかげで、安心して名前を呼ばれるのを待つことができました。名前を呼ばれると、とてもきれいな更衣室に案内され、人間ドックの準備をします。しかも、人間ドックを受ける人専用のラウンジは眺めもよく、日本語の番組も見られます。検査後のためだと思うのですが、コーヒーやチョコなどのお菓子も置いてありました。まるで空港のビジネスクラスラウンジのようです。',
+ 'いちばん怖かった胃カメラも、検査の前にレオム先生がこれからの流れを細かく、親切に説明してくださいました。おかげで、胃カメラへの恐怖はかなり薄れました。だって、鼻から通す「胃カメラ」と聞くと、「えっ？」と思いませんか？　でも、喉から通すよりはるかに楽だということが、実際に体験してわかりました。この経鼻の胃カメラは、アトランタではまだ数か所でしか受けられないそうです。最新の技術を取り入れて、患者がいかに苦しまず、リラックスして検査を受けられるかを考えていることは、写真を見ていただければすぐにわかると思います。アメリカでは、全身麻酔をして喉から通す方法が主流です。倉岡クリニックさん、苦しまずに検査してくれてありがとうございます！',
+ '何も知らなかった私は、胃カメラだけだと思っていたのですが、腹部超音波（肝臓、胆のう、膵臓、腎臓、脾臓）の検査までしていただきました。人間ドックのパッケージD以上に含まれているそうです。妊婦さんにしか使わないと思っていた超音波検査で、いろいろな内臓が見えました。がんや腫瘍も見えるそうです。しこりや痛みを感じている方は、ぜひ診てもらうとよいと思います。',
+ 'そのほかにも、倉岡先生による問診と診察はもちろん、定番の体重、身長、血圧、体脂肪の測定、視力検査、聴力検査もしていただきました。さらに胸部X線、心電図、便潜血検査、尿検査、血液検査などなど、至れり尽くせりのコースでした。これだけ診ていただければ、しばらくは安心して人生を楽しめそうです。',
+ '自分が想像していた人間ドックとは、まったく違う人間ドックでした。とにかく最新の技術を取り入れ、いかに快適に検査を受けられるかを大切にしている、それが倉岡クリニックでした。',
+ 'しこりを見つけたり痛みが出たりしてから病院に行くより、定期的に検診を受けて早期に発見すれば、ほとんどの病気は完治するといわれています。皆さんも、30代になったら一度検診を受けてみてはいかがでしょうか。',
+ '最後に、人間ドックでお世話になった倉岡先生、レオム先生、そしてよく教育されたスタッフの皆さんは、とても感じがよく親切でした。病院嫌いの私も、ここならぜひ今後もお世話になりたいと思いました。お世辞抜きです。倉岡クリニックのスタッフの皆さま、どうもありがとうございました。']
+sub('report','倉岡クリニックで人間ドックを受けてみました','倉岡クリニックで人間ドックを受けた体験レポート。胃カメラ（経鼻）、腹部超音波、問診や各種検査の様子をご紹介します。',
  ''.join(f'<p>{p}</p>' for p in REPORT) + '<p style="text-align:right">（佐藤弘康）</p><p><a href="ningendoc.html">人間ドックのパッケージを見る ›</a></p>',
- cur='ningendoc', lead='倉岡クリニックで人間ドック体験レポート', im='report', alt='人間ドック体験レポート')
+ cur='ningendoc', lead='人間ドック体験レポート', im='report', alt='人間ドック体験レポート')
 
-
-ROOMS = [('アトランタ医院','Atlanta','https://doxy.me/kuraoka'),('オハイオ医院','Ohio','https://doxy.me/miyazaki'),
-         ('オハイオ医院（カウンセリング）','Ohio (counseling)','https://doxy.me/omonishi'),('ダラス医院','Dallas','https://doxy.me/nakashima')]
+ROOMS = [('アトランタ医院','Atlanta Location','https://doxy.me/kuraoka'),('オハイオ医院','Ohio Location','https://doxy.me/miyazaki'),
+         ('オハイオ医院（カウンセリング）','Ohio Location (Counseling)','https://doxy.me/omonishi'),('ダラス医院','Dallas Location','https://doxy.me/nakashima')]
 def rooms_block(en=False):
-    h = ('Enter the video room' if en else '診察ルームに入る（Room URL）')
-    lead = ('When it is 5 minutes before your appointment, tap the button for your office. You can also copy the link and send it to yourself.'
+    h = ('Join Your Video Visit' if en else '診察ルームに入る（Room URL）')
+    lead = ('About 5 minutes before your appointment, tap Join Visit for your location. You can also copy the link and save it for later.'
             if en else '予約時間の5分前になったら、受診する医院の「診察ルームを開く」を押してください。リンクのコピーもできます。')
-    note = ('By appointment only. Please don’t use the link outside your appointment time.' if en else '完全予約制です。予約時間外でのご利用はご遠慮ください。')
+    note = ('Telemedicine is by appointment only. Please don’t use the link outside your scheduled time.' if en else '完全予約制です。予約時間外のご利用はご遠慮ください。')
     cards = ''.join(
         f'<div class="room"><p class="room-name">{en_n if en else ja}</p><code class="room-url">{u}</code>'
-        f'<div class="room-acts"><a class="btn btn-p" href="{u}" target="_blank" rel="noopener">{"Open the room" if en else "診察ルームを開く"}</a>'
-        f'<button class="btn btn-w room-copy" type="button" data-copy="{u}" data-done="{"Copied" if en else "コピーしました"}">{"Copy link" if en else "リンクをコピー"}</button></div></div>'
+        f'<div class="room-acts"><a class="btn btn-p" href="{u}" target="_blank" rel="noopener">{"Join Visit" if en else "診察ルームを開く"}</a>'
+        f'<button class="btn btn-w room-copy" type="button" data-copy="{u}" data-done="{"Copied" if en else "コピーしました"}">{"Copy Link" if en else "リンクをコピー"}</button></div></div>'
         for ja, en_n, u in ROOMS)
     return (f'<section class="sec rooms-sec" style="padding-top:clamp(12px,2vw,24px)" aria-labelledby="rooms-h"><div class="wrap">'
             f'<div class="sec-hd"><div><h2 id="rooms-h">{h}</h2><p>{lead}</p></div></div><div class="rooms">{cards}</div><p class="room-note">{note}</p></div></section>')
 
 # --- オンライン診療
-TSTEP = [('当日 1','5分前にサインイン','予約時間5分前までに doxy.me にサインインして待機。','<p>予約時間5分前までに下記の方法で doxy.me にサインインして待機してください。</p>'),
- ('当日 2','診察ルームに入る','受診する医院のリンクを開きます（上部のボタンからも入れます）。','<p>受診する医院のリンクを押すと、診察ルームが開きます（アドレスバーにURLを入力しても同じです）。予約なしでの診察はできません。予約時間外でのご利用はご遠慮ください。</p><ul><li>アトランタ医院：<a href="https://doxy.me/kuraoka" target="_blank" rel="noopener">https://doxy.me/kuraoka</a></li><li>オハイオ医院：<a href="https://doxy.me/miyazaki" target="_blank" rel="noopener">https://doxy.me/miyazaki</a>（カウンセリング：<a href="https://doxy.me/omonishi" target="_blank" rel="noopener">https://doxy.me/omonishi</a>）</li><li>ダラス医院：<a href="https://doxy.me/nakashima" target="_blank" rel="noopener">https://doxy.me/nakashima</a></li></ul><p>このページ上部の「診察ルームに入る」のボタンからも、そのまま入れます。</p>'),
- ('当日 3','カメラとマイクをオン','図に沿ってカメラとマイクをオンにします。','<p>図に沿ってカメラとマイクをオンにしてください。</p>'),
- ('当日 4','名前を入力して Check In','ローマ字でフルネームを入力し、Check In をクリック／タップ。','<p>ローマ字でフルネームを入力 → Check In をクリック／タップしてください。</p>')]
-t_body = ph('オンライン診療（Tele-Medicine）','パソコン・スマートフォン・タブレット等のビデオ通話機能を用いてオンラインで行う診察です。', im='hero-tele', alt='オンライン診療も行っています')
+TSTEP = [('STEP 1','5分前にサインイン','予約時間の5分前までに doxy.me にサインインしてお待ちください。','<p>予約時間の5分前までに、次の手順で doxy.me にサインインしてお待ちください。</p>'),
+ ('STEP 2','診察ルームに入る','受診する医院のリンクを開きます（ページ上部のボタンからも入れます）。','<p>受診する医院のリンクを押すと、診察ルームが開きます（アドレスバーにURLを入力しても同じです）。予約なしでの診察はできません。予約時間外のご利用はご遠慮ください。</p><ul><li>アトランタ医院：<a href="https://doxy.me/kuraoka" target="_blank" rel="noopener">https://doxy.me/kuraoka</a></li><li>オハイオ医院：<a href="https://doxy.me/miyazaki" target="_blank" rel="noopener">https://doxy.me/miyazaki</a>（カウンセリング：<a href="https://doxy.me/omonishi" target="_blank" rel="noopener">https://doxy.me/omonishi</a>）</li><li>ダラス医院：<a href="https://doxy.me/nakashima" target="_blank" rel="noopener">https://doxy.me/nakashima</a></li></ul><p>このページ上部の「診察ルームに入る」のボタンからも、そのまま入れます。</p>'),
+ ('STEP 3','カメラとマイクをオン','図のとおりに、カメラとマイクをオンにします。','<p>図のとおりに、カメラとマイクをオンにしてください。</p>'),
+ ('STEP 4','名前を入力して Check In','ローマ字でフルネームを入力し、Check In をクリック（タップ）。','<p>ローマ字でフルネームを入力し、Check In をクリック（タップ）してください。</p>')]
+t_body = ph('オンライン診療（Telemedicine）','パソコンやスマートフォン、タブレットを使って、ご自宅からビデオ通話で医師の診察を受けられます。完全予約制のため、事前にお電話でご予約ください。', im='hero-tele', alt='オンライン診療も行っています')
 t_body += rooms_block()
 t_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap split"><div class="prose">'
- '<h2>オンライン診療（Tele-Medicine）とは？</h2><p>パソコン・スマートフォン・タブレット等のビデオ通話機能を用いてオンラインで行う診察です。『Doxy.me』という診療サイトのシステムを利用しての遠隔診察なので、以下の端末とそれに応じた動作環境を整えていただければ、簡単に受診いただけます。</p>'
- '<ul><li>完全予約制（予約なしでの診察はできません。必ずお電話でご予約ください）</li><li>カメラとマイク付きのパソコン、スマートフォン、またはタブレット</li></ul>'
- '<h2>予約方法（完全予約制）</h2><h3>当院で診察を受けたことがない方</h3><ol><li>当院までお電話ください。仮予約としてまず予約日を確保します。</li><li>「新患登録書」、「問診表」を<a href="forms.html">ダウンロード</a>、記入していただき、Emailで各医院まで送付していただきます。<br>'
- '書類送付先　アトランタ医院：<a href="mailto:info@kuraokaclinic.com">info@kuraokaclinic.com</a>　オハイオ医院：<a href="mailto:ohio@kuraokaclinic.com">ohio@kuraokaclinic.com</a>　ダラス医院：<a href="mailto:dallas@kuraokaclinic.com">dallas@kuraokaclinic.com</a></li>'
- '<li>ご登録いただいたEmail Addressに当院から遠隔診察説明書が届きましたら、予約完了となります。</li></ol><h3>当院ですでに診察を受けたことがある方</h3><p>当院までお電話ください。</p>'
- '<h2>こういう場合にオススメ！</h2><ul><li>日本語で診察を受けたいけど近くに日本語で受診できる機関がない！</li><li>忙しくて通院する時間がないけど調子が悪い！</li><li>子供が小さくてゆっくり診察時間が取れない！</li><li>運転に自信がない！</li></ul>'
- '<h2>診察料</h2><p>通常の来院時の診察と同様、診察費がかかります。遠隔診療の保険適用の可否は、保険会社、保険のプランにより異なりますので、直接保険会社へお問い合わせください。保険をお持ちでない方は、お問い合わせください。</p>'
- '<h2>＊注意書き</h2><p>症状によっては、遠隔診察が不可能な場合があります。血液検査やレントゲン等の検査が必要であれば、ご自宅近くの検査機関に行ってもらうことも可能です。お薬が処方された場合は、患者様が指定いただいた薬局に処方せんを電子送信します。</p>'
+ '<h2>オンライン診療とは</h2><p>パソコンやスマートフォン、タブレットのビデオ通話機能を使って、オンラインで医師の診察を受けられるサービスです。オンライン診療サービス「Doxy.me」を利用しているため、次の環境があれば簡単に受診できます。</p>'
+ '<ul><li>完全予約制（予約なしでの診察はできません。必ずお電話でご予約ください）</li><li>カメラとマイクの付いたパソコン、スマートフォン、またはタブレット</li></ul>'
+ '<h2>予約方法（完全予約制）</h2><h3>初めて受診される方</h3><ol><li>当院までお電話ください。まず仮予約として、受診日を確保します。</li><li>「患者登録票」と「問診票」を<a href="forms.html">ダウンロード</a>してご記入のうえ、各医院までメールでお送りください。<br>'
+ '送付先　アトランタ医院：<a href="mailto:info@kuraokaclinic.com">info@kuraokaclinic.com</a>　オハイオ医院：<a href="mailto:ohio@kuraokaclinic.com">ohio@kuraokaclinic.com</a>　ダラス医院：<a href="mailto:dallas@kuraokaclinic.com">dallas@kuraokaclinic.com</a></li>'
+ '<li>ご登録いただいたメールアドレスに、当院からオンライン診療の案内が届いたら、予約完了です。</li></ol><h3>以前に受診されたことがある方</h3><p>当院までお電話ください。</p>'
+ '<h2>こんな方におすすめです</h2><ul><li>日本語で診察を受けたいが、近くに日本語で受診できる医療機関がない</li><li>体調はよくないが、忙しくて通院する時間がない</li><li>お子さまが小さく、通院の時間を取るのが難しい</li><li>クリニックまでの移動が難しい</li></ul>'
+ '<h2>診察料</h2><p>来院時の診察と同様に、診察料がかかります。オンライン診療が保険の対象になるかどうかは、保険会社やプランによって異なりますので、ご加入の保険会社へ直接お問い合わせください。保険をお持ちでない方は、当院へお問い合わせください。</p>'
+ '<h2>ご注意</h2><p>症状によっては、オンライン診療ができない場合があります。血液検査やレントゲンなどの検査が必要な場合は、ご自宅近くの検査機関で受けていただくこともできます。お薬が処方された場合は、ご指定の薬局に処方せんを電子送信します。</p>'
  f'</div>{aside_call()}</div></section>'
  '<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>診察当日の流れ</h2></div></div><div class="grid g-l g-4">'
  + ''.join(card_tx('tsteps', n, t, ds, dt) for n, t, ds, dt in TSTEP) +
- f'</div><figure style="margin:28px 0 0;background:#fff;border-radius:var(--r);overflow:hidden">{img("tele-how","doxy.me のチェックイン手順（カメラとマイクをオンにし、ローマ字でフルネームを入力してCheck In）")}</figure></div></section>' + cta_band())
-page('telemedicine','オンライン診療','倉岡クリニックのオンライン診療（Tele-Medicine）。Doxy.meを使ったビデオ通話での診察。完全予約制、予約方法・当日の流れ・診察料・注意事項のご案内。', t_body, 'telemedicine')
+ f'</div><figure style="margin:28px 0 0;background:#fff;border-radius:var(--r);overflow:hidden">{img("tele-how","doxy.me のチェックイン手順（カメラとマイクをオンにし、ローマ字でフルネームを入力して Check In）")}</figure></div></section>' + cta_band())
+page('telemedicine','オンライン診療','倉岡クリニックの日本語オンライン診療（Telemedicine）。Doxy.meを使ったビデオ通話での診察です。完全予約制。予約方法、当日の流れ、診察料、ご注意のご案内。', t_body, 'telemedicine')
 
 # --- 書類
 f_cards = ''
 for c in CLINICS:
     links = ''.join(f'<a href="{UP}{p}" target="_blank" rel="noopener"><span>{t}{f"<small>{s}</small>" if s else ""}</span>{DL}</a>' for t, s, p in FORMS[c['id']])
-    f_cards += f'<div class="rv"><h2 style="font-size:20px;margin:0 0 12px">{c["name"]}</h2><div class="dl">{links}</div><p class="kv" style="margin-top:10px">＊Eメールでの書類の送付先：<a href="mailto:{c["mail"]}">{c["mail"]}</a></p></div>'
-sub('forms','各種書類','倉岡クリニック各医院（アトランタ・ダラス・オハイオ）の患者様登録用紙、問診票、人間ドック申し込み用紙（PDF）のダウンロード。',
+    f_cards += f'<div class="rv"><h2 style="font-size:20px;margin:0 0 12px">{c["name"]}</h2><div class="dl">{links}</div><p class="kv" style="margin-top:10px">＊メールでの書類の送付先：<a href="mailto:{c["mail"]}">{c["mail"]}</a></p></div>'
+sub('forms','各種書類','倉岡クリニック各医院（アトランタ・ダラス・オハイオ）の患者登録票、問診票、人間ドック申込書（PDF）をダウンロードできます。',
  f'<section class="sec alt" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="grid g-l">{f_cards}</div>'
- '<p class="kv" style="margin-top:24px">＊もしPDFファイルが表示またはダウンロードされない場合は、このページ画面をリロード（リフレッシュ）してください。</p></div></section>',
- cur='forms', lead='それぞれの書類をクリックしてPDFファイルをダウンロードしてください。ディバイス上で記入してプリントするか、プリントをしてご記入の上お持ちください。または、下記メールアドレスまでお送りください。', aside=False)
+ '<p class="kv" style="margin-top:24px">＊PDFファイルが表示またはダウンロードされない場合は、このページを再読み込み（リロード）してください。</p></div></section>',
+ cur='forms', lead='必要な書類をダウンロードし、パソコンなどで入力してから印刷するか、印刷後に手書きでご記入ください。記入済みの書類は、ご来院時にお持ちいただくか、各医院のメールアドレスまでお送りください。', aside=False)
 
 # --- 保険
 TRAVEL = ['AIU','東京海上日動火災保険','三井住友保険','損保日本興亜','JI','アイオイ','プレステージ']
-ATL_INS = ['Blue Cross Blue Shield (PPO, POSのみ　※HMOはネットワーク外扱い)','Cigna','Aetna','Ambetter','First Health']
+ATL_INS = ['Blue Cross Blue Shield（PPO、POSのみ　※HMOはネットワーク外扱い）','Cigna','Aetna','Ambetter','First Health']
 OH_INS = ['UHC','UMR','Surest']
-h_body = ph('保険の取り扱いについて','倉岡クリニックでは、下記の健康保険をご利用頂けます。')
+h_body = ph('保険の取り扱いについて','当院では、日本の海外旅行保険およびアメリカの各種健康保険を取り扱っています。ご利用いただける保険は医院によって異なりますので、以下をご確認ください。')
 h_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap">'
  '<div class="grid g-2">'
- + card_tx('ins','日本の保険','日本の海外旅行者保険','日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます。',
-   '<p>下記の日本で購入された海外旅行者保険はキャッシュレスでご利用いただけます。（代理請求サービス）</p><ul>' + ''.join(f'<li>{x}</li>' for x in TRAVEL) + '</ul><p><b>＊健診、予防接種、持病は対象外となります。</b></p>')
- + card_tx('ins','アメリカの保険','ネットワーク内・外について','当院と保険会社との間に契約があれば「ネットワーク内」になります。',
-   '<p>当院と保険会社との間に契約があれば「ネットワーク内」になり、契約のないその他の保険会社は「ネットワーク外」になります。</p><p>＊ネットワーク外の保険をお持ちの方でも加入されているプランにより保険会社より支払いがある場合もあります。</p><p>＊その他の保険に付いては、お電話やEメールでお問い合せください。</p>')
- + card_tx('ins','アトランタ医院','ネットワーク内の保険','Blue Cross Blue Shield (PPO, POS)、Cigna、Aetna、Ambetter、First Health',
-   '<ul>' + ''.join(f'<li>{x}</li>' for x in ATL_INS) + '</ul><p>＊その他の保険に付いては、お電話やEメールでお問い合せください。</p><p>＊ネットワーク外の保険をお持ちの方でも加入されているプランにより保険会社より支払いがある場合もあります。</p><p class="kv">770-980-0000／info@kuraokaclinic.com</p>')
+ + card_tx('ins','日本の保険','日本の海外旅行保険','日本で加入された海外旅行保険は、キャッシュレスでご利用いただけます。',
+   '<p>日本で加入された次の海外旅行保険は、キャッシュレスでご利用いただけます（代理請求サービス）。</p><ul>' + ''.join(f'<li>{x}</li>' for x in TRAVEL) + '</ul><p><b>＊健診、予防接種、持病は対象外です。</b></p>')
+ + card_tx('ins','アメリカの保険','ネットワーク内・外について','当院と保険会社の間に契約がある場合は「ネットワーク内」になります。',
+   '<p>当院と保険会社の間に契約がある場合は「ネットワーク内」、契約のない保険会社は「ネットワーク外」になります。</p><p>＊ネットワーク外の保険をお持ちの方でも、ご加入のプランによっては保険会社から支払いを受けられる場合があります。</p><p>＊その他の保険については、お電話またはメールでお問い合わせください。</p>')
+ + card_tx('ins','アトランタ医院','ネットワーク内の保険','Blue Cross Blue Shield（PPO、POS）、Cigna、Aetna、Ambetter、First Health',
+   '<ul>' + ''.join(f'<li>{x}</li>' for x in ATL_INS) + '</ul><p>＊その他の保険については、お電話またはメールでお問い合わせください。</p><p>＊ネットワーク外の保険をお持ちの方でも、ご加入のプランによっては保険会社から支払いを受けられる場合があります。</p><p class="kv">770-980-0000／info@kuraokaclinic.com</p>')
  + card_tx('ins','オハイオ医院','ネットワーク内の保険','UHC、UMR、Surest',
-   '<ul>' + ''.join(f'<li>{x}</li>' for x in OH_INS) + '</ul><p>＊その他の保険に付いては、お電話やEメールでお問い合せください。</p><p class="kv">614-766-5500／ohio@kuraokaclinic.com</p>')
- + card_tx('ins','ダラス医院','保険について','お電話又はEメールにてお問合せください。','<p>お電話又はEメールにてお問合せください。</p><p class="kv">972-306-0808／dallas@kuraokaclinic.com</p>')
- + '</div><div class="prose" style="margin-top:32px"><h2>日本の海外旅行者保険（キャッシュレス対象）</h2><ul class="chips">' + ''.join(f'<li>{x}</li>' for x in TRAVEL) + '</ul><p>＊健診、予防接種、持病は対象外となります。</p></div></div></section>' + cta_band())
-page('hoken','保険の取り扱いについて','倉岡クリニックの保険の取り扱い。日本の海外旅行者保険はキャッシュレスで利用可能。アトランタ医院・オハイオ医院のネットワーク内保険のご案内。', h_body, 'hoken')
+   '<ul>' + ''.join(f'<li>{x}</li>' for x in OH_INS) + '</ul><p>＊その他の保険については、お電話またはメールでお問い合わせください。</p><p class="kv">614-766-5500／ohio@kuraokaclinic.com</p>')
+ + card_tx('ins','ダラス医院','保険について','お電話またはメールでお問い合わせください。','<p>お電話またはメールでお問い合わせください。</p><p class="kv">972-306-0808／dallas@kuraokaclinic.com</p>')
+ + '</div><div class="prose" style="margin-top:32px"><h2>日本の海外旅行保険（キャッシュレス対象）</h2><ul class="chips">' + ''.join(f'<li>{x}</li>' for x in TRAVEL) + '</ul><p>＊健診、予防接種、持病は対象外です。</p></div></div></section>' + cta_band())
+page('hoken','保険の取り扱いについて','倉岡クリニックの保険の取り扱い。日本の海外旅行保険はキャッシュレスでご利用いただけます。アトランタ医院・オハイオ医院のネットワーク内保険のご案内。', h_body, 'hoken')
 
-# --- ロケーション
+# --- 医院案内・アクセス
 l_sec = ''
 for c in CLINICS:
     w, h = isize(c['img'])
@@ -737,27 +736,28 @@ for c in CLINICS:
               f'<div class="rv"><div style="border-radius:var(--r);overflow:hidden;margin-bottom:14px">{img(c["img"], c["name"] + "のスタッフ")}</div>'
               f'<iframe class="map" title="{c["name"]}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={c["map"]}&t=m&z=12&output=embed&iwloc=near"></iframe></div></div></section>')
 jump = '<div class="wrap" style="padding-bottom:8px"><div class="chips" style="margin:0">' + ''.join(f'<a class="btn btn-g" href="#{c["id"]}">{c["name"]}</a>' for c in CLINICS) + '</div></div>'
-page('location','ロケーション','倉岡クリニック アトランタ医院（Marietta, GA）、ダラス医院（Carrollton, TX）、オハイオ医院（Columbus, OH）の住所・電話・診察時間・地図。',
-     ph('ロケーション', HOLIDAY) + jump + l_sec + cta_band(), 'location')
+page('location','医院案内・アクセス','倉岡クリニック アトランタ医院（Marietta, GA）、ダラス医院（Carrollton, TX）、オハイオ医院（Columbus, OH）の住所、電話番号、診療時間、地図。',
+     ph('医院案内・アクセス', HOLIDAY) + jump + l_sec + cta_band(), 'location')
 
 # --- 当院について / スタッフ
-s_body = ph('当院について','日本人医師とスタッフが、日本語で丁寧にご説明しますので、安心です。', im='staff-atlanta', alt='倉岡クリニック アトランタ医院のスタッフ')
-s_body += (f'<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap"><p class="lead rv">倉岡クリニックは、ジョージア州とテキサス州、オハイオ州やその近隣州にお住まいの日本人の方々に、一般内科と小児科の診察と治療、人間ドックや各種検診、ペインクリニック、禁煙外来などを提供しております。日本人医師とスタッフが、日本語で丁寧にご説明しますので、安心です。日本の旅行者保険をお持ちの方は、キャッシュレスでご利用いただけます。オンラインで行う便利な遠隔診療もおこなっております。</p></div></section>'
- f'<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>医師・スタッフ</h2><p>カードを開くと経歴をご覧いただけます。</p></div></div><div class="grid g-p">{doctor_cards()}</div>'
+s_body = ph('当院について','日本人医師とスタッフが、日本語で丁寧にご説明します。', im='staff-atlanta', alt='倉岡クリニック アトランタ医院のスタッフ')
+s_body += (f'<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap"><p class="lead rv">倉岡クリニックは、ジョージア州、テキサス州、オハイオ州に拠点を持ち、アメリカで暮らす皆さまの健康をサポートしています。日本語と英語の両方で診療を行い、症状や検査結果、治療方針について、わかりやすく丁寧にご説明します。日本の海外旅行保険をお持ちの方はキャッシュレスでご利用いただけます。ご自宅から受診できるオンライン診療も行っています。</p></div></section>'
+ f'<section class="sec alt"><div class="wrap"><div class="sec-hd"><div><h2>医師・スタッフ</h2><p>カードを開くと、経歴をご覧いただけます。</p></div></div><div class="grid g-p">{doctor_cards()}</div>'
  f'<div style="display:flex;align-items:center;gap:14px;margin-top:24px">{img("abim-badge","American Board of Internal Medicine 認定バッジ")}<p class="kv" style="margin:0">倉岡真紀医師：The American Board of Internal Medicine certified</p></div></div></section>'
- f'<section class="sec"><div class="wrap"><div class="sec-hd"><div><h2>各医院のご案内</h2></div><a class="more" href="location.html">ロケーション ›</a></div><div class="grid g-l g-stack">{clinic_cards("clinic-about")}</div>'
+ f'<section class="sec"><div class="wrap"><div class="sec-hd"><div><h2>各医院のご案内</h2></div><a class="more" href="location.html">医院案内・アクセス ›</a></div><div class="grid g-l g-stack">{clinic_cards("clinic-about")}</div>'
  f'<p class="kv" style="margin-top:20px">メディカルスパ：{ext(SPA,"AdvancedMD Aesthetics of Atlanta（別サイト）")}</p></div></section>' + cta_band())
 page('staff','当院について・医師紹介','倉岡クリニックについて。倉岡真紀医師、レオム マーク医師、ムーン・ステファニーPA-C、宮崎郁医師、表西恵Ph.D.、提携医の松木隆志医師の経歴と、アトランタ・ダラス・オハイオ各医院のご案内。', s_body, 'staff')
 
 # --- 診療科目（一覧）
-sv_body = ph('診療科目', '日本語と英語で、一般内科・小児科の診察と治療、人間ドックや各種検診、予防接種、ペイン・クリニック、禁煙外来、カウンセリング、オンライン診療を行っています。', crumb=True)
+sv_body = ph('診療科目', '日本語と英語で、一般内科・小児科、人間ドック、各種検診、予防接種、ペインクリニック、禁煙外来、カウンセリング、オンライン診療を行っています。', crumb=True)
 sv_body += f'<section class="sec alt" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="grid g-s">{services_cards("svc-page")}</div></div></section>' + cta_band()
-page('services', '診療科目', '倉岡クリニックの診療科目一覧。一般内科・小児科、人間ドック、婦人科・小児科検診、予防接種、ペイン・クリニック、禁煙外来、カウンセリング、オンライン診療。', sv_body, 'services')
+page('services', '診療科目', '倉岡クリニックの診療科目一覧。一般内科・小児科、人間ドック、婦人科検診、小児科健診、予防接種、ペインクリニック、禁煙外来、カウンセリング、オンライン診療。', sv_body, 'services')
 
 # --- 求人
 sub('careers','求人情報','倉岡クリニック オハイオ医院のスタッフ募集。',
- '<h2>オハイオ医院</h2><p>アシスタント業務ができる方を募集しています。ご興味がある方は<a href="mailto:nami@kuraokaclinic.com">nami@kuraokaclinic.com</a>まで、履歴書をお送りください。</p>',
- lead='オハイオ医院ではスタッフを募集しています。')
+ '<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap"><div class="prose"><h2>オハイオ医院</h2><p>オハイオ医院では、アシスタントを募集しています。ご応募の際は、履歴書を <a href="mailto:nami@kuraokaclinic.com">nami@kuraokaclinic.com</a> までお送りください。</p>'
+ '<p><a class="btn btn-p" href="mailto:nami@kuraokaclinic.com">履歴書を送る</a></p></div></div></section>',
+ lead='オハイオ医院ではスタッフを募集しています。', aside=False, cta=False)
 
 print('built', sorted(p.name for p in OUT.glob('*.html')))
 
