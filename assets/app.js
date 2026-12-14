@@ -248,7 +248,7 @@ track.addEventListener('wheel',e=>{
 let md=null;
 track.addEventListener('pointerdown',e=>{
   if(e.pointerType!=='mouse'||e.button!==0||!isOpen)return;
-  if(e.target.closest('a,button,input,textarea,select'))return;
+  if(e.target.closest('a,button,input,textarea,select,code,.room-url'))return;
   md={x:e.clientX,y:e.clientY,start:track.scrollLeft,drag:false};
 });
 addEventListener('pointermove',e=>{
@@ -269,6 +269,11 @@ addEventListener('pointerup',e=>{
   /* swallow the click that ends a drag so it doesn't close the card */
   const stop=ev=>{ev.stopPropagation();ev.preventDefault()};track.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>track.removeEventListener('click',stop,{capture:true}),50);
 });
+/* copy a link (telemedicine room URLs); works on the page and inside an opened card */
+d.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const u=b.dataset.copy,done=()=>{const o=b.textContent;b.textContent=b.dataset.done||'Copied';setTimeout(()=>{b.textContent=o},1600)};
+  const fallback=()=>{const ta=d.createElement('textarea');ta.value=u;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0';d.body.appendChild(ta);ta.select();try{d.execCommand('copy');done()}catch(err){}ta.remove()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,fallback);else fallback()},true);
 /* presentation mode: open any page with ?scroll to glide from top to bottom on its own (for demos and screen recordings).
    &lead=seconds to hold at the top (default 4), &dur=seconds for the whole scroll (default 45).
    A wheel, touch, key or click stops it. Without ?scroll nothing here runs. */

@@ -645,12 +645,29 @@ sub('report','人間ドックの勧め・体験レポート','倉岡クリニッ
  ''.join(f'<p>{p}</p>' for p in REPORT) + '<p style="text-align:right">（佐藤弘康）</p><p><a href="ningendoc.html">人間ドックのパッケージを見る ›</a></p>',
  cur='ningendoc', lead='倉岡クリニックで人間ドック体験レポート', im='report', alt='人間ドック体験レポート')
 
+
+ROOMS = [('アトランタ医院','Atlanta','https://doxy.me/kuraoka'),('オハイオ医院','Ohio','https://doxy.me/miyazaki'),
+         ('オハイオ医院（カウンセリング）','Ohio (counseling)','https://doxy.me/omonishi'),('ダラス医院','Dallas','https://doxy.me/nakashima')]
+def rooms_block(en=False):
+    h = ('Enter the video room' if en else '診察ルームに入る（Room URL）')
+    lead = ('When it is 5 minutes before your appointment, tap the button for your office. You can also copy the link and send it to yourself.'
+            if en else '予約時間の5分前になったら、受診する医院の「診察ルームを開く」を押してください。リンクのコピーもできます。')
+    note = ('By appointment only. Please don’t use the link outside your appointment time.' if en else '完全予約制です。予約時間外でのご利用はご遠慮ください。')
+    cards = ''.join(
+        f'<div class="room"><p class="room-name">{en_n if en else ja}</p><code class="room-url">{u}</code>'
+        f'<div class="room-acts"><a class="btn btn-p" href="{u}" target="_blank" rel="noopener">{"Open the room" if en else "診察ルームを開く"}</a>'
+        f'<button class="btn btn-w room-copy" type="button" data-copy="{u}" data-done="{"Copied" if en else "コピーしました"}">{"Copy link" if en else "リンクをコピー"}</button></div></div>'
+        for ja, en_n, u in ROOMS)
+    return (f'<section class="sec rooms-sec" style="padding-top:clamp(12px,2vw,24px)" aria-labelledby="rooms-h"><div class="wrap">'
+            f'<div class="sec-hd"><div><h2 id="rooms-h">{h}</h2><p>{lead}</p></div></div><div class="rooms">{cards}</div><p class="room-note">{note}</p></div></section>')
+
 # --- オンライン診療
 TSTEP = [('当日 1','5分前にサインイン','予約時間5分前までに doxy.me にサインインして待機。','<p>予約時間5分前までに下記の方法で doxy.me にサインインして待機してください。</p>'),
- ('当日 2','Room URL を入力','各院のURLをアドレスバーに入力します。','<p>倉岡クリニックの Room URL をアドレスバーに入力（予約なしでの診察はできません。予約時間外でのURL使用はご遠慮ください。）</p><ul><li>アトランタ医院：https://doxy.me/kuraoka</li><li>オハイオ医院：https://doxy.me/miyazaki（カウンセリング：https://doxy.me/omonishi）</li><li>ダラス医院：https://doxy.me/kuraoka</li></ul>'),
+ ('当日 2','診察ルームに入る','受診する医院のリンクを開きます（上部のボタンからも入れます）。','<p>受診する医院のリンクを押すと、診察ルームが開きます（アドレスバーにURLを入力しても同じです）。予約なしでの診察はできません。予約時間外でのご利用はご遠慮ください。</p><ul><li>アトランタ医院：<a href="https://doxy.me/kuraoka" target="_blank" rel="noopener">https://doxy.me/kuraoka</a></li><li>オハイオ医院：<a href="https://doxy.me/miyazaki" target="_blank" rel="noopener">https://doxy.me/miyazaki</a>（カウンセリング：<a href="https://doxy.me/omonishi" target="_blank" rel="noopener">https://doxy.me/omonishi</a>）</li><li>ダラス医院：<a href="https://doxy.me/nakashima" target="_blank" rel="noopener">https://doxy.me/nakashima</a></li></ul><p>このページ上部の「診察ルームに入る」のボタンからも、そのまま入れます。</p>'),
  ('当日 3','カメラとマイクをオン','図に沿ってカメラとマイクをオンにします。','<p>図に沿ってカメラとマイクをオンにしてください。</p>'),
  ('当日 4','名前を入力して Check In','ローマ字でフルネームを入力し、Check In をクリック／タップ。','<p>ローマ字でフルネームを入力 → Check In をクリック／タップしてください。</p>')]
 t_body = ph('オンライン診療（Tele-Medicine）','パソコン・スマートフォン・タブレット等のビデオ通話機能を用いてオンラインで行う診察です。', im='hero-tele', alt='オンライン診療も行っています')
+t_body += rooms_block()
 t_body += ('<section class="sec" style="padding-top:clamp(12px,2vw,24px)"><div class="wrap split"><div class="prose">'
  '<h2>オンライン診療（Tele-Medicine）とは？</h2><p>パソコン・スマートフォン・タブレット等のビデオ通話機能を用いてオンラインで行う診察です。『Doxy.me』という診療サイトのシステムを利用しての遠隔診察なので、以下の端末とそれに応じた動作環境を整えていただければ、簡単に受診いただけます。</p>'
  '<ul><li>完全予約制（予約なしでの診察はできません。必ずお電話でご予約ください）</li><li>カメラとマイク付きのパソコン、スマートフォン、またはタブレット</li></ul>'

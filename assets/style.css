@@ -693,3 +693,18 @@ a,button,.card{touch-action:manipulation}
 
 /* card popups: sideways swipes are handled by app.js (one card per flick); vertical scrolling stays native */
 .lb-track{touch-action:pan-y}
+
+/* telemedicine: video room links right at the top */
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.room{background:#fff;border-radius:var(--r);box-shadow:0 6px 22px rgba(40,60,90,.08);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.room-name{margin:0;font-weight:700}
+.room-url{display:block;font:500 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--brand-l,#eef4f9);border-radius:8px;padding:8px 10px;
+  user-select:all;-webkit-user-select:all;word-break:break-all;color:var(--ink)}
+.room-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.room-acts .btn{font-size:14px;padding:9px 14px}
+.room-note{margin:12px 0 0;font-size:13px;color:var(--ink3)}
+@media (max-width:1000px){.rooms{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.rooms{grid-template-columns:1fr}.room-acts .btn{flex:1;justify-content:center;text-align:center}}
+.room-copy{border:1.5px solid var(--brand,#2f7fb0)!important;color:var(--brand-d,#1f5f86)!important;background:#fff!important}
+/* phones: hide the side arrows in an opened card (swipe instead) so they never cover links */
+@media (max-width:600px){.lb-nav{display:none}}
